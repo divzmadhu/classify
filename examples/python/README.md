@@ -1,4 +1,4 @@
-# Classify a movie review in Python
+# Sentiment analysis in Python
 
 ```sh
 pip install nativelang-classify
@@ -7,7 +7,11 @@ pip install nativelang-classify
 ```python
 from nativelang_classify import classify
 
-print(classify("This is a terrible movie", ["positive", "negative", "neutral"]))  # negative
+categories = ["positive", "negative", "neutral"]
+classify("This is a terrible movie", categories)
+# returns "negative"
 ```
 
-[Speed up startup with the local API service](../../docs/service.md).
+[Use example reviews and get a score for every category](sentiment.py)
+
+[Speed up startup between runs](../../docs/service.md).

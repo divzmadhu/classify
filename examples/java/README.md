@@ -1,4 +1,4 @@
-# Classify a movie review in Java
+# Sentiment analysis in Java
 
 Add Classify under `<dependencies>` in your Maven `pom.xml`.
 
@@ -6,21 +6,25 @@ Add Classify under `<dependencies>` in your Maven `pom.xml`.
 <dependency>
   <groupId>io.github.nativelang</groupId>
   <artifactId>classify</artifactId>
-  <version>0.3.0</version>
+  <version>0.4.0</version>
 </dependency>
 ```
 
 ```java
 import io.nativelang.classify.Classifier;
 
-public class Movie {
+public class Sentiment {
     public static void main(String[] args) throws Exception {
         try (var model = new Classifier()) {
-            String category = model.classify("This is a terrible movie", "positive", "negative", "neutral");
-            System.out.println(category); // negative
+            String category = model.classify(
+                "This is a terrible movie", "positive", "negative", "neutral");
+            // returns "negative"
+            System.out.println(category);
         }
     }
 }
 ```
 
-[Speed up startup with the local API service](../../docs/service.md).
+[Use example reviews and get a score for every category](src/main/java/Sentiment.java)
+
+[Speed up startup between runs](../../docs/service.md).

@@ -1,4 +1,4 @@
-# Classify a movie review in Go
+# Sentiment analysis in Go
 
 ```sh
 go get github.com/nativelang/classify/bindings/go
@@ -15,14 +15,18 @@ import (
 )
 
 func main() {
-	label, err := classify.Classify("This is a terrible movie", []string{"positive", "negative", "neutral"})
+	categories := []string{"positive", "negative", "neutral"}
+	label, err := classify.Classify("This is a terrible movie", categories)
+	// returns "negative"
 	if err != nil {
 		log.Fatal(err)
 	}
 	if label != nil {
-		fmt.Println(*label) // negative
+		fmt.Println(*label)
 	}
 }
 ```
 
-[Speed up startup with the local API service](../../docs/service.md).
+[Use example reviews and get a score for every category](main.go)
+
+[Speed up startup between runs](../../docs/service.md).
