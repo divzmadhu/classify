@@ -2,6 +2,14 @@
 param([switch]$Server)
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+function Test-Digest($file, $expected) {
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [IO.File]::OpenRead($file)
+        try { $digest = $sha256.ComputeHash($stream) } finally { $stream.Dispose() }
+    } finally { $sha256.Dispose() }
+    if ([BitConverter]::ToString($digest).Replace('-', '') -ne $expected) { throw "Checksum failed for $file" }
+}
 if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
     $cpu = (Get-CimInstance Win32_Processor)[0].Architecture
     switch ($cpu) {
@@ -25,7 +33,8 @@ if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
             try {
                 $archive = Join-Path $stage 'sdk.tgz'
                 & "$env:SystemRoot\System32\curl.exe" -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o $archive "https://github.com/nativelang/classify/releases/download/service-v1.0.0/classify-service-$target.tar.gz"
-                if ($LASTEXITCODE -ne 0 -or (Get-FileHash $archive -Algorithm SHA256).Hash -ne $sha) { throw 'Classify service download failed verification' }
+                if ($LASTEXITCODE -ne 0) { throw "curl.exe exited with code $LASTEXITCODE downloading the Classify service" }
+                Test-Digest $archive $sha
                 & "$env:SystemRoot\System32\tar.exe" -xzf $archive -C $stage
                 if ($LASTEXITCODE -ne 0) { throw 'Incomplete Classify service archive' }
                 Move-Item -Force -LiteralPath (Join-Path $stage 'LICENSE.txt') -Destination (Join-Path $bin 'service-LICENSE.txt')
@@ -67,9 +76,6 @@ function Test-Install($dir) {
 function Get-Download($url, $file) {
     & "$nativeSystem\curl.exe" -q --fail --location --silent --show-error --retry 2 --proto '=https' --proto-redir '=https' --output $file $url
     if ($LASTEXITCODE -ne 0) { throw "curl.exe exited with code $LASTEXITCODE downloading $url" }
-}
-function Test-Digest($file, $expected) {
-    if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) { throw "Checksum failed for $file" }
 }
 if (!$Server -and (Test-Install $install)) { Write-Output $exe; return }
 [void][IO.Directory]::CreateDirectory($root)
