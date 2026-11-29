@@ -31,7 +31,7 @@ function Test-Install($dir) {
 }
 function Get-Download($url, $file) {
     & "$nativeSystem\curl.exe" -q --fail --location --silent --show-error --retry 2 --proto '=https' --proto-redir '=https' --output $file $url
-    if ($LASTEXITCODE -ne 0) { throw "Download failed for $url" }
+    if ($LASTEXITCODE -ne 0) { throw "curl.exe exited with code $LASTEXITCODE downloading $url" }
 }
 function Test-Digest($file, $expected) {
     if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) { throw "Checksum failed for $file" }
@@ -77,11 +77,14 @@ try {
             [IO.File]::Delete($partFile)
         }
     }
+    [Console]::Error.WriteLine('Verifying Classify download...')
     Test-Digest $archive $release.sha256
     $unpacked = Join-Path $stage 'unpacked'
     [void][IO.Directory]::CreateDirectory($unpacked)
+    [Console]::Error.WriteLine('Unpacking Classify...')
     & "$nativeSystem\tar.exe" -xf $archive -C $unpacked
-    if ($LASTEXITCODE -ne 0 -or !(Test-Install $unpacked)) { throw 'Incomplete Classify archive.' }
+    if ($LASTEXITCODE -ne 0) { throw "tar.exe exited with code $LASTEXITCODE unpacking $archive" }
+    if (!(Test-Install $unpacked)) { throw 'Incomplete Classify archive.' }
     if ($Server) {
         $launcher = Join-Path $unpacked 'start.cmd'
         Get-Download 'https://raw.githubusercontent.com/nativelang/classify/90bbb5b0921ae8f013af100e08a100cf0dcdf45b/self-hosting/start.cmd' $launcher

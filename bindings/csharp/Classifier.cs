@@ -101,19 +101,32 @@ public sealed class Classifier : IDisposable
         if (windows)
         {
             var shell = Path.Combine(Environment.SystemDirectory, "WindowsPowerShell", "v1.0", "powershell.exe");
-            var install = new ProcessStartInfo(shell) { UseShellExecute = false, RedirectStandardInput = true, StandardInputEncoding = new UTF8Encoding(false), RedirectStandardOutput = true, StandardOutputEncoding = Encoding.UTF8 };
-            foreach (var arg in new[] { "-NoProfile", "-NonInteractive", "-Command", "& ([ScriptBlock]::Create([Console]::In.ReadToEnd()))" })
+            var install = new ProcessStartInfo(shell)
+            {
+                UseShellExecute = false,
+                RedirectStandardInput = true,
+                StandardInputEncoding = new UTF8Encoding(false),
+                RedirectStandardOutput = true,
+                StandardOutputEncoding = Encoding.UTF8
+            };
+            // stdout carries the executable path on success or the PowerShell error on failure.
+            const string command = "try { & ([ScriptBlock]::Create([Console]::In.ReadToEnd())) } " +
+                "catch { [Console]::Out.WriteLine($_.Exception.Message); exit 1 }";
+            foreach (var arg in new[] { "-NoProfile", "-NonInteractive", "-Command", command })
                 install.ArgumentList.Add(arg);
             using var proc = Process.Start(install) ?? throw new IOException("Could not install Classify");
             proc.StandardInput.Write(reader.ReadToEnd());
             proc.StandardInput.Close();
-            var path = proc.StandardOutput.ReadToEnd().TrimEnd();
+            var output = proc.StandardOutput.ReadToEnd().TrimEnd();
             proc.WaitForExit();
-            if (proc.ExitCode != 0 || path.Length == 0) throw new IOException("Classify installation failed");
-            info.FileName = path;
+            if (proc.ExitCode != 0)
+                throw new IOException($"Classify installer exited with code {proc.ExitCode}. {output}".TrimEnd());
+            if (output.Length == 0)
+                throw new IOException("Classify installer returned an empty executable path.");
+            info.FileName = output;
             info.ArgumentList.Add("infer");
             info.ArgumentList.Add("--profile");
-            info.ArgumentList.Add(Path.Combine(Path.GetDirectoryName(path)!, "model", "profile.json"));
+            info.ArgumentList.Add(Path.Combine(Path.GetDirectoryName(output)!, "model", "profile.json"));
         }
         else
         {

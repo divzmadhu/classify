@@ -31,17 +31,39 @@ jobs:
         uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
         with:
           dotnet-version: '10.0.x'
-      - name: Run the C# example with a fresh Windows model cache
+      - name: Build the C# example using the package from this checkout
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          dotnet build examples/csharp/Sentiment.csproj
+          $feed = Join-Path $env:RUNNER_TEMP 'nuget-feed'
+          dotnet pack bindings/csharp/NativeLang.Classify.csproj --output $feed
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Push-Location examples/csharp/bin/Debug/net10.0
+          dotnet restore examples/csharp/Sentiment.csproj --source $feed --packages "$env:RUNNER_TEMP/nuget-packages"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build examples/csharp/Sentiment.csproj --no-restore
+      - name: Check the C# exception for a failed download
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: examples/csharp/bin/Debug/net10.0
+        env:
+          HTTPS_PROXY: http://127.0.0.1:1
+          NO_PROXY: ''
+        run: |
+          $env:USERPROFILE = Join-Path $env:RUNNER_TEMP 'csharp-profile'
+          $proc = Start-Process .\Sentiment.exe -NoNewWindow -Wait -PassThru -RedirectStandardError install-error.txt
+          $errorText = Get-Content install-error.txt -Raw
+          if ($proc.ExitCode -eq 0 -or $errorText -notmatch 'IOException: Classify installer exited with code 1. curl.exe exited with code 7') {
+            throw "Missing download failure in the C# exception: $errorText"
+          }
+      - name: Retry the C# example with the model cache from the failed download
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:USERPROFILE = Join-Path $env:RUNNER_TEMP 'csharp-profile'
+          Set-Location examples/csharp/bin/Debug/net10.0
           $result = .\Sentiment.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ($result[0] -ne 'negative') { throw "Unexpected classification: $result" }
-          Pop-Location
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
