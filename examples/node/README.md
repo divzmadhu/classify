@@ -14,4 +14,4 @@ await classify("This is a terrible movie", categories);
 
 Use example reviews and get a score for every category in [JavaScript](https://github.com/nativelang/classify/blob/main/examples/node/sentiment.mjs) or [TypeScript](https://github.com/nativelang/classify/blob/main/examples/node/sentiment.mts)
 
-[Choose Compact or Standard and speed up startup](../../docs/service.md).
+[Try a larger language model or speed up startup between runs](../../docs/service.md).
