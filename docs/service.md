@@ -1,31 +1,50 @@
 # Choose a model and speed up startup
 
-Your first call downloads the model you select. Compact is the default (about 1.6 GB). Standard is larger (about 2.5 GB). Each model downloads once. This can take minutes depending on your connection. Loading either model from disk can take several seconds.
+Classify uses a small language model called **Compact** by default. Its download is about 1.6 GB. You can try **Standard**, a larger language model (about 2.5 GB), on the same text and categories. Your classification code stays the same.
 
-For repeated runs, enable the background service so your next script can reuse a model that’s already loaded. To use Standard, set both variables in the terminal where you launch your app. For Compact, set only `NATIVELANG_CLASSIFY_SERVICE=1` in a fresh terminal.
+## Keep the model ready between runs
+
+Your first call downloads the model once, which can take minutes depending on your connection. Even after the download, loading the model from disk can take several seconds each time your script starts. Enable the background service to keep it in memory for the next run.
 
 **macOS or Linux**
 
 ```sh
-export NATIVELANG_CLASSIFY_MODEL=standard
 export NATIVELANG_CLASSIFY_SERVICE=1
 ```
 
 <details>
 <summary>Windows</summary>
 
-Open PowerShell and run both commands.
+Run this command in PowerShell.
 
 ```powershell
-$env:NATIVELANG_CLASSIFY_MODEL = 'standard'
 $env:NATIVELANG_CLASSIFY_SERVICE = '1'
 ```
 
 </details>
 
-Run your usual classification code in Python, JavaScript/TypeScript, Java, C#, Go or Rust. To switch back, set `NATIVELANG_CLASSIFY_MODEL` to `compact` and restart your app.
+Start your app from that terminal. The first call starts the service and loads the model. Other apps under your account can reuse it. After 15 minutes without a request, the service exits and frees the memory.
 
-With the service enabled, the first call starts it and loads your selected model. Other apps running under your account using the same model reuse it. After 15 minutes without a request, Classify frees the memory. The next call loads the model again.
+## Try the larger model
+
+Set the model before starting your app. This works with or without the background service.
+
+**macOS or Linux**
+
+```sh
+export NATIVELANG_CLASSIFY_MODEL=standard
+```
+
+<details>
+<summary>Windows</summary>
+
+```powershell
+$env:NATIVELANG_CLASSIFY_MODEL = 'standard'
+```
+
+</details>
+
+Run your usual classification code. To switch back to the smaller model, change `standard` to `compact` and restart your app.
 
 ## Check or stop the service
 

@@ -10,7 +10,7 @@ This is a manual release check. It accepts published `X.0.0` versions with X ≥
 
 ## What runs
 
-Each of the six supported OS and processor combinations gets a fresh GitHub-hosted runner for Compact and another for Standard. The matrix covers Apple Silicon and Intel macOS 15, Ubuntu 24.04 on ARM64 and x64, Windows 11 ARM64 and Windows Server 2022 x64. Each job builds clients in Python, JavaScript, TypeScript, Java, C#, Go, Rust and native C. The six language packages come from their public registries at the requested version. The C client links the verified SDK for its model and processor. JavaScript and TypeScript share the Node binding.
+Each of the six supported OS and processor combinations gets two fresh GitHub-hosted runners, one for the small language model (Compact) and one for the larger model (Standard). The matrix covers Apple Silicon and Intel macOS 15, Ubuntu 24.04 on ARM64 and x64, Windows 11 ARM64 and Windows Server 2022 x64. Each job builds clients in Python, JavaScript, TypeScript, Java, C#, Go, Rust and native C. The six language packages come from their public registries at the requested version. The C client links the verified SDK for its model and processor. JavaScript and TypeScript share the Node binding.
 
 Each benchmark uses the default hardware selection of the portable release on that runner. The harness checks each client’s reported processor architecture. The JSON records the CPU, OS, model profile, release commit, and artifact hashes. The native logs record backend selection when the runtime reports it. Results describe the hardware GitHub supplied for that run.
 

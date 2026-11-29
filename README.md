@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-People can say the same thing in many ways. Classify turns their words into a category your code can act on. Classify is free and runs on your computer, so your text stays there.
+Classify helps your code understand text by sorting it into categories you define. It’s free and runs on your computer, so your text stays there.
 
 ```python
 from nativelang_classify import classify
@@ -15,7 +15,7 @@ classify("This is a terrible movie", categories)
 # returns "negative"
 ```
 
-**Why use Classify?** Install the package and call `classify`. On first use, Classify downloads your selected model and runs it locally without a separate model server. It handles the prompt and returns a category your code can use.
+On your first call, Classify downloads a small language model called **Compact**. The package sets it up for you and uses your categories to ask the model for a match. You can try a larger language model called **Standard** with the same code. [How to switch models](docs/service.md#try-the-larger-model).
 
 <a id="examples"></a>
 
@@ -28,4 +28,4 @@ classify("This is a terrible movie", categories)
 ## Use Classify in your app
 
 - Guide Classify with examples, compare scores across categories, and set a minimum score for a match. [Explore the API](docs/API.md).
-- Classify uses Compact by default. For Standard, set `NATIVELANG_CLASSIFY_MODEL=standard`. Either model can take several seconds to load. For faster startup between runs, set `NATIVELANG_CLASSIFY_SERVICE=1`. [Choose a model and enable the service](docs/service.md).
+- Loading a model can take several seconds each time your script starts. [Keep the model in memory for the next run](docs/service.md#keep-the-model-ready-between-runs).

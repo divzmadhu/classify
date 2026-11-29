@@ -1,10 +1,10 @@
 # Local API with curl
 
-Send a review to Classify on your computer and get its sentiment back.
+Send a movie review to a server running on your computer and read its category from the response.
 
 ## 1. Start the server
 
-In an empty folder, run the installer once. It downloads the server with Compact (about 1.6 GB) by default. To use Standard (about 2.5 GB), select it before installing.
+Run the installer in an empty folder. By default it downloads the server with a small language model called Compact (about 1.6 GB). To try the larger model, Standard (about 2.5 GB), select it before installing.
 
 **macOS or Linux**
 

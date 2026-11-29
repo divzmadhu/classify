@@ -15,7 +15,7 @@ Update the Classify dependency in your project, then rebuild or restart your app
 
 A running service can keep serving the previous version after you upgrade the package. It exits after 15 minutes without a request. The next app to call Classify starts the service using its installed package.
 
-To switch immediately, close apps using the service and run the stop command with the same `NATIVELANG_CLASSIFY_MODEL` setting as your app. If you run both Compact and Standard, stop each one. Then start your updated app.
+To switch immediately, close apps using the service and run the stop command with the same `NATIVELANG_CLASSIFY_MODEL` setting as your app. If your apps use two different language models, stop the service for each one. Then start your updated app.
 
 **macOS or Linux**
 

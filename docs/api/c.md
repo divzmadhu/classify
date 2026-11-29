@@ -1,6 +1,6 @@
 # C API
 
-Include `classify.h`. Open a model with `classify_open(path_to_profile_json, &error)` and reuse the handle across calls. The profile path selects Compact or Standard. [Download a model for C](../../examples/c/BUILD.md).
+Include `classify.h`. Pass the `profile.json` file from your downloaded language model to `classify_open(path_to_profile_json, &error)`. Reuse the returned handle across calls. [Download a model for C](../../examples/c/BUILD.md).
 
 ## Get a label
 

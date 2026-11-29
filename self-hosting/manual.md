@@ -1,10 +1,10 @@
 # Run Classify in Docker or from an archive
 
-Use a Docker image to run the HTTP server in a container. Choose a native archive to run the server directly with a model you select. Both include the model and work offline. For a server that downloads the right files automatically, [use the installer](README.md).
+Use a Docker image to run the HTTP server in a container. Choose a native archive to run the server directly on your computer. Both downloads include a language model and work offline. The commands below use the small model, Compact. You can also download a larger model called Standard. For a server that downloads the right files automatically, [use the installer](README.md).
 
 ## Docker
 
-[Download and verify the image](#choose-and-verify-a-download) for your Docker processor. Use Linux container mode. From the download folder, load the image and start a container. These commands use the default ARM64 image.
+[Download and verify the image](#choose-and-verify-a-download) for the processor Docker runs on. Use Linux container mode. From the download folder, load the image and start a container. These commands use the default ARM64 image.
 
 ```sh
 docker load -i classify-image-0.1.0-dm-classify-compact-r3-linux-arm64.oci.tar
@@ -77,7 +77,7 @@ When [the local health page](http://127.0.0.1:8080/health) shows `ok`, the serve
 
 ### Compact
 
-Compact is the default model (about 1.6 GB). Each download below includes the model. Pick a Docker image to run a container or a native server to run the program directly.
+Each download below includes Compact, the small language model (about 1.6 GB). Pick a Docker image to run a container or a native server to run the program directly.
 
 | Download | SHA-256 |
 | --- | --- |
@@ -96,7 +96,7 @@ Run `shasum -a 256 FILENAME` on macOS or `sha256sum FILENAME` on Linux, replacin
 
 ### Standard
 
-Standard is the larger optional model (about 2.5 GB). Its servers and Docker images are split into two downloads. Choose the archive for your computer and download both parts.
+Standard is the larger language model (about 2.5 GB). Its servers and Docker images are split into two downloads. Choose the archive for your computer and download both parts.
 
 For the [Standard servers and Docker images](https://github.com/nativelang/classify-artifacts/releases/tag/v0.1.0-dm-classify-standard-r1-manual), the SHA-256 checksum for `downloads.json` is `01430ddd1a9ba0d319e561c95be4dfbe978b3f27686b6fd5b67acd091e59bf67`. Choose a `classify-server-` archive to run directly or a `classify-image-` archive for Docker. The [accelerated server releases](#optional-accelerated-servers) have their own index checksums.
 
