@@ -11,6 +11,8 @@ Update the Classify dependency in your project, then rebuild or restart your app
 | Rust | Run `cargo add nativelang-classify@VERSION`, replacing `VERSION` with the [release number](https://github.com/nativelang/classify/releases/latest) without the leading `v`. |
 | Java | In `pom.xml`, set the version of `io.github.nativelang:classify` to the [release number on Maven Central](https://central.sonatype.com/artifact/io.github.nativelang/classify). |
 
+To pin a particular model across SDK updates, set its exact ID in your environment. [Model selection](service.md#model-ids-and-aliases)
+
 ## If you use the background service
 
 A running service can keep serving the previous version after you upgrade the package. It exits after 15 minutes without a request. The next app to call Classify starts the service using its installed package.

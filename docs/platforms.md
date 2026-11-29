@@ -21,6 +21,8 @@ The default download includes the 1.5B Q8_0 model (Compact, about 1.6 GB). The 4
 | Go | Go 1.20 or later |
 | Rust | Cargo |
 
+Compare request latency on the platform and language you deploy. [Performance measurements](performance/README.md)
+
 <details>
 <summary>Linux on a minimal installation</summary>
 

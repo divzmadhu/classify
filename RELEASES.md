@@ -6,14 +6,16 @@ The language packages and the [HTTP server installer](self-hosting/README.md) do
 
 ## Choose a model
 
-The default model is **1.5B Q8_0 r3** (Compact, about 1.6 GB). The larger model is **4B Q4_K_M r1** (Standard, about 2.5 GB). Published ZIP filenames retain the original release IDs. [Exact selectors and aliases](docs/service.md#model-ids-and-aliases). With a language package, [select Standard](docs/service.md) to download it automatically on first use. For a C app you need the model ZIP and the matching C library for your computer.
+The default model is **1.5B Q8_0 r3** (Compact, about 1.6 GB). The larger model is **4B Q4_K_M r1** (Standard, about 2.5 GB). [Exact selectors and aliases](docs/service.md#model-ids-and-aliases). With a language package, [select Standard](docs/service.md) to download it automatically on first use. For a C app you need the model ZIP and the matching C library for your computer.
 
 | Model ZIP (single file) | Exact model ID | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| [Compact](https://huggingface.co/nativelang/classify-models/resolve/47ab2a3f4280647a64e6ac307f262a74a1b4694e/models/dm-classify-compact-r3.zip) | `nativelang-classify-1.5b-q8_0-r3` | 1,578,269,501 | `37f6090c9760d46543fff5587ba1cdeef84cf55e02723a5923a3c866364deaa9` |
-| [Standard](https://huggingface.co/nativelang/classify-models/resolve/47ab2a3f4280647a64e6ac307f262a74a1b4694e/models/dm-classify-standard-r1.zip) | `nativelang-classify-4b-q4_k_m-r1` | 2,450,864,999 | `1345fb5f8a2ec9ee30d46acc8ec4bcc28991a0c4442353d5652f83d2ce36de40` |
+| [Compact](https://huggingface.co/nativelang/classify-models/resolve/38942482f0e769c471142c42702c23b14339bb73/models/nativelang-classify-1.5b-q8_0-r3.zip) | `nativelang-classify-1.5b-q8_0-r3` | 1,578,269,501 | `37f6090c9760d46543fff5587ba1cdeef84cf55e02723a5923a3c866364deaa9` |
+| [Standard](https://huggingface.co/nativelang/classify-models/resolve/38942482f0e769c471142c42702c23b14339bb73/models/nativelang-classify-4b-q4_k_m-r1.zip) | `nativelang-classify-4b-q4_k_m-r1` | 2,450,864,999 | `1345fb5f8a2ec9ee30d46acc8ec4bcc28991a0c4442353d5652f83d2ce36de40` |
 
 GitHub also carries the [Compact ZIP](https://github.com/nativelang/classify-artifacts/releases/download/v0.1.0-dm-classify-compact-r3-model/dm-classify-compact-r3.zip) and the [Standard ZIP in two parts](https://github.com/nativelang/classify-artifacts/releases/tag/v0.1.0-dm-classify-standard-r1-model-manual). To [join the two parts](self-hosting/manual.md#join-the-two-parts), use the model release’s index checksum `28c96430f276902fbd88aba50110bc73af6cec3cacc6aa2445baa09e911ecb2f`. Check the completed ZIP against the table.
+
+Compare the models on 100- and 500-character inputs for your platform. [Request latency](docs/performance/README.md)
 
 ## Find the C library for your computer
 
@@ -43,6 +45,10 @@ The separate accelerated SDKs below expose the JSON function `classify_infer` an
 ## Build the C example
 
 Download the SDK and model for your platform, then [build and run the C example](examples/c/BUILD.md).
+
+## Release notes
+
+[Classify 0.6.0](docs/releases/0.6.0.md)
 
 ## Major release testing
 

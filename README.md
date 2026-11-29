@@ -15,7 +15,7 @@ classify("This is a terrible movie", categories)
 # returns "negative"
 ```
 
-On your first call, Classify downloads the **1.5B Q8_0** language model (Compact). The package sets it up for you and uses your categories to ask the model for a match. You can try the **4B Q4_K_M** model (Standard) with the same code. [How to switch models](docs/service.md#try-the-larger-model).
+On your first call, Classify downloads the **1.5B Q8_0** language model (Compact). The package sets it up for you and uses your categories to ask the model for a match. You can try the **4B Q4_K_M** model (Standard) with the same code. [How to switch models](docs/service.md#try-the-larger-model) · [Compare request latency](docs/performance/README.md).
 
 <a id="examples"></a>
 
