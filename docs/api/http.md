@@ -29,3 +29,5 @@ The category is `negative`. The exact score can vary. See the [API reference](..
 | 200 | The request succeeded. Read `category` for the match. When no category fits, `status` is `unknown` and `category` is `null`. |
 | 400 | The request is invalid, for example if the category list is empty. Read `error.message` for what to change. The error code is `invalid_argument`. |
 | 503 | Classify couldn’t complete the request. The error code is `unavailable`. Read `error.message` for the reason. |
+
+[Upgrade the standalone server](../upgrade.md#if-you-installed-the-c-sdk-or-standalone-server)

@@ -8,4 +8,4 @@ Pass the text and a slice of category names. A match returns `Ok(Some(name))`. I
 
 `classify_detailed(text, &categories, min_score)` accepts a slice of `Category` with `id`, `description` and `examples`. Pass `Some(threshold)` or `None` for the default. The returned `io::Result<Classification>` holds `status`, `category`, `score`, `probabilities` and `unknown_probability`. The category and score are optional. See [how the scores work](../API.md#get-a-score-for-every-category).
 
-[Install and try the Rust example](../../examples/rust/)
+[Install and try the Rust example](../../examples/rust/) · [Upgrade the package](../upgrade.md)
