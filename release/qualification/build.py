@@ -11,7 +11,7 @@ LANGUAGES = ("python", "javascript", "typescript", "go", "rust", "java", "csharp
 EXE = ".exe" if os.name == "nt" else ""
 
 
-def client(language, version, release, work, install):
+def client(language, version, release, work, install, *, source_build=False):
     folder = work / language
     folder.mkdir()
     def run(*args):
@@ -26,21 +26,32 @@ def client(language, version, release, work, install):
     if language == "python":
         run(sys.executable, "-m", "venv", "venv")
         python = folder / ("venv/Scripts/python.exe" if EXE else "venv/bin/python")
-        run(python, "-m", "pip", "install", f"nativelang-classify=={version}")
+        run(python, "-m", "pip", "install", release / "bindings/python" if source_build else f"nativelang-classify=={version}")
         return [python, "-u", source("sentiment.py")]
     if language in ("javascript", "typescript"):
-        run(shutil.which("npm"), "install", "--no-audit", "--no-fund", f"@nativelang/classify@{version}")
+        package = f"@nativelang/classify@{version}"
+        if source_build:
+            subprocess.run([shutil.which("npm"), "pack", "--pack-destination", folder],
+                           cwd=release / "bindings/node", check=True)
+            package, = folder.glob("*.tgz")
+        run(shutil.which("npm"), "install", "--no-audit", "--no-fund", package)
         return ["node", source("sentiment.mjs", "sentiment.mts" if language == "typescript" else "sentiment.mjs")]
     if language == "go":
         source("main.go")
         run("go", "mod", "init", "sentiment")
-        run("go", "get", f"github.com/nativelang/classify/bindings/go@v{version}")
+        module = "github.com/nativelang/classify/bindings/go"
+        if source_build:
+            run("go", "mod", "edit", "-replace", f"{module}={(release / 'bindings/go').as_posix()}")
+        run("go", "get", f"{module}@v{version}")
         run("go", "build", "-o", "sentiment" + EXE, ".")
         return [folder / ("sentiment" + EXE)]
     if language == "rust":
         run("cargo", "init", "--bin", "--name", "sentiment", "--vcs", "none")
         source("main.rs", "src/main.rs")
-        run("cargo", "add", f"nativelang-classify@={version}")
+        if source_build:
+            run("cargo", "add", "--path", release / "bindings/rust")
+        else:
+            run("cargo", "add", f"nativelang-classify@={version}")
         run("cargo", "build", "--release", "--locked")
         return [folder / "target/release" / ("sentiment" + EXE)]
     if language == "java":
@@ -50,7 +61,14 @@ def client(language, version, release, work, install):
         central = "https://repo.maven.apache.org/maven2"
         for artifact, name in [(f"io/github/nativelang/classify/{version}/classify-{version}", "classify"),
                                (f"com/google/code/gson/gson/{gson}/gson-{gson}", "gson")]:
+            if source_build and name == "classify":
+                continue
             run("curl", "-fsSL", "--retry", "3", f"{central}/{artifact}.jar", "-o", name + ".jar")
+        if source_build:
+            bash = str(Path(os.environ["ProgramFiles"]) / "Git/bin/bash.exe") if EXE else "bash"
+            run(bash, (release / "bindings/java/build.sh").as_posix(), "gson.jar", "pkg")
+            jar, = (folder / "pkg").glob("*.jar")
+            shutil.copyfile(jar, folder / "classify.jar")
         cp = os.pathsep.join(map(str, [folder, folder / "classify.jar", folder / "gson.jar"]))
         run("javac", "-cp", cp, source("Sentiment.java"))
         return ["java", "-cp", cp, "Sentiment"]
@@ -61,7 +79,11 @@ def client(language, version, release, work, install):
         package = project.find(".//PackageReference[@Include='NativeLang.Classify']")
         if package is None:
             raise ValueError("The C# example no longer references NativeLang.Classify")
-        package.set("Version", f"[{version}]")
+        if source_build:
+            package.tag = "ProjectReference"
+            package.attrib = {"Include": str(release / "bindings/csharp/NativeLang.Classify.csproj")}
+        else:
+            package.set("Version", f"[{version}]")
         project.write(folder / "Sentiment.csproj", encoding="utf-8")
         run("dotnet", "publish", "Sentiment.csproj", "-c", "Release", "-o", "out",
             "-p:NuGetAudit=false")

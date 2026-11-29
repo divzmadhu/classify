@@ -21,14 +21,14 @@ if [ "${NATIVELANG_CLASSIFY_SERVICE:-}" = 1 ]; then
     fi
     export NATIVELANG_CLASSIFY_MODEL="$service_model"
     case "$(uname -s)/$(uname -m)" in
-        Darwin/arm64) target=darwin-arm64; sha=5f62a82e340fc01dbee0336a17031571065ec842da2a90eac84b20ce08bcbeca ;;
-        Darwin/x86_64) target=darwin-amd64; sha=cc8016295351e2311c586be43db0ce4de232376d661f56e8a552cfad6178f46d ;;
-        Linux/aarch64|Linux/arm64) target=linux-arm64; sha=bbffb551373713e999d531bfebb13e79d5eb28c2deb03ade9ddd29c75b399810 ;;
-        Linux/x86_64) target=linux-amd64; sha=02aa84948484b5cf76f5cc4523e4575ee30eb4a29331dd3431bcc71ca696939e ;;
+        Darwin/arm64) target=darwin-arm64; sha=a646cbb3fc35c2335fc684e3e58e3f1e72af748bf5af6f638ddd9e1cb79174b8 ;;
+        Darwin/x86_64) target=darwin-amd64; sha=e92dd9ebf531542e1d8a5ff292b4ca929e22a5512cc612ed98ef9db9f4354af1 ;;
+        Linux/aarch64|Linux/arm64) target=linux-arm64; sha=e4573faec62b7a5ae823744b3214da0589f618edf6a0eecf35ae91c2e8f791c4 ;;
+        Linux/x86_64) target=linux-amd64; sha=7114435e38dd693a701ba5eb1ddc384527d3627344b3e135bbd07272e6aa35cd ;;
         *) echo 'Unsupported Classify service platform' >&2; exit 1 ;;
     esac
     umask 077
-    bin="${HOME:?}/.nativelang/classify/bin/service-v1.1.1"
+    bin="${HOME:?}/.nativelang/classify/bin/service-v1.2.0"
     cli="$bin/classify"
     mkdir -p "$bin"
     # The executable is replaced atomically. Concurrent installs verify the same bytes.
@@ -36,7 +36,7 @@ if [ "${NATIVELANG_CLASSIFY_SERVICE:-}" = 1 ]; then
         tmp=$(mktemp -d "$bin/.install.XXXXXXXX")
         trap 'rm -rf "$tmp"' EXIT
         curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o "$tmp/sdk.tgz" \
-          "https://github.com/nativelang/classify/releases/download/service-v1.1.1/classify-service-$target.tar.gz"
+          "https://github.com/nativelang/classify/releases/download/service-v1.2.0/classify-service-$target.tar.gz"
         case "$target" in darwin-*) digest="shasum -a 256" ;; *) digest=sha256sum ;; esac
         (cd "$tmp" && printf '%s  sdk.tgz\n' "$sha" | $digest -c - >&2)
         tar -xzf "$tmp/sdk.tgz" -C "$tmp"
@@ -46,7 +46,7 @@ if [ "${NATIVELANG_CLASSIFY_SERVICE:-}" = 1 ]; then
         printf '%s\n' "$sha" > "$tmp/version"
         # Keep the documented control command while clients execute their pinned helper.
         # Older packages can independently replace their original control command.
-        ln -s "service-v1.1.1/classify" "$bin/../classify" 2>/dev/null || [ -e "$bin/../classify" ]
+        ln -s "service-v1.2.0/classify" "$bin/../classify" 2>/dev/null || [ -e "$bin/../classify" ]
         mv "$tmp/version" "$bin/service.version"
         rm -rf "$tmp"
         trap - EXIT
@@ -71,7 +71,7 @@ if [ "$availability" = preview ]; then
     exec "${HOME:?}/.nativelang/classify/preview/bin/classify-service" "$@"
 fi
 export NATIVELANG_CLASSIFY_MODEL="$service_model"
-exec "${HOME:?}/.nativelang/classify/bin/service-v1.1.1/classify" "$@"
+exec "${HOME:?}/.nativelang/classify/bin/service-v1.2.0/classify" "$@"
 CLASSIFY_CONTROL
     if ! cmp -s "$control" "$bin/../classify-service"; then
         chmod 700 "$control"

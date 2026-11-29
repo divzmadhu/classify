@@ -95,7 +95,7 @@ def main():
     host = {"Darwin": "darwin", "Linux": "linux", "Windows": "windows"}[platform.system()]
     arch = "arm64" if platform.machine().lower() in ("arm64", "aarch64") else "amd64"
     pins = json.loads((ROOT / "app/pack/service-hashes.json").read_text())
-    dest = Path.home() / ".nativelang/classify/bin/service-v1.1.1"
+    dest = Path.home() / ".nativelang/classify/bin/service-v1.2.0"
     dest.mkdir(parents=True, exist_ok=True)
     cli = dest / ("classify.exe" if WINDOWS else "classify")
     # CI tests the PR before a release URL exists. Only the helper download is preseeded.

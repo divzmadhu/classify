@@ -31,11 +31,11 @@ if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
     }
     $cpu = (Get-CimInstance Win32_Processor)[0].Architecture
     switch ($cpu) {
-        12 { $target = 'windows-arm64'; $sha = 'f263b9a3a54511419c128fe6678f71fec7aa896d9dc57fb052cc54718cfbee93' }
-        9 { $target = 'windows-amd64'; $sha = 'f940cfdb89948a9eb4da277de7887bf9a793f5b8e2f7a5f631892979dd6a48dc' }
+        12 { $target = 'windows-arm64'; $sha = 'c0be5cc51c768204fa6a9acac4c1b3ae4b25f02d707a7a379e92dc5df97036e4' }
+        9 { $target = 'windows-amd64'; $sha = '1f7829ab156fe3a25612a90c75975ad1cf647482c6cafc8e95437931990a987e' }
         default { throw 'Unsupported Classify service platform' }
     }
-    $bin = Join-Path $env:USERPROFILE '.nativelang\classify\bin\service-v1.1.1'
+    $bin = Join-Path $env:USERPROFILE '.nativelang\classify\bin\service-v1.2.0'
     [void][IO.Directory]::CreateDirectory($bin)
     $cli = Join-Path $bin 'classify.exe'
     $stamp = Join-Path $bin 'service.version'
@@ -50,7 +50,7 @@ if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
             [void][IO.Directory]::CreateDirectory($stage)
             try {
                 $archive = Join-Path $stage 'sdk.tgz'
-                & "$env:SystemRoot\System32\curl.exe" -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o $archive "https://github.com/nativelang/classify/releases/download/service-v1.1.1/classify-service-$target.tar.gz"
+                & "$env:SystemRoot\System32\curl.exe" -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o $archive "https://github.com/nativelang/classify/releases/download/service-v1.2.0/classify-service-$target.tar.gz"
                 if ($LASTEXITCODE -ne 0) { throw "curl.exe exited with code $LASTEXITCODE downloading the Classify service" }
                 Test-Digest $archive $sha
                 & "$env:SystemRoot\System32\tar.exe" -xzf $archive -C $stage
@@ -83,7 +83,7 @@ if ($availability -eq 'preview') {
     $exe = Join-Path $env:USERPROFILE '.nativelang/classify/preview/bin/classify-service.exe'
 } else {
     $env:NATIVELANG_CLASSIFY_MODEL = $serviceModel
-    $exe = Join-Path $env:USERPROFILE '.nativelang/classify/bin/service-v1.1.1/classify.exe'
+    $exe = Join-Path $env:USERPROFILE '.nativelang/classify/bin/service-v1.2.0/classify.exe'
 }
 & $exe @args
 exit $LASTEXITCODE
