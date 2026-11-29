@@ -102,8 +102,10 @@ public final class Classifier implements AutoCloseable {
             try (var writer = install.getOutputStream()) { writer.write(script.getBytes(StandardCharsets.UTF_8)); }
             try (var reader = install.inputReader(StandardCharsets.UTF_8)) {
                 String path = reader.readLine();
+                String serviceModel = reader.readLine();
                 if (install.waitFor() != 0 || path == null) throw new IOException("Classify installation failed");
                 builder = new ProcessBuilder(path, "infer", "--profile", Path.of(path).resolveSibling("model/profile.json").toString());
+                if (serviceModel != null) builder.environment().put("NATIVELANG_CLASSIFY_MODEL", serviceModel);
             } catch (InterruptedException ex) {
                 Thread.currentThread().interrupt();
                 throw new IOException("Classify installation interrupted", ex);

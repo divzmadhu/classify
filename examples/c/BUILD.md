@@ -7,7 +7,7 @@ git clone https://github.com/nativelang/classify.git
 cd classify
 ```
 
-Download [Compact, the small language model][compact], into this folder. From the table below, download the C development kit (SDK) for your processor. It contains the header and library your program needs.
+Download [the 1.5B Q8_0 language model (Compact)][compact], into this folder. From the table below, download the C development kit (SDK) for your processor. It contains the header and library your program needs.
 
 | Computer | ARM64 | x64 |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Download [Compact, the small language model][compact], into this folder. From th
 | Linux | [ARM64 SDK][linux-arm] | [x64 SDK][linux-x64] |
 | Windows | [ARM64 SDK][win-arm] | [x64 SDK][win-x64] |
 
-To try the larger language model, Standard, use its ZIP file in the extraction command below. Both models include the `profile.json` file the example opens. [Model downloads](../../RELEASES.md#choose-a-model)
+To try the 4B Q4_K_M model (Standard), use its ZIP file in the extraction command below. Both models include the `profile.json` file the example opens. [Model downloads](../../RELEASES.md#choose-a-model)
 
 [Download checksums](../../RELEASES.md#find-the-c-library-for-your-computer)
 

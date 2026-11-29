@@ -1,6 +1,6 @@
 # Run Classify in Docker or from an archive
 
-Use a Docker image to run the HTTP server in a container. Choose a native archive to run the server directly on your computer. Both downloads include a language model and work offline. The commands below use the small model, Compact. You can also download a larger model called Standard. For a server that downloads the right files automatically, [use the installer](README.md).
+Use a Docker image to run the HTTP server in a container. Choose a native archive to run the server directly on your computer. Both downloads include a language model and work offline. The commands below use the 1.5B Q8_0 model (Compact). You can also download the 4B Q4_K_M model (Standard). For a server that downloads the right files automatically, [use the installer](README.md).
 
 ## Docker
 
@@ -75,7 +75,7 @@ When [the local health page](http://127.0.0.1:8080/health) shows `ok`, the serve
 
 <a id="compact-r3"></a>
 
-### Compact
+### 1.5B Q8_0 (Compact)
 
 Each download below includes Compact, the small language model (about 1.6 GB). Pick a Docker image to run a container or a native server to run the program directly.
 
@@ -94,7 +94,7 @@ Run `shasum -a 256 FILENAME` on macOS or `sha256sum FILENAME` on Linux, replacin
 
 <a id="standard-r1"></a>
 
-### Standard
+### 4B Q4_K_M (Standard)
 
 Standard is the larger language model (about 2.5 GB). Its servers and Docker images are split into two downloads. Choose the archive for your computer and download both parts.
 

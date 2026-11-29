@@ -1,0 +1,42 @@
+{
+  "default": "dm-classify-1.5b-q8_0-r3",
+  "models": [
+    {
+      "id": "dm-classify-0.6b-q8_0-r1",
+      "aliases": [
+        "tiny"
+      ],
+      "availability": "preview",
+      "profile_sha256": "926604b0747b269d6e75f4bcb64b6504b03dbce5dda97c4ea8aff664734e2049"
+    },
+    {
+      "id": "dm-classify-1.5b-q8_0-r3",
+      "aliases": [
+        "compact",
+        "small",
+        "dm-classify-compact-r3"
+      ],
+      "availability": "public",
+      "package": "compact-r3",
+      "service": "compact"
+    },
+    {
+      "id": "dm-classify-4b-q4_k_m-r1",
+      "aliases": [
+        "standard",
+        "dm-classify-standard-r1"
+      ],
+      "availability": "public",
+      "package": "standard-r1",
+      "service": "standard"
+    },
+    {
+      "id": "dm-classify-32b-q4_k_m-r1",
+      "aliases": [
+        "large",
+        "dm-classify-large-r1"
+      ],
+      "availability": "private"
+    }
+  ]
+}

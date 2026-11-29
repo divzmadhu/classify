@@ -190,11 +190,19 @@ def run(args):
             raise SystemExit("One or more clients failed")
 
 
+def public_selector(value):
+    catalog = json.loads((Path(__file__).resolve().parents[2] / "app/models.json").read_text())
+    for entry in catalog["models"]:
+        if value in (entry["id"], *entry["aliases"]) and entry["availability"] == "public":
+            return entry["service"]
+    raise argparse.ArgumentTypeError("qualification needs a published model ID or alias")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--version", required=True)
     p.add_argument("--runner", required=True)
-    p.add_argument("--model", choices=("compact", "standard"), required=True)
+    p.add_argument("--model", type=public_selector, required=True)
     p.add_argument("--release", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--eval", choices=LANGUAGES)

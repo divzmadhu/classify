@@ -2,16 +2,33 @@
 # Start the published local CLI. Requests and responses are JSON Lines.
 set -eu
 
-selection=${NATIVELANG_CLASSIFY_MODEL:-compact}
-case "$selection" in
-    compact|standard) ;;
-    *) echo 'NATIVELANG_CLASSIFY_MODEL must be compact or standard' >&2; exit 1 ;;
+# BEGIN MODEL SELECTORS
+requested=${NATIVELANG_CLASSIFY_MODEL:-dm-classify-1.5b-q8_0-r3}
+case "$requested" in
+    dm-classify-0.6b-q8_0-r1|tiny) model_id='dm-classify-0.6b-q8_0-r1'; selection=''; service_model='dm-classify-0.6b-q8_0-r1'; availability='preview'; expected_profile='926604b0747b269d6e75f4bcb64b6504b03dbce5dda97c4ea8aff664734e2049' ;;
+    dm-classify-1.5b-q8_0-r3|compact|small|dm-classify-compact-r3) model_id='dm-classify-1.5b-q8_0-r3'; selection='compact-r3'; service_model='compact'; availability='public'; expected_profile='' ;;
+    dm-classify-4b-q4_k_m-r1|standard|dm-classify-standard-r1) model_id='dm-classify-4b-q4_k_m-r1'; selection='standard-r1'; service_model='standard'; availability='public'; expected_profile='' ;;
+    dm-classify-32b-q4_k_m-r1|large|dm-classify-large-r1) model_id='dm-classify-32b-q4_k_m-r1'; selection=''; service_model='dm-classify-32b-q4_k_m-r1'; availability='private'; expected_profile='' ;;
+    *) echo "Unknown NATIVELANG_CLASSIFY_MODEL: $requested" >&2; exit 1 ;;
 esac
+if [ "$availability" = private ]; then echo "$model_id is private and has no SDK download" >&2; exit 1; fi
+# END MODEL SELECTORS
+# Resolve the selected native bundle.
+if [ "$availability" = preview ]; then
+    local_dir="${HOME:?}/.nativelang/classify/preview/$model_id"
+    if [ ! -x "$local_dir/classify" ] || [ ! -f "$local_dir/model/profile.json" ] || [ ! -f "$local_dir/model/model.gguf" ]; then
+        echo "Stage the private $model_id bundle in $local_dir first" >&2; exit 1
+    fi
+    case "$(uname -s)" in Darwin) digest="shasum -a 256" ;; *) digest=sha256sum ;; esac
+    (cd "$local_dir/model" && printf '%s  profile.json\n' "$expected_profile" | $digest -c - >/dev/null)
+    if [ "${1:-}" = --locate ]; then printf '%s\n' "$local_dir/classify"; exit 0; fi
+    exec "$local_dir/classify" infer --profile "$local_dir/model/profile.json"
+fi
 platform="$(uname -s)/$(uname -m)"
 [ "$platform" != Linux/arm64 ] || platform=Linux/aarch64
 found=
 while IFS=, read -r host target version model tag parts sha; do
-    if [ "$host" = "$platform" ] && [ "${model%%-*}" = "$selection" ]; then found=1; break; fi
+    if [ "$host" = "$platform" ] && [ "$model" = "$selection" ]; then found=1; break; fi
 done <<'CLASSIFY_RELEASES'
 platform,target,version,model,tag,parts,sha256
 Darwin/arm64,aarch64-apple-darwin,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,666b9583ff4794f1537af8b6d2b60e98c383ebb87892b990066c68a1c02d219b

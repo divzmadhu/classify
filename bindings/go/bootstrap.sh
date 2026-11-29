@@ -2,12 +2,24 @@
 # Start the published local CLI. Requests and responses are JSON Lines.
 set -eu
 
-selection=${NATIVELANG_CLASSIFY_MODEL:-compact}
-case "$selection" in
-    compact|standard) ;;
-    *) echo 'NATIVELANG_CLASSIFY_MODEL must be compact or standard' >&2; exit 1 ;;
+# BEGIN MODEL SELECTORS
+requested=${NATIVELANG_CLASSIFY_MODEL:-dm-classify-1.5b-q8_0-r3}
+case "$requested" in
+    dm-classify-0.6b-q8_0-r1|tiny) model_id='dm-classify-0.6b-q8_0-r1'; selection=''; service_model='dm-classify-0.6b-q8_0-r1'; availability='preview'; expected_profile='926604b0747b269d6e75f4bcb64b6504b03dbce5dda97c4ea8aff664734e2049' ;;
+    dm-classify-1.5b-q8_0-r3|compact|small|dm-classify-compact-r3) model_id='dm-classify-1.5b-q8_0-r3'; selection='compact-r3'; service_model='compact'; availability='public'; expected_profile='' ;;
+    dm-classify-4b-q4_k_m-r1|standard|dm-classify-standard-r1) model_id='dm-classify-4b-q4_k_m-r1'; selection='standard-r1'; service_model='standard'; availability='public'; expected_profile='' ;;
+    dm-classify-32b-q4_k_m-r1|large|dm-classify-large-r1) model_id='dm-classify-32b-q4_k_m-r1'; selection=''; service_model='dm-classify-32b-q4_k_m-r1'; availability='private'; expected_profile='' ;;
+    *) echo "Unknown NATIVELANG_CLASSIFY_MODEL: $requested" >&2; exit 1 ;;
 esac
+if [ "$availability" = private ]; then echo "$model_id is private and has no SDK download" >&2; exit 1; fi
+# END MODEL SELECTORS
 if [ "${NATIVELANG_CLASSIFY_SERVICE:-}" = 1 ]; then
+    preview="${HOME:?}/.nativelang/classify/preview/bin/classify-service"
+    if [ "$availability" = preview ]; then
+        [ -x "$preview" ] || { echo "Build the preview service for $model_id first" >&2; exit 1; }
+        exec "$preview" infer
+    fi
+    export NATIVELANG_CLASSIFY_MODEL="$service_model"
     case "$(uname -s)/$(uname -m)" in
         Darwin/arm64) target=darwin-arm64; sha=47dc6c6892965d78200ce0e27e78133e3863e40f96cf6106186bd49ea8e20163 ;;
         Darwin/x86_64) target=darwin-amd64; sha=9c9bdcb40b3e38750aec33b4adb8392f41e56559a4cc938c2c330c7dd69a9b66 ;;
@@ -33,21 +45,58 @@ if [ "${NATIVELANG_CLASSIFY_SERVICE:-}" = 1 ]; then
         mv "$tmp/classify" "$cli"
         printf '%s\n' "$sha" > "$tmp/version"
         # Keep the documented control command while clients execute their pinned helper.
-        ln -s "service-v1.1.0/classify" "$tmp/control"
-        mv -f "$tmp/control" "$bin/../classify-service"
         # Older packages can independently replace their original control command.
         ln -s "service-v1.1.0/classify" "$bin/../classify" 2>/dev/null || [ -e "$bin/../classify" ]
         mv "$tmp/version" "$bin/service.version"
         rm -rf "$tmp"
         trap - EXIT
     fi
-    exec "$cli" infer
+    control=$(mktemp "$bin/.control.XXXXXXXX")
+    trap 'rm -f "$control"' EXIT
+    cat > "$control" <<'CLASSIFY_CONTROL'
+#!/bin/sh
+set -eu
+# BEGIN MODEL SELECTORS
+requested=${NATIVELANG_CLASSIFY_MODEL:-dm-classify-1.5b-q8_0-r3}
+case "$requested" in
+    dm-classify-0.6b-q8_0-r1|tiny) model_id='dm-classify-0.6b-q8_0-r1'; selection=''; service_model='dm-classify-0.6b-q8_0-r1'; availability='preview'; expected_profile='926604b0747b269d6e75f4bcb64b6504b03dbce5dda97c4ea8aff664734e2049' ;;
+    dm-classify-1.5b-q8_0-r3|compact|small|dm-classify-compact-r3) model_id='dm-classify-1.5b-q8_0-r3'; selection='compact-r3'; service_model='compact'; availability='public'; expected_profile='' ;;
+    dm-classify-4b-q4_k_m-r1|standard|dm-classify-standard-r1) model_id='dm-classify-4b-q4_k_m-r1'; selection='standard-r1'; service_model='standard'; availability='public'; expected_profile='' ;;
+    dm-classify-32b-q4_k_m-r1|large|dm-classify-large-r1) model_id='dm-classify-32b-q4_k_m-r1'; selection=''; service_model='dm-classify-32b-q4_k_m-r1'; availability='private'; expected_profile='' ;;
+    *) echo "Unknown NATIVELANG_CLASSIFY_MODEL: $requested" >&2; exit 1 ;;
+esac
+if [ "$availability" = private ]; then echo "$model_id is private and has no SDK download" >&2; exit 1; fi
+# END MODEL SELECTORS
+if [ "$availability" = preview ]; then
+    exec "${HOME:?}/.nativelang/classify/preview/bin/classify-service" "$@"
+fi
+export NATIVELANG_CLASSIFY_MODEL="$service_model"
+exec "${HOME:?}/.nativelang/classify/bin/service-v1.1.0/classify" "$@"
+CLASSIFY_CONTROL
+    if ! cmp -s "$control" "$bin/../classify-service"; then
+        chmod 700 "$control"
+        mv -f "$control" "$bin/../classify-service"
+    fi
+    rm -f "$control"
+    trap - EXIT
+    NATIVELANG_CLASSIFY_MODEL="$service_model" exec "$cli" infer
+fi
+# Resolve the selected native bundle.
+if [ "$availability" = preview ]; then
+    local_dir="${HOME:?}/.nativelang/classify/preview/$model_id"
+    if [ ! -x "$local_dir/classify" ] || [ ! -f "$local_dir/model/profile.json" ] || [ ! -f "$local_dir/model/model.gguf" ]; then
+        echo "Stage the private $model_id bundle in $local_dir first" >&2; exit 1
+    fi
+    case "$(uname -s)" in Darwin) digest="shasum -a 256" ;; *) digest=sha256sum ;; esac
+    (cd "$local_dir/model" && printf '%s  profile.json\n' "$expected_profile" | $digest -c - >/dev/null)
+    if [ "${1:-}" = --locate ]; then printf '%s\n' "$local_dir/classify"; exit 0; fi
+    exec "$local_dir/classify" infer --profile "$local_dir/model/profile.json"
 fi
 platform="$(uname -s)/$(uname -m)"
 [ "$platform" != Linux/arm64 ] || platform=Linux/aarch64
 found=
 while IFS=, read -r host target version model tag parts sha; do
-    if [ "$host" = "$platform" ] && [ "${model%%-*}" = "$selection" ]; then found=1; break; fi
+    if [ "$host" = "$platform" ] && [ "$model" = "$selection" ]; then found=1; break; fi
 done <<'CLASSIFY_RELEASES'
 platform,target,version,model,tag,parts,sha256
 Darwin/arm64,aarch64-apple-darwin,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,666b9583ff4794f1537af8b6d2b60e98c383ebb87892b990066c68a1c02d219b

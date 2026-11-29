@@ -4,7 +4,7 @@ Give Classify some text and 1–16 categories. Use the simple call for a categor
 
 [Python](api/python.md) · [JavaScript / TypeScript](api/node.md) · [Java](api/java.md) · [C#](api/csharp.md) · [Go](api/go.md) · [Rust](api/rust.md) · [C](api/c.md) · [HTTP](api/http.md)
 
-[Try a larger language model](service.md#try-the-larger-model) with the same classification calls. To update an existing installation, see [Upgrade Classify](upgrade.md).
+All six language packages select a local model with `NATIVELANG_CLASSIFY_MODEL`. C selects a model by profile path. HTTP clients use the model loaded by their server. [Model IDs and aliases](service.md#model-ids-and-aliases) · [Try a larger language model](service.md#try-the-larger-model) with the same classification calls. To update an existing installation, see [Upgrade Classify](upgrade.md).
 
 ## Choose categories
 

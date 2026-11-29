@@ -35,17 +35,21 @@ if hasattr(os, "register_at_fork"):
 
 
 def _start():
+    env = None
     if os.name == "nt":
         powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
-        exe = Path(subprocess.check_output(
+        lines = subprocess.check_output(
             [str(powershell), "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
              "-File", str(Path(__file__).with_name("install.ps1"))], encoding="utf-8",
-        ).rstrip())
+        ).splitlines()
+        exe = Path(lines[0])
+        if len(lines) == 2:
+            env = {**os.environ, "NATIVELANG_CLASSIFY_MODEL": lines[1]}
         command = [str(exe), "infer", "--profile", str(exe.parent / "model/profile.json")]
     else:
         command = ["/bin/sh", str(Path(__file__).with_name("bootstrap.sh"))]
     return subprocess.Popen(
-        command,
+        command, env=env,
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         encoding="utf-8",

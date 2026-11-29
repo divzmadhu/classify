@@ -8,7 +8,7 @@ Use the same [language package](../README.md#examples) on any of these computers
 | Linux compatible with Debian 12 | 64-bit Intel or AMD (x64), and ARM64 |
 | Windows | 64-bit Intel or AMD (x64), and ARM64 |
 
-The default download includes a small language model called Compact (about 1.6 GB). Standard, the larger model, is about 2.5 GB. Other projects under the same user account can reuse the downloaded model offline. [Choose which model to download](service.md).
+The default download includes the 1.5B Q8_0 model (Compact, about 1.6 GB). The 4B Q4_K_M model (Standard) is about 2.5 GB. Other projects under the same user account can reuse the downloaded model offline. [Choose which model to download](service.md).
 
 ## Language requirements
 
