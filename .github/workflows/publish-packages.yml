@@ -18,7 +18,13 @@ env:
   RUSTUP_TOOLCHAIN: 1.88.0
 
 jobs:
+  first-run:
+    uses: ./.github/workflows/package-first-run.yml
+    permissions:
+      contents: read
+
   prepare:
+    needs: first-run
     if: github.repository == 'nativelang/classify' && github.ref == 'refs/heads/main'
     environment: registry-release
     runs-on: ubuntu-24.04
@@ -130,3 +136,11 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - run: python3 release/verify.py "$VERSION"
+
+  public-first-run:
+    needs: verify
+    uses: ./.github/workflows/package-first-run.yml
+    permissions:
+      contents: read
+    with:
+      version: ${{ inputs.version }}
