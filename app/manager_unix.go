@@ -68,11 +68,11 @@ func escape(s string) string {
 func register(s service, i instance, exe string) error {
 	name := label(i)
 	if runtime.GOOS == "linux" {
-		_, e := managerCommand(nil, "systemd-run", "--user", "--collect", "--unit="+name, "--property=TimeoutStopSec=5s", "--", exe, "daemon", i.ID)
+		_, e := managerCommand(nil, "systemd-run", "--user", "--collect", "--unit="+name, "--property=TimeoutStopSec=5s", "--", exe, s.daemonCommand(), i.ID)
 		return e
 	}
 	// Keep the plist outside LaunchAgents: the service starts only on demand.
-	plist := `<?xml version="1.0"?><plist version="1.0"><dict><key>Label</key><string>` + name + `</string><key>ProgramArguments</key><array><string>` + escape(exe) + `</string><string>daemon</string><string>` + i.ID + `</string></array><key>RunAtLoad</key><true/><key>ExitTimeOut</key><integer>5</integer></dict></plist>`
+	plist := `<?xml version="1.0"?><plist version="1.0"><dict><key>Label</key><string>` + name + `</string><key>ProgramArguments</key><array><string>` + escape(exe) + `</string><string>` + s.daemonCommand() + `</string><string>` + i.ID + `</string></array><key>RunAtLoad</key><true/><key>ExitTimeOut</key><integer>5</integer></dict></plist>`
 	path := s.path(name + ".plist")
 	if e := atomicFile(path, []byte(plist)); e != nil {
 		return e

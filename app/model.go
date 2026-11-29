@@ -37,8 +37,8 @@ func (m *model) snapshot() status {
 	st := m.st
 	m.mu.Unlock()
 	if st.Phase == "downloading" {
-		for _, name := range []string{"package.tar.gz", "server.zip"} {
-			paths, _ := filepath.Glob(filepath.Join(filepath.Dir(m.s.dir), "v*", ".*.partial", name))
+		for _, name := range []string{"package.tar.gz", "server.zip", "part"} {
+			paths, _ := filepath.Glob(filepath.Join(filepath.Dir(m.s.dir), "v*-dm-classify-"+m.s.modelName+"-*", ".*.partial", name))
 			for _, p := range paths {
 				if f, e := os.Stat(p); e == nil {
 					st.Bytes += f.Size()

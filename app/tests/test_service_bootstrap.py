@@ -43,7 +43,12 @@ class ServiceBootstrapTest(unittest.TestCase):
             archive.write_bytes(b"bad")
             self.assertNotEqual(launch().returncode, 0)
             self.assertFalse((work / ".nativelang/classify/bin/classify").exists())
+            legacy = work / ".nativelang/classify/bin/classify"
+            legacy.write_text("original executable")
             archive.write_bytes(good)
             self.assertEqual(launch().stdout, "infer\n")
+            self.assertEqual(legacy.read_text(), "original executable")
+            self.assertTrue((legacy.parent / "classify-service").samefile(
+                work / ".nativelang/classify/bin/service-v1.1.0/classify"))
             archive.unlink()
             self.assertEqual(launch().stdout, "infer\n")

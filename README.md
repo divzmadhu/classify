@@ -15,7 +15,7 @@ classify("This is a terrible movie", categories)
 # returns "negative"
 ```
 
-**Why use Classify?** Install the package and call `classify`. On first use, Classify downloads the model (about 1.6 GB) and runs it locally without a separate model server. It handles the prompt and returns a category your code can use.
+**Why use Classify?** Install the package and call `classify`. On first use, Classify downloads your selected model and runs it locally without a separate model server. It handles the prompt and returns a category your code can use.
 
 <a id="examples"></a>
 
@@ -28,4 +28,4 @@ classify("This is a terrible movie", categories)
 ## Use Classify in your app
 
 - Guide Classify with examples, compare scores across categories, and set a minimum score for a match. [Explore the API](docs/API.md).
-- Speed up repeated calls with a [background service](docs/service.md) that keeps your model in memory between script runs.
+- Classify uses Compact by default. For Standard, set `NATIVELANG_CLASSIFY_MODEL=standard`. Either model can take several seconds to load. For faster startup between runs, set `NATIVELANG_CLASSIFY_SERVICE=1`. [Choose a model and enable the service](docs/service.md).

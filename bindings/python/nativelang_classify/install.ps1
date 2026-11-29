@@ -10,14 +10,17 @@ function Test-Digest($file, $expected) {
     } finally { $sha256.Dispose() }
     if ([BitConverter]::ToString($digest).Replace('-', '') -ne $expected) { throw "Checksum failed for $file" }
 }
+$selection = $env:NATIVELANG_CLASSIFY_MODEL
+if (!$selection) { $selection = 'compact' }
+if ($selection -cnotin 'compact', 'standard') { throw 'NATIVELANG_CLASSIFY_MODEL must be compact or standard' }
 if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
     $cpu = (Get-CimInstance Win32_Processor)[0].Architecture
     switch ($cpu) {
-        12 { $target = 'windows-arm64'; $sha = '4b19322bdc6e869aedc19b42aeb6303d556ba0b912583ec87cdc4f44abe5ef33' }
-        9 { $target = 'windows-amd64'; $sha = 'd0d6d0ceed75755bbcfda5356a5ac65b46a51a2580dcbce31cca7753e69adb1c' }
+        12 { $target = 'windows-arm64'; $sha = '8cff881e9e3996bee04413c6339aa367206a0a87e7bc12b726f440be54de70e8' }
+        9 { $target = 'windows-amd64'; $sha = 'be274c5e5beb43f8725050fde29c15ef002990b8b49ee909ea50551f3b6ab741' }
         default { throw 'Unsupported Classify service platform' }
     }
-    $bin = Join-Path $env:USERPROFILE '.nativelang\classify\bin'
+    $bin = Join-Path $env:USERPROFILE '.nativelang\classify\bin\service-v1.1.0'
     [void][IO.Directory]::CreateDirectory($bin)
     $cli = Join-Path $bin 'classify.exe'
     $stamp = Join-Path $bin 'service.version'
@@ -32,13 +35,20 @@ if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
             [void][IO.Directory]::CreateDirectory($stage)
             try {
                 $archive = Join-Path $stage 'sdk.tgz'
-                & "$env:SystemRoot\System32\curl.exe" -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o $archive "https://github.com/nativelang/classify/releases/download/service-v1.0.1/classify-service-$target.tar.gz"
+                & "$env:SystemRoot\System32\curl.exe" -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o $archive "https://github.com/nativelang/classify/releases/download/service-v1.1.0/classify-service-$target.tar.gz"
                 if ($LASTEXITCODE -ne 0) { throw "curl.exe exited with code $LASTEXITCODE downloading the Classify service" }
                 Test-Digest $archive $sha
                 & "$env:SystemRoot\System32\tar.exe" -xzf $archive -C $stage
                 if ($LASTEXITCODE -ne 0) { throw 'Incomplete Classify service archive' }
                 Move-Item -Force -LiteralPath (Join-Path $stage 'LICENSE.txt') -Destination (Join-Path $bin 'service-LICENSE.txt')
                 Move-Item -Force -LiteralPath (Join-Path $stage 'classify.exe') -Destination $cli
+                # A prior service may still be running its EXE. A CMD entry point
+                # can be refreshed independently while both helpers remain usable.
+                $control = Join-Path $stage 'classify.cmd'
+                [IO.File]::WriteAllText($control, '@"%~dp0service-v1.1.0\classify.exe" %*' + [Environment]::NewLine)
+                Move-Item -Force -LiteralPath $control -Destination (Join-Path (Split-Path $bin) 'classify.cmd')
+                $legacy = Join-Path (Split-Path $bin) 'classify.exe'
+                if (![IO.File]::Exists($legacy)) { [IO.File]::Copy($cli, $legacy) }
                 [IO.File]::WriteAllText($stamp, $sha)
             } finally { Remove-Item -Recurse -Force -LiteralPath $stage }
         }
@@ -54,11 +64,17 @@ Linux/aarch64,aarch64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-comp
 Linux/x86_64,x86_64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,f245e326547df8a090ea6a2d551c0658409346451f764528b6f837dd391d74c5
 Windows/ARM64,aarch64-pc-windows-msvc,0.1.0,compact-r3,v0.1.0-dm-classify-compact-r3-desktop,1,b5ef5a9dbccef6f4a69de7bb1248f6f3cb6a1fe6ffb4b20c02b41254b24aa7a5
 Windows/AMD64,x86_64-pc-windows-msvc,0.1.0,compact-r3,v0.1.0-dm-classify-compact-r3-desktop,1,683798bee161c422bd97391bd8ed194f3922314609a703d0f3a048ea94dd99cb
+Darwin/arm64,aarch64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,3eedbb8f729369754ace0d6daa83aea26d322723d0d499956c011b320701ba88
+Darwin/x86_64,x86_64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,998aee9d4eb1d895222185243a0e0c6e9381c1b99f22dee74baf67dccc40d95c
+Linux/aarch64,aarch64-unknown-linux-gnu,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,81d64421a9cf61490944e73816a9511463492ab1214249dc0a87e3967bcf3ec2
+Linux/x86_64,x86_64-unknown-linux-gnu,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,bcfb9216007748678c417f517f19405c661c6e5d3fe48fc882690e5824c668fe
+Windows/ARM64,aarch64-pc-windows-msvc,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,7463ae150d1aa12fa2ce0f6b2c1a9c8723b56de862d1fe87180684648bd63030
+Windows/AMD64,x86_64-pc-windows-msvc,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,fa7fddf19ed3ee54294d9c791a0a9f8009954cdd7dee2b00532731d524bcea0b
 '@ | ConvertFrom-Csv
 $cpu = (Get-CimInstance Win32_Processor)[0].Architecture
 $platform = switch ($cpu) { 9 { 'Windows/AMD64' } 12 { 'Windows/ARM64' } }
 $nativeSystem = if ([Environment]::Is64BitProcess) { "$env:SystemRoot\System32" } else { "$env:SystemRoot\Sysnative" }
-$release = $releases | Where-Object platform -eq $platform
+$release = $releases | Where-Object { $_.platform -eq $platform -and $_.model.Split('-')[0] -ceq $selection }
 if (!$release -or ![Environment]::Is64BitOperatingSystem) { throw 'Classify requires x64 or ARM64 Windows.' }
 $model = "dm-classify-$($release.model)"
 $tag = $release.tag

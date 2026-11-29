@@ -1,4 +1,5 @@
 """Offline first-install and recovery tests. Run with python3 -m unittest discover -s app/tests."""
+import csv
 import hashlib
 import os
 from pathlib import Path
@@ -31,6 +32,7 @@ class EmbeddedBootstrapTests(unittest.TestCase):
 
 class BootstrapTests(unittest.TestCase):
     force_intel = False
+    selection = "compact"
 
     def setUp(self):
         host = (platform.system(), platform.machine())
@@ -45,6 +47,12 @@ class BootstrapTests(unittest.TestCase):
         archive_id = "0.1.0-dm-classify-compact-r3" if intel else TAG[1:]
         tag = "v" + archive_id + ("-desktop" if intel else "")
         self.parts = 2 if self.force_intel else 1
+        if self.selection == "standard":
+            with SCRIPT.with_name("releases.csv").open() as stream:
+                row = next(r for r in csv.DictReader(stream)
+                           if r["target"] == target and r["model"] == "standard-r1")
+            tag, pin, self.parts = row["tag"], row["sha256"], int(row["parts"])
+            archive_id = tag[1:]
         directory = tempfile.TemporaryDirectory(prefix="classify app ")
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
@@ -103,6 +111,10 @@ esac
                         FIXTURE_BARRIER=str(self.barrier),
                         FIXTURE_URL=f"https://github.com/nativelang/classify-artifacts/releases/download/{tag}{'-manual' if self.parts == 2 else ''}/"
                                     f"classify-server-{archive_id}-{target}.tar.gz")
+        self.env.pop("NATIVELANG_CLASSIFY_SERVICE", None)
+        self.env.pop("NATIVELANG_CLASSIFY_MODEL", None)
+        if self.selection != "compact":
+            self.env["NATIVELANG_CLASSIFY_MODEL"] = self.selection
         self.cmd = ["/bin/sh", str(self.script)]
 
     def run_once(self):
@@ -153,6 +165,14 @@ esac
         self.assertEqual(stdout, b'test\n')
         self.assertEqual(self.calls.read_text().splitlines(), ["download"] * (1 + self.parts))
 
+    def test_invalid_model_fails_before_download(self):
+        for service in ("0", "1"):
+            self.env.update(NATIVELANG_CLASSIFY_MODEL="other", NATIVELANG_CLASSIFY_SERVICE=service)
+            result = self.run_once()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(b"compact or standard", result.stderr)
+            self.assertFalse(self.calls.exists())
+
     def test_corrupt_download_never_installs(self):
         original = self.archive.read_bytes()
         self.archive.write_bytes(b"invalid")
@@ -162,6 +182,10 @@ esac
         self.assertFalse(self.installed.exists())
         self.archive.write_bytes(original)
         self.assertEqual(self.run_once().returncode, 0)
+
+
+class StandardBootstrapTests(BootstrapTests):
+    selection = "standard"
 
 
 class IntelMultipartTests(BootstrapTests):

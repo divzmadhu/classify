@@ -24,7 +24,7 @@ def render():
     cases = [f"        {host}) target={target}; sha={pins[target]} ;;"
              for target, host in hosts.items()]
     dispatch = (APP / "pack/launcher.sh").read_text().replace("@UNIX_TARGETS@", "\n".join(cases))
-    shell = sources["native-bootstrap.sh"].replace("set -eu\n", "set -eu\n" + dispatch, 1).encode()
+    shell = sources["native-bootstrap.sh"].replace('platform="$(uname', dispatch + 'platform="$(uname', 1).encode()
     hosts = {"windows-arm64": 12, "windows-amd64": 9}
     cases = [f"        {cpu} {{ $target = '{target}'; $sha = '{pins[target]}' }}" for target, cpu in hosts.items()]
     dispatch = (APP / "pack/launcher.ps1").read_text().replace("@WINDOWS_TARGETS@", "\n".join(cases))

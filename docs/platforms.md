@@ -8,7 +8,7 @@ Use the same [language package](../README.md#examples) on any of these computers
 | Linux compatible with Debian 12 | 64-bit Intel or AMD (x64), and ARM64 |
 | Windows | 64-bit Intel or AMD (x64), and ARM64 |
 
-The first call downloads about 1.6 GB. Other projects you run under the same user account reuse that download and can work offline.
+Allow about 1.6 GB for the Compact download or 2.5 GB for Standard. Other projects under the same user account can reuse the downloaded model offline. [Choose which model to download](service.md).
 
 ## Language requirements
 

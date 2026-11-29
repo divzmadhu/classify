@@ -6,7 +6,7 @@ Add Classify under `<dependencies>` in your Maven `pom.xml`.
 <dependency>
   <groupId>io.github.nativelang</groupId>
   <artifactId>classify</artifactId>
-  <version>0.4.1</version>
+  <version>0.5.0</version>
 </dependency>
 ```
 
@@ -27,4 +27,4 @@ public class Sentiment {
 
 [Use example reviews and get a score for every category](src/main/java/Sentiment.java)
 
-[Speed up startup between runs](../../docs/service.md).
+[Choose Compact or Standard and speed up startup](../../docs/service.md).

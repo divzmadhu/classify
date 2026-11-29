@@ -166,7 +166,7 @@ def run(args):
         install, result["artifacts"] = stage(args.release, work, args.model)
         result["download_and_setup_ms"] = milliseconds(start)
         env = dict(os.environ, HOME=str(work / "home"), USERPROFILE=str(work / "home"),
-                   NATIVELANG_CLASSIFY_SERVICE="0", PYTHONIOENCODING="utf-8")
+                   NATIVELANG_CLASSIFY_MODEL=args.model, NATIVELANG_CLASSIFY_SERVICE="0", PYTHONIOENCODING="utf-8")
         result["native_load_ms"] = native_load(install, env, args.output / "native.log")
         save()
         for language in ([args.eval] if args.eval else LANGUAGES):

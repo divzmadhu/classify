@@ -4,6 +4,8 @@ Give Classify some text and 1–16 categories. Use the simple call for a categor
 
 [Python](api/python.md) · [JavaScript / TypeScript](api/node.md) · [Java](api/java.md) · [C#](api/csharp.md) · [Go](api/go.md) · [Rust](api/rust.md) · [C](api/c.md) · [HTTP](api/http.md)
 
+[Choose Compact or Standard](service.md) before starting your app. Both use the same classification calls.
+
 ## Choose categories
 
 Start with names that explain themselves, such as `positive`, `negative` and `neutral`. A name alone can be ambiguous when two categories use similar language. For example, “my package isn’t here” could mean a shipment is late, or it could mean the carrier marked it delivered and the doorstep is empty. A support team would investigate those cases differently.

@@ -52,7 +52,31 @@ type status struct {
 	InferenceMS int64  `json:"total_inference_ms"`
 	LoadMS      int64  `json:"model_load_ms"`
 }
-type service struct{ dir string }
+type service struct {
+	dir       string
+	modelName string
+}
+
+// Keep the existing Compact registration discoverable by earlier clients.
+func modelService(home, name string) (service, error) {
+	dir := "service"
+	switch name {
+	case "", "compact":
+		name = "compact"
+	case "standard":
+		dir = "service-standard"
+	default:
+		return service{}, errors.New("NATIVELANG_CLASSIFY_MODEL must be compact or standard")
+	}
+	return service{filepath.Join(home, ".nativelang", "classify", dir), name}, nil
+}
+
+func (s service) daemonCommand() string {
+	if s.modelName == "standard" {
+		return "daemon-standard"
+	}
+	return "daemon"
+}
 
 func secret(n int) string {
 	b := make([]byte, n)
@@ -117,6 +141,7 @@ func (s service) native(ctx context.Context) (string, error) {
 		return "", err
 	}
 	defer diagnostics.Close()
+	cmd.Env = append(os.Environ(), "NATIVELANG_CLASSIFY_MODEL="+s.modelName)
 	cmd.Stderr = diagnostics
 	b, e := cmd.Output()
 	return strings.TrimSpace(string(b)), e
@@ -158,7 +183,8 @@ func (s service) report() error {
 			return json.NewEncoder(os.Stdout).Encode(struct {
 				record
 				status
-			}{r, st})
+				Model string `json:"model"`
+			}{r, st, s.modelName})
 		}
 		if owned(s, i, r) {
 			return fmt.Errorf("Classify PID %d is unresponsive; see classify service logs", r.PID)
@@ -181,14 +207,26 @@ func run(args []string) error {
 	if e != nil {
 		return e
 	}
-	s := service{filepath.Join(home, ".nativelang", "classify", "service")}
+	name := os.Getenv("NATIVELANG_CLASSIFY_MODEL")
+	daemon := len(args) == 2 && (args[0] == "daemon" || args[0] == "daemon-standard")
+	if daemon {
+		// OS-managed jobs start outside the client's environment.
+		name = "compact"
+		if args[0] == "daemon-standard" {
+			name = "standard"
+		}
+	}
+	s, e := modelService(home, name)
+	if e != nil {
+		return e
+	}
 	if e = privateDir(s.dir); e != nil {
 		return e
 	}
 	if len(args) > 0 && args[0] == "infer" {
 		return s.bridge()
 	}
-	if len(args) == 2 && args[0] == "daemon" {
+	if daemon {
 		id := args[1]
 		if !validID(id) {
 			return errors.New("invalid instance")

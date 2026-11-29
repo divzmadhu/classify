@@ -14,4 +14,4 @@ classify("This is a terrible movie", categories)
 
 [Use example reviews and get a score for every category](sentiment.py)
 
-[Speed up startup between runs](../../docs/service.md).
+[Choose Compact or Standard and speed up startup](../../docs/service.md).
