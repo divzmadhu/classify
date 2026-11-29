@@ -16,8 +16,8 @@ if ($selection -cnotin 'compact', 'standard') { throw 'NATIVELANG_CLASSIFY_MODEL
 if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
     $cpu = (Get-CimInstance Win32_Processor)[0].Architecture
     switch ($cpu) {
-        12 { $target = 'windows-arm64'; $sha = 'd74db3bcd63d1dbb18dda0a30857feb64b039803842849e164cea334af23bb46' }
-        9 { $target = 'windows-amd64'; $sha = '070e683814f9f41e72f27f5219e57c7eca7adec029892e796c58962ad419d1c6' }
+        12 { $target = 'windows-arm64'; $sha = 'f263b9a3a54511419c128fe6678f71fec7aa896d9dc57fb052cc54718cfbee93' }
+        9 { $target = 'windows-amd64'; $sha = 'f940cfdb89948a9eb4da277de7887bf9a793f5b8e2f7a5f631892979dd6a48dc' }
         default { throw 'Unsupported Classify service platform' }
     }
     $bin = Join-Path $env:USERPROFILE '.nativelang\classify\bin\service-v1.1.1'
@@ -149,7 +149,18 @@ try {
     }
     [IO.Directory]::Move($unpacked, $install)
 } finally {
-    try { if ($stage -and (Test-Path -LiteralPath $stage)) { Remove-Item -LiteralPath $stage -Recurse -Force } }
+    try {
+        # Windows can briefly retain a handle after extraction. Preserve the install result.
+        if ($stage) {
+            for ($attempt = 0; $attempt -lt 8 -and (Test-Path -LiteralPath $stage); $attempt++) {
+                try { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction Stop; break }
+                catch {
+                    if ($attempt -eq 7) { [Console]::Error.WriteLine("Temporary files remain in $stage") }
+                    else { Start-Sleep -Milliseconds 250 }
+                }
+            }
+        }
+    }
     finally { if ($lock) { $lock.Dispose() } }
 }
 if ($Server) { Write-Output 'Installed. Start the server with .\classify-server\start.cmd' }

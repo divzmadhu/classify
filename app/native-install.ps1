@@ -106,7 +106,18 @@ try {
     }
     [IO.Directory]::Move($unpacked, $install)
 } finally {
-    try { if ($stage -and (Test-Path -LiteralPath $stage)) { Remove-Item -LiteralPath $stage -Recurse -Force } }
+    try {
+        # Windows can briefly retain a handle after extraction. Preserve the install result.
+        if ($stage) {
+            for ($attempt = 0; $attempt -lt 8 -and (Test-Path -LiteralPath $stage); $attempt++) {
+                try { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction Stop; break }
+                catch {
+                    if ($attempt -eq 7) { [Console]::Error.WriteLine("Temporary files remain in $stage") }
+                    else { Start-Sleep -Milliseconds 250 }
+                }
+            }
+        }
+    }
     finally { if ($lock) { $lock.Dispose() } }
 }
 if ($Server) { Write-Output 'Installed. Start the server with .\classify-server\start.cmd' }
