@@ -4,7 +4,7 @@ Send a movie review to a server running on your computer and read its category f
 
 ## 1. Start the server
 
-Run the installer in an empty folder. By default it downloads the server with the 1.5B Q8_0 language model (Compact) (about 1.6 GB). To try the 4B Q4_K_M model (Standard, about 2.5 GB), select it before installing.
+Run the installer in an empty folder. By default it downloads the server with the 1.5B Q8_0 language model (Compact, about 1.6 GB). To try the 4B Q4_K_M model (Standard, about 2.5 GB), select it before installing.
 
 **macOS or Linux**
 
