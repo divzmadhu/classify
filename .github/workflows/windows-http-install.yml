@@ -1,7 +1,7 @@
 name: Windows HTTP installer
 on:
   pull_request:
-    paths: ['examples/api/README.md', 'self-hosting/install.cmd', '.github/workflows/windows-http-install.yml']
+    paths: ['examples/api/README.md', 'self-hosting/install.cmd', 'app/native-install.ps1', '.github/workflows/windows-http-install.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,7 +21,11 @@ jobs:
           Set-Location $env:RUNNER_TEMP
           curl.exe -fLO $url
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $model = if ($env:RUNNER_ARCH -eq 'ARM64') { 'standard' } else { 'compact' }
+          $env:NATIVELANG_CLASSIFY_MODEL = $model
           .\install.cmd
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (!(Test-Path .\classify-server\start.cmd)) { throw 'Missing server launcher' }
           if (!(Test-Path .\classify-server\model\model.gguf)) { throw 'Missing server model' }
+          $profile = Get-Content .\classify-server\model\profile.json -Raw | ConvertFrom-Json
+          if ($profile.id -notlike "dm-classify-$model-*") { throw "Unexpected model: $($profile.id)" }

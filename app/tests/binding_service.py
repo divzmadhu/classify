@@ -19,8 +19,8 @@ def run(args, cwd, **settings):
         raise RuntimeError(f"{args[0]} failed ({result.returncode}): {result.stdout[-2000:]}")
     return result.stdout.strip()
 
-def example(key, folder, client_env=None):
-    client_env = client_env or {}
+def example(key, folder, client_env=None, *, check_client=None):
+    cwd = folder
     programs = {"python": "sentiment.py", "node": "sentiment.mjs", "go": "main.go",
                 "java": "src/main/java/Sentiment.java", "csharp": "Program.cs", "rust": "src/main.rs"}
     code = (ROOT / "examples" / key / programs[key]).read_text()
@@ -28,26 +28,26 @@ def example(key, folder, client_env=None):
         run([sys.executable, "-m", "venv", "venv"], folder)
         python = folder / ("venv/Scripts/python.exe" if WINDOWS else "venv/bin/python")
         run([python, "-m", "pip", "install", ROOT / "bindings/python"], folder)
-        output = run([python, "-c", code], folder, **client_env)
+        command = [python, "-c", code]
     elif key == "node":
         npm = shutil.which("npm.cmd" if WINDOWS else "npm")
         run([npm, "pack", "--pack-destination", folder], ROOT / "bindings/node")
         run([npm, "install", next(folder.glob("*.tgz"))], folder)
         (folder / "sentiment.mjs").write_text(code)
-        output = run(["node", "sentiment.mjs"], folder, **client_env)
+        command = ["node", "sentiment.mjs"]
     elif key == "go":
         run(["go", "mod", "init", "sentiment"], folder)
         run(["go", "mod", "edit", "-replace", f"github.com/nativelang/classify/bindings/go={(ROOT/'bindings/go').as_posix()}"], folder)
         run(["go", "get", "github.com/nativelang/classify/bindings/go"], folder)
         (folder / "main.go").write_text(code)
         run(["go", "build", "-o", "sentiment.exe", "."], folder)
-        output = run([folder / "sentiment.exe"], folder, **client_env)
+        command = [folder / "sentiment.exe"]
     elif key == "rust":
         run(["cargo", "init", "--bin", "--name", "sentiment", "--vcs", "none"], folder)
         run(["cargo", "add", "--path", ROOT / "bindings/rust"], folder)
         (folder / "src/main.rs").write_text(code)
         run(["cargo", "build", "--quiet"], folder)
-        output = run([folder / ("target/debug/sentiment.exe" if WINDOWS else "target/debug/sentiment")], folder, **client_env)
+        command = [folder / ("target/debug/sentiment.exe" if WINDOWS else "target/debug/sentiment")]
     elif key == "java":
         gson = folder / "gson.jar"
         artifact = "com/google/code/gson/gson/2.15.0/gson-2.15.0.jar"
@@ -62,7 +62,7 @@ def example(key, folder, client_env=None):
         (folder / "Sentiment.java").write_text(code)
         cp = os.pathsep.join([str(next((folder / "pkg").glob("*.jar"))), str(gson), "."])
         run(["javac", "-cp", cp, "Sentiment.java"], folder)
-        output = run(["java", "-cp", cp, "Sentiment"], folder, **client_env)
+        command = ["java", "-cp", cp, "Sentiment"]
     elif key == "csharp":
         settings = {"NUGET_PACKAGES": str(folder / "cache")}
         run(["dotnet", "pack", ROOT / "bindings/csharp/NativeLang.Classify.csproj", "-o", "pkg"], folder, **settings)
@@ -70,9 +70,16 @@ def example(key, folder, client_env=None):
         (folder / "Program.cs").write_text(code)
         run(["dotnet", "add", "package", "NativeLang.Classify", "--source", str(folder / "pkg")], folder, **settings)
         run(["dotnet", "publish", "--no-restore", "-o", "out"], folder, **settings)
-        output = run(["dotnet", "Sentiment.dll"], folder / "out", **client_env)
+        command = ["dotnet", "Sentiment.dll"]
+        cwd = folder / "out"
     else:
         raise ValueError(key)
+    if check_client:
+        check_client(key, command, cwd)
+    else:
+        check_output(key, run(command, cwd, **(client_env or {})))
+
+def check_output(key, output):
     lines = output.splitlines()
     assert lines[-5] == "negative", (key, output)
     scores = dict(line.rsplit(" ", 1) for line in lines[-4:])
@@ -86,7 +93,7 @@ def main():
     host = {"Darwin": "darwin", "Linux": "linux", "Windows": "windows"}[platform.system()]
     arch = "arm64" if platform.machine().lower() in ("arm64", "aarch64") else "amd64"
     pins = json.loads((ROOT / "app/pack/service-hashes.json").read_text())
-    dest = Path.home() / ".nativelang/classify/bin"
+    dest = Path.home() / ".nativelang/classify/bin/service-v1.1.0"
     dest.mkdir(parents=True, exist_ok=True)
     cli = dest / ("classify.exe" if WINDOWS else "classify")
     # CI tests the PR before a release URL exists. Only the helper download is preseeded.
@@ -96,17 +103,23 @@ def main():
     (dest / "service.version").write_text(pins[f"{host}-{arch}"])
     try:
         with tempfile.TemporaryDirectory() as tmp:
-            first = None
+            instances = {}
+            def check_client(key, command, cwd):
+                for model in ("compact", "standard"):
+                    env = {"NATIVELANG_CLASSIFY_MODEL": model}
+                    check_output(key, run(command, cwd, **env))
+                    state = json.loads(run([cli, "service", "status"], cwd, **env))
+                    assert state["model"] == model and state["requests"] == index, state
+                    assert instances.setdefault(model, state["instance"]) == state["instance"], state
+                    print(key, model, "used service PID", state["pid"], flush=True)
+                assert instances["compact"] != instances["standard"]
             for index, language in enumerate(languages, 1):
                 folder = Path(tmp) / language
                 folder.mkdir()
-                example(language, folder)
-                state = json.loads(run([cli, "service", "status"], folder))
-                first = first or state["instance"]
-                assert state["instance"] == first and state["requests"] == index, state
-                print(language, "reused service PID", state["pid"], flush=True)
+                example(language, folder, check_client=check_client)
     finally:
-        run([cli, "service", "stop"], dest)
+        for model in ("compact", "standard"):
+            run([cli, "service", "stop"], dest, NATIVELANG_CLASSIFY_MODEL=model)
 
 if __name__ == "__main__":
     main()

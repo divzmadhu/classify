@@ -2,10 +2,16 @@
 # Start the published local CLI. Requests and responses are JSON Lines.
 set -eu
 
+selection=${NATIVELANG_CLASSIFY_MODEL:-compact}
+case "$selection" in
+    compact|standard) ;;
+    *) echo 'NATIVELANG_CLASSIFY_MODEL must be compact or standard' >&2; exit 1 ;;
+esac
 platform="$(uname -s)/$(uname -m)"
 [ "$platform" != Linux/arm64 ] || platform=Linux/aarch64
+found=
 while IFS=, read -r host target version model tag parts sha; do
-    [ "$host" != "$platform" ] || break
+    if [ "$host" = "$platform" ] && [ "${model%%-*}" = "$selection" ]; then found=1; break; fi
 done <<'CLASSIFY_RELEASES'
 platform,target,version,model,tag,parts,sha256
 Darwin/arm64,aarch64-apple-darwin,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,666b9583ff4794f1537af8b6d2b60e98c383ebb87892b990066c68a1c02d219b
@@ -14,8 +20,14 @@ Linux/aarch64,aarch64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-comp
 Linux/x86_64,x86_64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,f245e326547df8a090ea6a2d551c0658409346451f764528b6f837dd391d74c5
 Windows/ARM64,aarch64-pc-windows-msvc,0.1.0,compact-r3,v0.1.0-dm-classify-compact-r3-desktop,1,b5ef5a9dbccef6f4a69de7bb1248f6f3cb6a1fe6ffb4b20c02b41254b24aa7a5
 Windows/AMD64,x86_64-pc-windows-msvc,0.1.0,compact-r3,v0.1.0-dm-classify-compact-r3-desktop,1,683798bee161c422bd97391bd8ed194f3922314609a703d0f3a048ea94dd99cb
+Darwin/arm64,aarch64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,3eedbb8f729369754ace0d6daa83aea26d322723d0d499956c011b320701ba88
+Darwin/x86_64,x86_64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,998aee9d4eb1d895222185243a0e0c6e9381c1b99f22dee74baf67dccc40d95c
+Linux/aarch64,aarch64-unknown-linux-gnu,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,81d64421a9cf61490944e73816a9511463492ab1214249dc0a87e3967bcf3ec2
+Linux/x86_64,x86_64-unknown-linux-gnu,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,bcfb9216007748678c417f517f19405c661c6e5d3fe48fc882690e5824c668fe
+Windows/ARM64,aarch64-pc-windows-msvc,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,7463ae150d1aa12fa2ce0f6b2c1a9c8723b56de862d1fe87180684648bd63030
+Windows/AMD64,x86_64-pc-windows-msvc,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,fa7fddf19ed3ee54294d9c791a0a9f8009954cdd7dee2b00532731d524bcea0b
 CLASSIFY_RELEASES
-[ "$host" = "$platform" ] || { echo "No Classify download for $platform." >&2; exit 1; }
+[ "$found" = 1 ] || { echo "No Classify download for $platform." >&2; exit 1; }
 model="dm-classify-$model"
 
 root="${HOME:?Set HOME to your home directory}/.nativelang/classify/$tag"

@@ -58,11 +58,11 @@ $folder = $ts.GetFolder('\')
 $name = 'NativeLang.Classify.' + $env:CLASSIFY_INSTANCE
 `
 
-func task(i instance, exe, script string) (string, error) {
-	return managerCommand([]string{"CLASSIFY_INSTANCE=" + i.ID, "CLASSIFY_EXECUTABLE=" + exe}, powershell(), "-NoProfile", "-NonInteractive", "-Command", scheduler+script)
+func (s service) task(i instance, exe, script string) (string, error) {
+	return managerCommand([]string{"CLASSIFY_INSTANCE=" + i.ID, "CLASSIFY_EXECUTABLE=" + exe, "CLASSIFY_DAEMON=" + s.daemonCommand()}, powershell(), "-NoProfile", "-NonInteractive", "-Command", scheduler+script)
 }
 func register(s service, i instance, exe string) error {
-	_, e := task(i, exe, `
+	_, e := s.task(i, exe, `
 $d = $ts.NewTask(0)
 $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 $d.Principal.UserId = $sid
@@ -73,7 +73,7 @@ $d.Settings.DisallowStartIfOnBatteries = $false
 $d.Settings.StopIfGoingOnBatteries = $false
 $a = $d.Actions.Create(0)
 $a.Path = $env:CLASSIFY_EXECUTABLE
-$a.Arguments = 'daemon ' + $env:CLASSIFY_INSTANCE
+$a.Arguments = $env:CLASSIFY_DAEMON + ' ' + $env:CLASSIFY_INSTANCE
 [Console]::Error.WriteLine('Registering the user task')
 $t = $folder.RegisterTaskDefinition($name, $d, 2, $sid, $null, 3, $null)
 [Console]::Error.WriteLine('Starting the user task')
@@ -81,17 +81,17 @@ $t = $folder.RegisterTaskDefinition($name, $d, 2, $sid, $null, 3, $null)
 	return e
 }
 func managerOwns(s service, i instance, pid int) bool {
-	v, e := task(i, "", fmt.Sprintf(`
+	v, e := s.task(i, "", fmt.Sprintf(`
 $t = $folder.GetTask($name)
 $action = $t.Definition.Actions.Item(1)
 $p = Get-CimInstance Win32_Process -Filter 'ProcessId=%d'
-if ($t.State -eq 4 -and $p.ExecutablePath -eq $action.Path -and $p.CommandLine.EndsWith('daemon ' + $env:CLASSIFY_INSTANCE)) {
+if ($t.State -eq 4 -and $p.ExecutablePath -eq $action.Path -and $p.CommandLine.EndsWith($env:CLASSIFY_DAEMON + ' ' + $env:CLASSIFY_INSTANCE)) {
     Write-Output owned
 }`, pid))
 	return e == nil && strings.HasSuffix(strings.TrimSpace(v), "owned")
 }
 func unregister(s service, i instance) error {
-	_, e := task(i, "", `
+	_, e := s.task(i, "", `
 try { $t = $folder.GetTask($name) }
 catch { if (($_.Exception.HResult -band 65535) -eq 2) { return }; throw }
 if ($t.State -eq 4) { $t.Stop(0) }

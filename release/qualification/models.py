@@ -47,7 +47,11 @@ def platform_key():
 
 def stage(release, work, model):
     with (release / "app/releases.csv").open() as stream:
-        row = next(r for r in csv.DictReader(stream) if r["platform"] == platform_key())
+        rows = [r for r in csv.DictReader(stream) if r["platform"] == platform_key()]
+    if not rows:
+        raise ValueError(f"No model download for {platform_key()}")
+    # Older package releases know only Compact and require the isolated cache override.
+    row = next((r for r in rows if r["model"].split("-")[0] == model), rows[0])
     target = row["target"]
     tag = row["tag"] if model == "compact" else STANDARD
     manifest = work / "manifest.json"
@@ -79,8 +83,6 @@ def stage(release, work, model):
                 part_file.unlink()
         if sha256(archive) != digest:
             raise ValueError(f"Joined archive checksum mismatch for {name}")
-    # The six packages select Compact. Scope this override to the benchmark child
-    # process's otherwise empty home so Standard exercises the same public calls.
     install = work / "home/.nativelang/classify" / row["tag"] / target
     extract(archive, install)
     profile = json.loads((install / "model/profile.json").read_text())

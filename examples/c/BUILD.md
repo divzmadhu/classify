@@ -15,6 +15,8 @@ Download the [model ZIP][compact] and the SDK for your processor into this folde
 | Linux | [ARM64 SDK][linux-arm] | [x64 SDK][linux-x64] |
 | Windows | [ARM64 SDK][win-arm] | [x64 SDK][win-x64] |
 
+To use Standard with the C SDK, extract the [Standard model ZIP](../../RELEASES.md#choose-a-model) in place of Compact. Pass the extracted `profile.json` to the same program.
+
 [Download checksums](../../RELEASES.md#find-the-c-library-for-your-computer)
 
 ## Linux

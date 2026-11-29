@@ -27,4 +27,4 @@ public class Sentiment {
 
 [Use example reviews and get a score for every category](src/main/java/Sentiment.java)
 
-[Speed up startup between runs](../../docs/service.md).
+[Choose Compact or Standard and speed up startup](../../docs/service.md).

@@ -74,4 +74,4 @@ jobs:
       - name: Read service diagnostics on failure
         if: failure()
         shell: bash
-        run: cat ~/.nativelang/classify/service/service.log || true
+        run: cat ~/.nativelang/classify/service*/service.log || true

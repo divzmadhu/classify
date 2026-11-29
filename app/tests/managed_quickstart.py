@@ -10,14 +10,16 @@ import sys
 
 def main():
     cli = Path(sys.argv[1]).resolve()
-    env = dict(os.environ, NATIVELANG_CLASSIFY_SERVICE="1")
+    env = dict(os.environ, NATIVELANG_CLASSIFY_SERVICE="1", NATIVELANG_CLASSIFY_MODEL="compact")
     def control(action, **options):
         return subprocess.run([cli, "service", action], env=env, text=True, capture_output=True, timeout=420, **options)
     def status():
         out = control("status", check=True).stdout
         return json.loads(out) if out.strip() != "stopped" else None
-    if status() is not None:
-        raise RuntimeError("The test requires an account without an active Classify service")
+    for name in ("standard", "compact"):
+        env["NATIVELANG_CLASSIFY_MODEL"] = name
+        if status() is not None:
+            raise RuntimeError("The test requires an account without an active Classify service")
     request = json.dumps({"text": "This is a terrible movie", "categories": ["positive", "negative", "neutral"]})
     def client():
         result = subprocess.run([cli, "infer"], env=env, input=request+"\n", text=True, capture_output=True, timeout=420)
@@ -30,6 +32,15 @@ def main():
         assert initial and initial["requests"] == 2 and initial["phase"] == "ready", initial
         client()
         assert status()["instance"] == initial["instance"]
+        env["NATIVELANG_CLASSIFY_MODEL"] = "standard"
+        client()
+        standard = status()
+        assert standard["model"] == "standard" and standard["instance"] != initial["instance"], standard
+        client()
+        assert status()["requests"] == 2
+        control("stop", check=True)
+        env["NATIVELANG_CLASSIFY_MODEL"] = "compact"
+        assert status()["instance"] == initial["instance"] and status()["requests"] == 3
         # Exercise recovery only for the service this test created.
         if os.name == "posix":
             os.kill(initial["pid"], signal.SIGSTOP)
@@ -49,9 +60,9 @@ def main():
         print(control("logs").stdout, file=sys.stderr)
         raise
     finally:
-        result = control("stop")
-        if result.returncode:
-            raise RuntimeError(result.stderr)
+        for name in ("compact", "standard"):
+            env["NATIVELANG_CLASSIFY_MODEL"] = name
+            control("stop", check=True)
 
 if __name__ == "__main__":
     main()

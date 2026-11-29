@@ -20,4 +20,4 @@ fn main() -> std::io::Result<()> {
 
 To see how each category scored, run the full example. It gives each category a description and two sample reviews. [Full Rust example](https://github.com/nativelang/classify/blob/main/examples/rust/src/main.rs)
 
-[Speed up startup between runs](../../docs/service.md).
+[Choose Compact or Standard and speed up startup](../../docs/service.md).

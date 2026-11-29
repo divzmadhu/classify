@@ -17,4 +17,4 @@ Console.WriteLine(category);
 
 [Use example reviews and get a score for every category](Program.cs)
 
-[Speed up startup between runs](../../docs/service.md).
+[Choose Compact or Standard and speed up startup](../../docs/service.md).

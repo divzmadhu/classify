@@ -14,7 +14,7 @@ Each of the six supported OS and processor combinations gets a fresh GitHub-host
 
 Each benchmark uses the default hardware selection of the portable release on that runner. The harness checks each client’s reported processor architecture. The JSON records the CPU, OS, model profile, release commit, and artifact hashes. The native logs record backend selection when the runtime reports it. Results describe the hardware GitHub supplied for that run.
 
-The packages automatically select Compact. For this test the harness downloads the selected server archive, checks its SHA-256, verifies the model profile ID and stages it in an empty per-job home folder. This exercises Standard through the same public binding calls. The benchmark uses a fresh worker process for each client. The regular PR workflows exercise first-install and shared-service behavior.
+The harness sets `NATIVELANG_CLASSIFY_MODEL` for each client, checks the archive checksum and profile ID, and stages the download in the model-specific cache in an empty per-job home. For older packages that only know the Compact cache path, it stages the selected model there. The benchmark uses a fresh worker process for each client. The regular PR workflows exercise first-install and shared-service behavior.
 
 ## Read the results
 

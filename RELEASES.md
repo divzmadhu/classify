@@ -6,7 +6,7 @@ The language packages and the [HTTP server installer](self-hosting/README.md) do
 
 ## Choose a model
 
-**Compact** is the default model used by the language packages (about 1.6 GB). **Standard** is a larger optional model (about 2.5 GB). For a C app you need the model ZIP and the matching C library for your computer.
+**Compact** is the default model used by the language packages (about 1.6 GB). **Standard** is a larger optional model (about 2.5 GB). With a language package, [select Standard](docs/service.md) to download it automatically on first use. For a C app you need the model ZIP and the matching C library for your computer.
 
 | Model ZIP (single file) | Bytes | SHA-256 |
 | --- | ---: | --- |

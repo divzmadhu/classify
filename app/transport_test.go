@@ -44,7 +44,7 @@ func TestPortAndIdle(t *testing.T) {
 	if _, e := requestedPort(); e == nil {
 		t.Fatal("accepted invalid port")
 	}
-	m := newModel(service{t.TempDir()}, secret(16))
+	m := newModel(service{dir: t.TempDir(), modelName: "compact"}, secret(16))
 	m.last = time.Now().Add(-2 * idleLimit)
 	if m.idle() {
 		t.Fatal("stopped during startup")
@@ -60,7 +60,7 @@ func TestPortAndIdle(t *testing.T) {
 	}
 }
 func TestPortConflictPreservesOwner(t *testing.T) {
-	s := service{t.TempDir()}
+	s := service{dir: t.TempDir(), modelName: "compact"}
 	foreign := httptest.NewServer(http.NotFoundHandler())
 	defer foreign.Close()
 	i := instance{secret(16), foreign.Listener.Addr().(*net.TCPAddr).Port, secret(32)}
@@ -76,7 +76,7 @@ func TestPortConflictPreservesOwner(t *testing.T) {
 }
 
 func TestColdRegistrationIsSharedBeforeTLSIsReady(t *testing.T) {
-	s := service{t.TempDir()}
+	s := service{dir: t.TempDir(), modelName: "compact"}
 	i := instance{secret(16), 0, secret(32)}
 	if err := save(s.path("instance.json"), i); err != nil {
 		t.Fatal(err)
