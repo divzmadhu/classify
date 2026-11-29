@@ -4,14 +4,19 @@
 
 ## Get scores for every category
 
-To try descriptions, two example reviews per category, a minimum score and all category scores, download [sentiment.json](../../examples/api/sentiment.json). From its folder on macOS or Linux, run this command.
+To try descriptions, two example reviews per category, a minimum score and all category scores, download [sentiment.json](../../examples/api/sentiment.json). Open a terminal in the download folder.
+
+<details name="platform-1" open>
+<summary>macOS or Linux</summary>
 
 ```sh
 curl http://127.0.0.1:8080/v1/classify -H 'Content-Type: application/json' -d @sentiment.json
 ```
 
-<details>
-<summary>Windows</summary>
+</details>
+
+<details name="platform-1">
+<summary>Windows (PowerShell)</summary>
 
 ```powershell
 Invoke-RestMethod -Uri http://127.0.0.1:8080/v1/classify -Method Post `
@@ -30,4 +35,4 @@ The category is `negative`. The exact score can vary. See the [API reference](..
 | 400 | The request is invalid, for example if the category list is empty. Read `error.message` for what to change. The error code is `invalid_argument`. |
 | 503 | Classify couldn’t complete the request. The error code is `unavailable`. Read `error.message` for the reason. |
 
-[Upgrade the standalone server](../upgrade.md#if-you-installed-the-c-sdk-or-standalone-server)
+[Upgrade the standalone server](../upgrade.md#upgrade-http)

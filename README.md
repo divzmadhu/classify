@@ -7,25 +7,31 @@
 
 Classify helps your code understand text by sorting it into categories you define. It’s free and runs on your computer, so your text stays there.
 
+<a id="examples"></a>
+<a id="try-it-in-your-language"></a>
+
+## Try Classify in Python
+
+```sh
+pip install nativelang-classify
+```
+
 ```python
 from nativelang_classify import classify
 
 categories = ["positive", "negative", "neutral"]
-classify("This is a terrible movie", categories)
-# returns "negative"
+print(classify("This is a terrible movie", categories))
+# prints "negative"
 ```
 
-On your first call, Classify downloads the **1.5B Q8_0** language model (Compact). The package sets it up for you and uses your categories to ask the model for a match. You can try the **4B Q4_K_M** model (Standard) with the same code. [How to switch models](docs/service.md#try-the-larger-model) · [Compare request latency](docs/performance/README.md).
+[Python](https://nativelang.ai/docs/?lang=py) · [JavaScript](https://nativelang.ai/docs/?lang=js) · [TypeScript](https://nativelang.ai/docs/?lang=ts) · [Java](https://nativelang.ai/docs/?lang=java) · [C#](https://nativelang.ai/docs/?lang=cs) · [Go](https://nativelang.ai/docs/?lang=go) · [Rust](https://nativelang.ai/docs/?lang=rs) · [C](https://nativelang.ai/docs/?lang=c)
 
-<a id="examples"></a>
+<a id="use-classify-in-your-app"></a>
 
-## Try it in your language
+## Developer guides
 
-[Python](examples/python/) · [JavaScript / TypeScript](examples/node/) · [Java](examples/java/) · [C](examples/c/) · [C#](examples/csharp/) · [Go](examples/go/) · [Rust](examples/rust/)
-
-[Check supported platforms](docs/platforms.md).
-
-## Use Classify in your app
-
-- Guide Classify with examples, compare scores across categories, and set a minimum score for a match. [Explore the API](docs/API.md).
-- Loading a model can take several seconds each time your script starts. [Keep the model in memory for the next run](docs/service.md#keep-the-model-ready-between-runs).
+- [Define your categories](docs/API.md) with examples, read the score for each category, and set a minimum score for a match.
+- On your first call, the package downloads the 1.5B Q8_0 model (Compact). You can [try the 4B Q4_K_M model (Standard)](docs/service.md#try-the-larger-model) with the same code.
+- Loading a model can take several seconds each time your script starts. [Keep the model in memory between runs](docs/service.md#keep-the-model-ready-between-runs) for faster startup.
+- [Compare request latency](docs/performance/README.md) by processor, operating system and language.
+- [Check the requirements for your operating system, processor, and language](docs/platforms.md).

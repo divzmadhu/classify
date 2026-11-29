@@ -12,14 +12,61 @@ The default download includes the 1.5B Q8_0 model (Compact, about 1.6 GB). The 4
 
 ## Language requirements
 
-| Language | What you need |
-| --- | --- |
-| Python | Python 3.9 or later |
-| JavaScript or TypeScript | Node.js 22.18 or later |
-| Java | Java 21 or later |
-| C# | .NET 10 |
-| Go | Go 1.20 or later |
-| Rust | Cargo |
+<details name="requirements" open>
+<summary>Python</summary>
+
+Python 3.9 or later. [Install and run the example](../examples/python/).
+
+</details>
+
+<details name="requirements">
+<summary>JavaScript</summary>
+
+Node.js 22.18 or later. [Install and run the example](../examples/node/#javascript).
+
+</details>
+
+<details name="requirements">
+<summary>TypeScript</summary>
+
+Node.js 22.18 or later. [Install and run the example](../examples/node/#typescript).
+
+</details>
+
+<details name="requirements">
+<summary>Java</summary>
+
+Java 21 or later. [Install and run the example](../examples/java/).
+
+</details>
+
+<details name="requirements">
+<summary>C#</summary>
+
+.NET 10. [Install and run the example](../examples/csharp/).
+
+</details>
+
+<details name="requirements">
+<summary>Go</summary>
+
+Go 1.20 or later. [Install and run the example](../examples/go/).
+
+</details>
+
+<details name="requirements">
+<summary>Rust</summary>
+
+Cargo. [Install and run the example](../examples/rust/).
+
+</details>
+
+<details name="requirements">
+<summary>C</summary>
+
+A C compiler and the SDK for your processor. [Install and run the example](../examples/c/).
+
+</details>
 
 Compare request latency on the platform and language you deploy. [Performance measurements](performance/README.md)
 

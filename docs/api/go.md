@@ -8,4 +8,4 @@ Pass the text and a slice of category names. Check the error first. If it is nil
 
 `classify.ClassifyDetailed(text, categories, minScore)` accepts a `[]classify.Category` with `ID`, `Description` and `Examples`. Pass a pointer to a threshold, or `nil` for the default. On success the result has `Status`, `Category`, `Score`, `Probabilities[id]` and `UnknownProbability`. The category and score pointers are nil for no match. See [how the scores work](../API.md#get-a-score-for-every-category).
 
-[Install and try the Go example](../../examples/go/) · [Upgrade the package](../upgrade.md)
+[Install and try the Go example](../../examples/go/) · [Upgrade the package](../upgrade.md#upgrade-go)

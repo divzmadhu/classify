@@ -31,7 +31,10 @@ Configure Docker to start on boot or login. To pause the service, use `docker st
 
 [Download and verify the server archive](#choose-and-verify-a-download) for your computer. Put it in an empty folder, open a terminal there and follow the instructions for your operating system.
 
-**Linux ARM64 or x64.** Use Debian 12 or a distribution with compatible glibc and C++ runtime libraries.
+<details name="native" open>
+<summary>Linux ARM64 or x64</summary>
+
+Use Debian 12 or a distribution with compatible glibc and C++ runtime libraries.
 
 ```sh
 mkdir classify-server
@@ -40,7 +43,10 @@ cd classify-server
 ./classify serve --listen 127.0.0.1:8080
 ```
 
-**macOS 15 or later.**
+</details>
+
+<details name="native">
+<summary>macOS 15 or later</summary>
 
 ```sh
 mkdir classify-server
@@ -49,7 +55,9 @@ cd classify-server
 ./classify serve --listen 127.0.0.1:8080
 ```
 
-<details>
+</details>
+
+<details name="native">
 <summary>Windows (PowerShell)</summary>
 
 Install the current [Microsoft Visual C++ v14 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) for your server architecture. From the folder containing the complete ZIP, run these commands.
@@ -106,7 +114,8 @@ For the [Standard servers and Docker images](https://github.com/nativelang/class
 2. Check `downloads.json` with `shasum -a 256 downloads.json` on macOS, `sha256sum downloads.json` on Linux, or `Get-FileHash downloads.json -Algorithm SHA256` in Windows PowerShell. Continue only if the result matches the index checksum listed for that release.
 3. Open the verified index. In `archives`, find your archive’s `name` and its own `sha256` (the digest for the complete file). Set the first two variables below to those values. The examples join part 1 followed by part 2 and give the output its final name only after the complete file passes verification.
 
-**macOS (Apple Silicon server)**
+<details name="parts" open>
+<summary>macOS (Apple silicon)</summary>
 
 ```sh
 archive='classify-server-0.1.0-dm-classify-standard-r1-aarch64-apple-darwin.tar.gz'
@@ -116,7 +125,10 @@ cat "$archive.part-0001-of-0002" "$archive.part-0002-of-0002" > "$archive.partia
   mv "$archive.partial" "$archive"
 ```
 
-**Linux (x64 server)**
+</details>
+
+<details name="parts">
+<summary>Linux (x64)</summary>
 
 ```sh
 archive='classify-server-0.1.0-dm-classify-standard-r1-x86_64-unknown-linux-gnu.tar.gz'
@@ -126,7 +138,9 @@ cat "$archive.part-0001-of-0002" "$archive.part-0002-of-0002" > "$archive.partia
   mv "$archive.partial" "$archive"
 ```
 
-<details>
+</details>
+
+<details name="parts">
 <summary>Windows (PowerShell, example for the x64 server)</summary>
 
 ```powershell
