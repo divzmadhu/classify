@@ -1,0 +1,27 @@
+name: Windows HTTP installer
+on:
+  pull_request:
+    paths: ['examples/api/README.md', 'self-hosting/install.cmd', '.github/workflows/windows-http-install.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      matrix:
+        runner: [windows-2022, windows-11-arm]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Install the HTTP server using the public PowerShell quickstart
+        shell: pwsh
+        run: |
+          $guide = Get-Content examples/api/README.md -Raw
+          $url = [regex]::Match($guide, 'curl\.exe -fLO (https://[^\s]+/self-hosting/install\.cmd)').Groups[1].Value
+          Set-Location $env:RUNNER_TEMP
+          curl.exe -fLO $url
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\install.cmd
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path .\classify-server\start.cmd)) { throw 'Missing server launcher' }
+          if (!(Test-Path .\classify-server\model\model.gguf)) { throw 'Missing server model' }
