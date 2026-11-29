@@ -2,6 +2,8 @@
 
 Choose the row for the model, operating system, processor and language you deploy. The 100- and 500-character columns report the elapsed time for a warm classification request. The median describes a typical call in this sample. The p95 is the 19th ordered observation out of 20.
 
+[Read the 0.6.0 measurements and download the CSV](0.6.0/README.md)
+
 ## What the benchmark times
 
 Each client keeps one worker alive and sends one request at a time. The timer starts when the harness writes a request and stops when it receives the classification. This includes the language binding, local communication and native inference. It uses direct mode. The C client calls the shared library inside its process.
