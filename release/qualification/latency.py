@@ -108,6 +108,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=MODELS, required=True)
     parser.add_argument("--runner", required=True)
+    parser.add_argument("--host-file", type=Path, required=True)
     parser.add_argument("--tiny-zip", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repeats", type=int, default=20, choices=range(5, 101), metavar="5..100")
@@ -119,6 +120,9 @@ def main():
                   os=platform.platform(), cores=os.cpu_count(), run_id=os.getenv("GITHUB_RUN_ID"),
                   sdk_commit=subprocess.check_output(["git", "-C", ROOT, "rev-parse", "HEAD"], text=True).strip(),
                   fixture_sha256=hashlib.sha256(json.dumps(calls).encode()).hexdigest(), menu=MENU, clients={})
+    report["host"] = json.loads(args.host_file.read_bytes())
+    if not report["host"]["admitted"] or report["host"]["logical_cpus"] != report["cores"]:
+        raise ValueError("Host did not pass the processor selection check")
     path = args.output / f"{args.runner}-{args.model}.json"
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory).resolve()
