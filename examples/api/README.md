@@ -6,7 +6,8 @@ Send a movie review to a server running on your computer and read its category f
 
 Run the installer in an empty folder. By default it downloads the server with a small language model called Compact (about 1.6 GB). To try the larger model, Standard (about 2.5 GB), select it before installing.
 
-**macOS or Linux**
+<details name="platform-1" open>
+<summary>macOS or Linux</summary>
 
 For Standard, run `export NATIVELANG_CLASSIFY_MODEL=standard` first.
 
@@ -15,8 +16,10 @@ curl -fLO https://raw.githubusercontent.com/nativelang/classify/ea304381a0c8ecf8
 ./classify-server/start
 ```
 
-<details>
-<summary>Windows</summary>
+</details>
+
+<details name="platform-1">
+<summary>Windows (PowerShell)</summary>
 
 Open PowerShell. For Standard, run `$env:NATIVELANG_CLASSIFY_MODEL = 'standard'` first.
 
@@ -36,7 +39,8 @@ Leave this terminal open. When the [health page](http://127.0.0.1:8080/health) s
 
 In a second terminal, send the text and your categories to `POST /v1/classify`.
 
-**macOS or Linux**
+<details name="platform-2" open>
+<summary>macOS or Linux</summary>
 
 ```sh
 curl -sS http://127.0.0.1:8080/v1/classify \
@@ -44,8 +48,10 @@ curl -sS http://127.0.0.1:8080/v1/classify \
   -d '{"text":"This is a terrible movie","categories":["positive","negative","neutral"]}'
 ```
 
-<details>
-<summary>Windows</summary>
+</details>
+
+<details name="platform-2">
+<summary>Windows (PowerShell)</summary>
 
 In a second PowerShell window:
 

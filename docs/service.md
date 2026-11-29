@@ -6,14 +6,17 @@ Classify uses a small language model called **Compact** by default. Its download
 
 Your first call downloads the model once, which can take minutes depending on your connection. Even after the download, loading the model from disk can take several seconds each time your script starts. Enable the background service to keep it in memory for the next run.
 
-**macOS or Linux**
+<details name="platform-1" open>
+<summary>macOS or Linux</summary>
 
 ```sh
 export NATIVELANG_CLASSIFY_SERVICE=1
 ```
 
-<details>
-<summary>Windows</summary>
+</details>
+
+<details name="platform-1">
+<summary>Windows (PowerShell)</summary>
 
 Run this command in PowerShell.
 
@@ -29,14 +32,17 @@ Start your app from that terminal. The first call starts the service and loads t
 
 Set the model before starting your app. This works with or without the background service.
 
-**macOS or Linux**
+<details name="platform-2" open>
+<summary>macOS or Linux</summary>
 
 ```sh
 export NATIVELANG_CLASSIFY_MODEL=standard
 ```
 
-<details>
-<summary>Windows</summary>
+</details>
+
+<details name="platform-2">
+<summary>Windows (PowerShell)</summary>
 
 ```powershell
 $env:NATIVELANG_CLASSIFY_MODEL = 'standard'
@@ -50,14 +56,17 @@ Run your usual classification code. To switch back to the smaller model, change 
 
 Run these commands with the same model setting as your app. Compact and Standard have separate services and can run at the same time. After your first call, use `status` to see whether the model is ready and how many requests it has handled. Use `logs` if startup fails, `stop` to free memory now, or `start` to load the model before running your app.
 
-**macOS or Linux**
+<details name="platform-3" open>
+<summary>macOS or Linux</summary>
 
 ```sh
 ~/.nativelang/classify/bin/classify-service service status
 ```
 
-<details>
-<summary>Windows</summary>
+</details>
+
+<details name="platform-3">
+<summary>Windows (PowerShell)</summary>
 
 ```powershell
 & "$env:USERPROFILE\.nativelang\classify\bin\classify.cmd" service status
@@ -71,14 +80,17 @@ Replace `status` with the command you need. Stopping the service keeps the downl
 
 Classify finds a free port on your computer. Apps find the service automatically. If you need a fixed port, stop the running service and set `NATIVELANG_CLASSIFY_PORT` before your next call.
 
-**macOS or Linux**
+<details name="platform-4" open>
+<summary>macOS or Linux</summary>
 
 ```sh
 export NATIVELANG_CLASSIFY_PORT=9090
 ```
 
-<details>
-<summary>Windows</summary>
+</details>
+
+<details name="platform-4">
+<summary>Windows (PowerShell)</summary>
 
 ```powershell
 $env:NATIVELANG_CLASSIFY_PORT = '9090'

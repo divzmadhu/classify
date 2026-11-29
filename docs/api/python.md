@@ -10,4 +10,4 @@ An invalid classification request raises `ValueError`. A failure while classifyi
 
 `classify_detailed(text, categories, *, min_score=None)` returns a `Classification`. Read `result.category`, `result.score`, `result.status`, `result.probabilities[id]` and `result.unknown_probability`. See [how the scores work](../API.md#get-a-score-for-every-category).
 
-[Install and try the Python example](../../examples/python/) · [Upgrade the package](../upgrade.md)
+[Install and try the Python example](../../examples/python/) · [Upgrade the package](../upgrade.md#upgrade-py)

@@ -19,11 +19,32 @@ GitHub also carries the [Compact ZIP](https://github.com/nativelang/classify-art
 
 The [C SDK downloads](examples/c/BUILD.md) include the typed C header and the library for your processor. Download [SHA256SUMS](https://github.com/nativelang/classify-artifacts/releases/download/c-sdk-v0.2.1/SHA256SUMS) and compare the entry for your SDK with its local checksum. The SHA-256 of the checksum file is `381a6ad445c7c88a8e445b1845952c665de368884a9606dcbde34100a1d6dbf2`.
 
-| Operating system | Command |
-| --- | --- |
-| macOS | `shasum -a 256 classify-c-sdk-*.tar.gz` |
-| Linux | `sha256sum classify-c-sdk-*.tar.gz` |
-| Windows (PowerShell) | `Get-FileHash classify-c-sdk-*.zip -Algorithm SHA256` |
+<details name="sdk-checksum" open>
+<summary>macOS</summary>
+
+```sh
+shasum -a 256 classify-c-sdk-*.tar.gz
+```
+
+</details>
+
+<details name="sdk-checksum">
+<summary>Linux</summary>
+
+```sh
+sha256sum classify-c-sdk-*.tar.gz
+```
+
+</details>
+
+<details name="sdk-checksum">
+<summary>Windows (PowerShell)</summary>
+
+```powershell
+Get-FileHash classify-c-sdk-*.zip -Algorithm SHA256
+```
+
+</details>
 
 ## Hardware-specific C libraries
 
