@@ -2,6 +2,14 @@
 param([switch]$Server)
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+function Test-Digest($file, $expected) {
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [IO.File]::OpenRead($file)
+        try { $digest = $sha256.ComputeHash($stream) } finally { $stream.Dispose() }
+    } finally { $sha256.Dispose() }
+    if ([BitConverter]::ToString($digest).Replace('-', '') -ne $expected) { throw "Checksum failed for $file" }
+}
 $releases = @'
 platform,target,version,model,tag,parts,sha256
 Darwin/arm64,aarch64-apple-darwin,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,666b9583ff4794f1537af8b6d2b60e98c383ebb87892b990066c68a1c02d219b
@@ -31,10 +39,7 @@ function Test-Install($dir) {
 }
 function Get-Download($url, $file) {
     & "$nativeSystem\curl.exe" -q --fail --location --silent --show-error --retry 2 --proto '=https' --proto-redir '=https' --output $file $url
-    if ($LASTEXITCODE -ne 0) { throw "Download failed for $url" }
-}
-function Test-Digest($file, $expected) {
-    if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) { throw "Checksum failed for $file" }
+    if ($LASTEXITCODE -ne 0) { throw "curl.exe exited with code $LASTEXITCODE downloading $url" }
 }
 if (!$Server -and (Test-Install $install)) { Write-Output $exe; return }
 [void][IO.Directory]::CreateDirectory($root)
@@ -77,11 +82,14 @@ try {
             [IO.File]::Delete($partFile)
         }
     }
+    [Console]::Error.WriteLine('Verifying Classify download...')
     Test-Digest $archive $release.sha256
     $unpacked = Join-Path $stage 'unpacked'
     [void][IO.Directory]::CreateDirectory($unpacked)
+    [Console]::Error.WriteLine('Unpacking Classify...')
     & "$nativeSystem\tar.exe" -xf $archive -C $unpacked
-    if ($LASTEXITCODE -ne 0 -or !(Test-Install $unpacked)) { throw 'Incomplete Classify archive.' }
+    if ($LASTEXITCODE -ne 0) { throw "tar.exe exited with code $LASTEXITCODE unpacking $archive" }
+    if (!(Test-Install $unpacked)) { throw 'Incomplete Classify archive.' }
     if ($Server) {
         $launcher = Join-Path $unpacked 'start.cmd'
         Get-Download 'https://raw.githubusercontent.com/nativelang/classify/90bbb5b0921ae8f013af100e08a100cf0dcdf45b/self-hosting/start.cmd' $launcher
