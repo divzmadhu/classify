@@ -2,8 +2,6 @@
 
 Give Classify some text and 1–16 categories. Use the simple call for a category name, or the detailed call for the decision and a score for every category.
 
-[Python](api/python.md) · [JavaScript / TypeScript](api/node.md) · [Java](api/java.md) · [C#](api/csharp.md) · [Go](api/go.md) · [Rust](api/rust.md) · [C](api/c.md) · [HTTP](api/http.md)
-
 [Try a larger language model](service.md#try-the-larger-model) with the same classification calls. To update an existing installation, see [Upgrade Classify](upgrade.md).
 
 ## Choose categories
@@ -12,8 +10,13 @@ Start with names that explain themselves, such as `positive`, `negative` and `ne
 
 Use a **description** to tell Classify where to draw that distinction. Use **examples** to show what a customer might actually say on either side of it. Give each category a stable **ID** so your app can route the result even if you change the wording later.
 
+The example classifies “Tracking says delivered this morning, but my doorstep is empty.” and shows how to read a score for each category.
+
+<details name="delivery-example" open>
+<summary>Python</summary>
+
 ```python
-from nativelang_classify import classify
+from nativelang_classify import classify_detailed
 
 categories = [
     {
@@ -33,14 +36,343 @@ categories = [
         ],
     },
 ]
+text = "Tracking says delivered this morning, but my doorstep is empty."
+result = classify_detailed(text, categories, min_score=0.5)
 
-classify("Tracking says delivered this morning, but my doorstep is empty.", categories)
-# returns "marked_delivered"
-classify("It was supposed to arrive yesterday and I am still waiting.", categories)
-# returns "late"
+print(result.category or "no match")
+# prints "marked_delivered"
+for name, score in result.probabilities.items():
+    print(name, score)
+print("no match", result.unknown_probability)
 ```
 
-Both customers are missing a parcel. In the first message the carrier claims delivery. In the second the customer is still waiting past the promised date. Choose examples that show a difference your app cares about. They travel with this request and you can change them on the next call.
+[Python API](api/python.md)
+
+</details>
+
+<details name="delivery-example">
+<summary>JavaScript</summary>
+
+```javascript
+import { classifyDetailed } from "@nativelang/classify";
+
+const categories = [
+  {
+    id: "late",
+    description: "The parcel has not arrived by its promised delivery date.",
+    examples: [
+      "Delivery was due on Friday. I am still waiting.",
+      "The promised date passed and tracking still says in transit.",
+    ],
+  },
+  {
+    id: "marked_delivered",
+    description: "Tracking says the parcel was delivered, but the customer cannot find it.",
+    examples: [
+      "The tracking page says delivered. There is nothing at my door.",
+      "I got a delivery confirmation, but the parcel is missing.",
+    ],
+  },
+];
+const text = "Tracking says delivered this morning, but my doorstep is empty.";
+const result = await classifyDetailed(text, categories, { minScore: 0.5 });
+
+console.log(result.category ?? "no match");
+// prints "marked_delivered"
+for (const [id, score] of Object.entries(result.probabilities)) {
+  console.log(id, score);
+}
+console.log("no match", result.unknownProbability);
+```
+
+[JavaScript API](api/node.md)
+
+</details>
+
+<details name="delivery-example">
+<summary>TypeScript</summary>
+
+```typescript
+import { classifyDetailed } from "@nativelang/classify";
+import type { Category } from "@nativelang/classify";
+
+const categories: Category[] = [
+  {
+    id: "late",
+    description: "The parcel has not arrived by its promised delivery date.",
+    examples: [
+      "Delivery was due on Friday. I am still waiting.",
+      "The promised date passed and tracking still says in transit.",
+    ],
+  },
+  {
+    id: "marked_delivered",
+    description: "Tracking says the parcel was delivered, but the customer cannot find it.",
+    examples: [
+      "The tracking page says delivered. There is nothing at my door.",
+      "I got a delivery confirmation, but the parcel is missing.",
+    ],
+  },
+];
+const text = "Tracking says delivered this morning, but my doorstep is empty.";
+const result = await classifyDetailed(text, categories, { minScore: 0.5 });
+
+console.log(result.category ?? "no match");
+// prints "marked_delivered"
+for (const [id, score] of Object.entries(result.probabilities)) {
+  console.log(id, score);
+}
+console.log("no match", result.unknownProbability);
+```
+
+[TypeScript API](api/node.md)
+
+</details>
+
+<details name="delivery-example">
+<summary>Java</summary>
+
+```java
+import io.nativelang.classify.Classifier;
+import io.nativelang.classify.Classifier.Category;
+import java.util.List;
+
+public class Delivery {
+    public static void main(String[] args) throws Exception {
+        var categories = List.of(
+            new Category("late", "The parcel has not arrived by its promised delivery date.",
+                List.of("Delivery was due on Friday. I am still waiting.",
+                    "The promised date passed and tracking still says in transit.")),
+            new Category("marked_delivered", "Tracking says the parcel was delivered, but the customer cannot find it.",
+                List.of("The tracking page says delivered. There is nothing at my door.",
+                    "I got a delivery confirmation, but the parcel is missing."))
+        );
+        String text = "Tracking says delivered this morning, but my doorstep is empty.";
+        try (var model = new Classifier()) {
+            var result = model.classifyDetailed(text, categories, 0.5);
+            System.out.println(result.category() == null ? "no match" : result.category());
+            // prints "marked_delivered"
+            result.probabilities().forEach((id, score) -> System.out.println(id + " " + score));
+            System.out.println("no match " + result.unknownProbability());
+        }
+    }
+}
+```
+
+[Java API](api/java.md)
+
+</details>
+
+<details name="delivery-example">
+<summary>C#</summary>
+
+```csharp
+using System;
+using NativeLang.Classify;
+
+Category[] categories = [
+    new("late", "The parcel has not arrived by its promised delivery date.",
+        "Delivery was due on Friday. I am still waiting.",
+        "The promised date passed and tracking still says in transit."),
+    new("marked_delivered", "Tracking says the parcel was delivered, but the customer cannot find it.",
+        "The tracking page says delivered. There is nothing at my door.",
+        "I got a delivery confirmation, but the parcel is missing."),
+];
+string text = "Tracking says delivered this morning, but my doorstep is empty.";
+using var model = new Classifier();
+var result = model.ClassifyDetailed(text, categories, minScore: 0.5);
+
+Console.WriteLine(result.Category ?? "no match");
+// prints "marked_delivered"
+foreach (var (id, score) in result.Probabilities)
+    Console.WriteLine($"{id} {score}");
+Console.WriteLine($"no match {result.UnknownProbability}");
+```
+
+[C# API](api/csharp.md)
+
+</details>
+
+<details name="delivery-example">
+<summary>Go</summary>
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+
+	"github.com/nativelang/classify/bindings/go"
+)
+
+func main() {
+	categories := []classify.Category{
+		{ID: "late", Description: "The parcel has not arrived by its promised delivery date.",
+			Examples: []string{"Delivery was due on Friday. I am still waiting.",
+				"The promised date passed and tracking still says in transit."}},
+		{ID: "marked_delivered", Description: "Tracking says the parcel was delivered, but the customer cannot find it.",
+			Examples: []string{"The tracking page says delivered. There is nothing at my door.",
+				"I got a delivery confirmation, but the parcel is missing."}},
+	}
+	text := "Tracking says delivered this morning, but my doorstep is empty."
+	minScore := 0.5
+	result, err := classify.ClassifyDetailed(text, categories, &minScore)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	if result.Category != nil {
+		fmt.Println(*result.Category)
+		// prints "marked_delivered"
+	} else {
+		fmt.Println("no match")
+	}
+	for id, score := range result.Probabilities {
+		fmt.Println(id, score)
+	}
+	fmt.Println("no match", result.UnknownProbability)
+}
+```
+
+[Go API](api/go.md)
+
+</details>
+
+<details name="delivery-example">
+<summary>Rust</summary>
+
+```rust
+use classify::{classify_detailed, Category};
+
+fn main() -> std::io::Result<()> {
+    let categories = [
+        Category {
+            id: "late",
+            description: "The parcel has not arrived by its promised delivery date.",
+            examples: &[
+                "Delivery was due on Friday. I am still waiting.",
+                "The promised date passed and tracking still says in transit.",
+            ],
+        },
+        Category {
+            id: "marked_delivered",
+            description: "Tracking says the parcel was delivered, but the customer cannot find it.",
+            examples: &[
+                "The tracking page says delivered. There is nothing at my door.",
+                "I got a delivery confirmation, but the parcel is missing.",
+            ],
+        },
+    ];
+    let text = "Tracking says delivered this morning, but my doorstep is empty.";
+    let result = classify_detailed(text, &categories, Some(0.5))?;
+
+    println!("{}", result.category.as_deref().unwrap_or("no match"));
+    // prints "marked_delivered"
+    for (id, score) in &result.probabilities {
+        println!("{id} {score}");
+    }
+    println!("no match {}", result.unknown_probability);
+    Ok(())
+}
+```
+
+[Rust API](api/rust.md)
+
+</details>
+
+<details name="delivery-example">
+<summary>C</summary>
+
+[Download the C SDK and model for your computer](../examples/c/BUILD.md). Pass the path to the extracted `profile.json` when running the program.
+
+```c
+#include <stdio.h>
+#include "classify.h"
+
+int main(int argc, char **argv) {
+    if (argc != 2) {
+        fprintf(stderr, "Usage: %s PATH/TO/profile.json\n", argv[0]);
+        return 1;
+    }
+
+    const char *late_examples[] = {
+        "Delivery was due on Friday. I am still waiting.",
+        "The promised date passed and tracking still says in transit.",
+    };
+    const char *delivered_examples[] = {
+        "The tracking page says delivered. There is nothing at my door.",
+        "I got a delivery confirmation, but the parcel is missing.",
+    };
+    const classify_category categories[] = {
+        {"late", "The parcel has not arrived by its promised delivery date.", late_examples, 2},
+        {"marked_delivered", "Tracking says the parcel was delivered, but the customer cannot find it.", delivered_examples, 2},
+    };
+
+    char *error = NULL;
+    classify_handle *model = classify_open(argv[1], &error);
+    const double min_score = 0.5;
+    classify_result result;
+    const size_t count = sizeof categories / sizeof categories[0];
+    const char *text = "Tracking says delivered this morning, but my doorstep is empty.";
+    int ok = model && classify_detailed(model, text, categories, count,
+                                        &min_score, &result, &error);
+    if (ok) {
+        puts(result.category ? result.category : "no match");
+        // prints "marked_delivered"
+        for (size_t i = 0; i < count; ++i) {
+            printf("%s: %.6f\n", categories[i].id, result.probabilities[i]);
+        }
+        printf("no match: %.6f\n", result.unknown_probability);
+    } else {
+        fprintf(stderr, "%s\n", error ? error : "Classification failed");
+    }
+    classify_free(error);
+    classify_close(model);
+    return ok ? 0 : 1;
+}
+```
+
+[C API](api/c.md)
+
+</details>
+
+<details name="delivery-example">
+<summary>HTTP</summary>
+
+Send this JSON to `POST /v1/classify`. [Start the server](../examples/api/).
+
+```json
+{
+  "text": "Tracking says delivered this morning, but my doorstep is empty.",
+  "categories": [
+    {
+      "id": "late",
+      "description": "The parcel has not arrived by its promised delivery date.",
+      "examples": [
+        "Delivery was due on Friday. I am still waiting.",
+        "The promised date passed and tracking still says in transit."
+      ]
+    },
+    {
+      "id": "marked_delivered",
+      "description": "Tracking says the parcel was delivered, but the customer cannot find it.",
+      "examples": [
+        "The tracking page says delivered. There is nothing at my door.",
+        "I got a delivery confirmation, but the parcel is missing."
+      ]
+    }
+  ],
+  "settings": {
+    "minScore": 0.5,
+    "maxAlternatives": 2
+  }
+}
+```
+
+The response contains `"category": "marked_delivered"`. [HTTP API](api/http.md)
+
+</details>
 
 ## Request fields
 
@@ -53,30 +385,20 @@ Both customers are missing a parcel. In the first message the carrier claims del
 | `categories[].examples` | Optional list of nonblank strings. Each is an example of text **belonging to this category**. |
 | `settings` | Optional object for HTTP and C requests. See [how to request scores](#get-a-score-for-every-category). |
 
-All six language packages accept descriptions and examples in their detailed call. The references above give the types for your language. If a JSON request contains an unrecognized field or invalid value, Classify returns an error. [HTTP response codes](api/http.md#response-codes)
+All six language packages accept descriptions and examples in their detailed call. Each language example links to its API reference. If a JSON request contains an unrecognized field or invalid value, Classify returns an error. [HTTP response codes](api/http.md#response-codes)
 
 ## Get a score for every category
 
-Use scores when your app needs to show possible choices, for example when a support ticket needs a person to pick the right queue. In Python, use the same `categories` from the delivery example above.
-
-```python
-from nativelang_classify import classify_detailed
-
-text = "Tracking says delivered this morning, but my doorstep is empty."
-result = classify_detailed(text, categories, min_score=0.5)
-result.category
-# returns "marked_delivered"
-result.probabilities["late"]
-# score for a particular category
-result.unknown_probability
-# score for none of the above
-```
+Use scores when your app needs to show possible choices, for example when a support ticket needs a person to pick the right queue. The [delivery example](#choose-categories) shows how to read each score in your language.
 
 All six packages return the decision (`status`, `category`, `score`), a map of every category ID to its probability, and the remaining probability for no match. The map is available even when `status` is `unknown`. The selected category’s score is empty in that case. Look up scores by ID.
 
 In C, use [the detailed call](api/c.md#get-scores-and-use-examples) to read scores directly from the result. For a JSON request, set `settings.maxAlternatives` to the **number of categories you sent**. On a match, the winner’s score is in `score` and every other score is in `alternatives`. On an unknown result, all the category scores are in `alternatives`.
 
-Here’s a complete request for the [HTTP endpoint](api/http.md) or the [C JSON function](api/c.md).
+<details>
+<summary>JSON request and response for HTTP or C</summary>
+
+Send this request to the [HTTP endpoint](api/http.md) or the [C JSON function](api/c.md).
 
 ```json
 {
@@ -100,6 +422,8 @@ Example HTTP response (scores rounded):
   "source": "self_hosted"
 }
 ```
+
+</details>
 
 ## Read a JSON result
 

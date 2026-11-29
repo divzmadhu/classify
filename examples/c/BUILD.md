@@ -19,7 +19,12 @@ To try the larger language model, Standard, use its ZIP file in the extraction c
 
 [Download checksums](../../RELEASES.md#find-the-c-library-for-your-computer)
 
-## Linux
+## Build and run
+
+<details name="build-os" open>
+<summary>Linux</summary>
+
+<a id="linux"></a>
 
 Use a C compiler and glibc and libstdc++ compatible with Debian 12 (Bookworm). On Debian, `apt install build-essential unzip` installs the build and extraction tools.
 
@@ -34,7 +39,12 @@ cc -std=c11 -Isdk/include examples/c/sentiment.c -Lsdk/lib -lclassify_core \
 
 Keep the single quotes around the linker flag so Linux looks for the library relative to the executable.
 
-## macOS
+</details>
+
+<details name="build-os">
+<summary>macOS</summary>
+
+<a id="macos"></a>
 
 Install the Xcode Command Line Tools if you need a C compiler (`xcode-select --install`).
 
@@ -47,8 +57,10 @@ cc -std=c11 -Isdk/include examples/c/sentiment.c -Lsdk/lib -lclassify_core \
 ./sentiment-example model/profile.json
 ```
 
-<details>
-<summary>Windows build instructions</summary>
+</details>
+
+<details name="build-os">
+<summary>Windows</summary>
 
 Open a Visual Studio 2022 Developer PowerShell targeting the SDK architecture. Install the matching [Microsoft Visual C++ v14 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) on the machine that will run the app.
 

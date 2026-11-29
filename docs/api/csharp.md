@@ -8,4 +8,4 @@ Pass the text followed by the category names. The method returns the selected na
 
 `model.ClassifyDetailed(text, categories, minScore)` accepts an `IReadOnlyList<Category>`. Construct each category with its ID, description and sample strings. The threshold is optional. Read `Status`, `Category`, `Score`, `Probabilities[id]` and `UnknownProbability` from the result. See [how the scores work](../API.md#get-a-score-for-every-category).
 
-[Install and try the C# example](../../examples/csharp/) · [Upgrade the package](../upgrade.md)
+[Install and try the C# example](../../examples/csharp/) · [Upgrade the package](../upgrade.md#upgrade-cs)
