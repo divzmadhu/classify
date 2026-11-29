@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 
 from build import client
 
@@ -42,8 +43,20 @@ if __name__ == "__main__":
     failed = []
     for language in LANGUAGES:
         try:
-            with tempfile.TemporaryDirectory() as tmp:
-                check(language, Path(tmp), args.version)
+            tmp = tempfile.TemporaryDirectory()
+            try:
+                check(language, Path(tmp.name), args.version)
+            finally:
+                # A Windows worker can still be releasing its mapped model after its client exits.
+                deadline = time.monotonic() + 15
+                while True:
+                    try:
+                        tmp.cleanup()
+                        break
+                    except OSError as error:
+                        if getattr(error, "winerror", None) not in (5, 32) or time.monotonic() >= deadline:
+                            raise
+                        time.sleep(0.2)
             print(f"{language}: cold install returned negative", flush=True)
         except (OSError, subprocess.SubprocessError, ValueError, RuntimeError, AssertionError) as error:
             failed.append(language)

@@ -30,11 +30,15 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - uses: ./.github/actions/qualification
       - name: Classify from a separate empty profile for each language package
-        shell: bash
+        shell: pwsh
         env:
           VERSION: ${{ inputs.version }}
         run: |
-          if [[ "$RUNNER_OS" == Windows ]]; then
-            export CLASSIFY_TEST_BASH="$(cygpath -w /usr/bin/bash)"
-          fi
-          python release/qualification/first_run.py ${VERSION:+--version "$VERSION"}
+          if ($IsWindows) {
+            $env:CLASSIFY_TEST_BASH = Join-Path $env:ProgramFiles 'Git/bin/bash.exe'
+          }
+          if ($env:VERSION) {
+            python release/qualification/first_run.py --version $env:VERSION
+          } else {
+            python release/qualification/first_run.py
+          }
