@@ -20,7 +20,7 @@ A return value of 1 means you can read the caller-owned `classify_result`, inclu
 
 On failure, the detailed call returns 0. Initialize `char *error = NULL` before calling. When an error string is returned, release it with `classify_free(error)`. Call `classify_close(model)` when you finish using the model.
 
-[Run the sentiment example](../../examples/c/) · [How Classify decides](../API.md#control-when-classify-returns-a-match)
+[Upgrade the C SDK](../upgrade.md#if-you-installed-the-c-sdk-or-standalone-server) · [Run the sentiment example](../../examples/c/) · [How Classify decides](../API.md#control-when-classify-returns-a-match)
 
 ## Pass a JSON request
 

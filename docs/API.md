@@ -4,7 +4,7 @@ Give Classify some text and 1–16 categories. Use the simple call for a categor
 
 [Python](api/python.md) · [JavaScript / TypeScript](api/node.md) · [Java](api/java.md) · [C#](api/csharp.md) · [Go](api/go.md) · [Rust](api/rust.md) · [C](api/c.md) · [HTTP](api/http.md)
 
-[Choose Compact or Standard](service.md) before starting your app. Both use the same classification calls.
+[Choose Compact or Standard](service.md) before starting your app. Both use the same classification calls. To update an existing installation, see [Upgrade Classify](upgrade.md).
 
 ## Choose categories
 

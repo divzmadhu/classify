@@ -46,7 +46,7 @@ Run these commands with the same model setting as your app. Compact and Standard
 
 </details>
 
-Replace `status` with the command you need. Stopping the service keeps the downloaded model on disk.
+Replace `status` with the command you need. Stopping the service keeps the downloaded model on disk. [Switch a running service to an upgraded package](upgrade.md#if-you-use-the-background-service).
 
 ## Choose a port (optional)
 
