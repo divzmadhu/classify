@@ -45,7 +45,7 @@ console.log(await classify("This is a terrible movie", categories));
 // prints "negative"
 ```
 
-[More examples](examples/node/) · [API reference](docs/api/node.md)
+[More examples](examples/node/#javascript) · [API reference](docs/api/node.md)
 
 </details>
 
@@ -64,7 +64,7 @@ console.log(await classify("This is a terrible movie", categories));
 // prints "negative"
 ```
 
-[More examples](examples/node/) · [API reference](docs/api/node.md)
+[More examples](examples/node/#typescript) · [API reference](docs/api/node.md)
 
 </details>
 

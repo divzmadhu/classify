@@ -22,14 +22,14 @@ Python 3.9 or later. [Install and run the example](../examples/python/).
 <details name="requirements">
 <summary>JavaScript</summary>
 
-Node.js 22.18 or later. [Install and run the example](../examples/node/).
+Node.js 22.18 or later. [Install and run the example](../examples/node/#javascript).
 
 </details>
 
 <details name="requirements">
 <summary>TypeScript</summary>
 
-Node.js 22.18 or later. [Install and run the example](../examples/node/).
+Node.js 22.18 or later. [Install and run the example](../examples/node/#typescript).
 
 </details>
 

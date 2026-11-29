@@ -22,14 +22,18 @@ categories = [
     {
         "id": "late",
         "description": "The parcel has not arrived by its promised delivery date.",
-        "examples": ["Delivery was due on Friday. I am still waiting.",
-            "The promised date passed and tracking still says in transit."],
+        "examples": [
+            "Delivery was due on Friday. I am still waiting.",
+            "The promised date passed and tracking still says in transit.",
+        ],
     },
     {
         "id": "marked_delivered",
         "description": "Tracking says the parcel was delivered, but the customer cannot find it.",
-        "examples": ["The tracking page says delivered. There is nothing at my door.",
-            "I got a delivery confirmation, but the parcel is missing."],
+        "examples": [
+            "The tracking page says delivered. There is nothing at my door.",
+            "I got a delivery confirmation, but the parcel is missing.",
+        ],
     },
 ]
 text = "Tracking says delivered this morning, but my doorstep is empty."
@@ -53,12 +57,22 @@ print("no match", result.unknown_probability)
 import { classifyDetailed } from "@nativelang/classify";
 
 const categories = [
-  { id: "late", description: "The parcel has not arrived by its promised delivery date.",
-    examples: ["Delivery was due on Friday. I am still waiting.",
-        "The promised date passed and tracking still says in transit."] },
-  { id: "marked_delivered", description: "Tracking says the parcel was delivered, but the customer cannot find it.",
-    examples: ["The tracking page says delivered. There is nothing at my door.",
-        "I got a delivery confirmation, but the parcel is missing."] },
+  {
+    id: "late",
+    description: "The parcel has not arrived by its promised delivery date.",
+    examples: [
+      "Delivery was due on Friday. I am still waiting.",
+      "The promised date passed and tracking still says in transit.",
+    ],
+  },
+  {
+    id: "marked_delivered",
+    description: "Tracking says the parcel was delivered, but the customer cannot find it.",
+    examples: [
+      "The tracking page says delivered. There is nothing at my door.",
+      "I got a delivery confirmation, but the parcel is missing.",
+    ],
+  },
 ];
 const text = "Tracking says delivered this morning, but my doorstep is empty.";
 const result = await classifyDetailed(text, categories, { minScore: 0.5 });
@@ -80,16 +94,25 @@ console.log("no match", result.unknownProbability);
 
 ```typescript
 import { classifyDetailed } from "@nativelang/classify";
-
 import type { Category } from "@nativelang/classify";
 
 const categories: Category[] = [
-  { id: "late", description: "The parcel has not arrived by its promised delivery date.",
-    examples: ["Delivery was due on Friday. I am still waiting.",
-        "The promised date passed and tracking still says in transit."] },
-  { id: "marked_delivered", description: "Tracking says the parcel was delivered, but the customer cannot find it.",
-    examples: ["The tracking page says delivered. There is nothing at my door.",
-        "I got a delivery confirmation, but the parcel is missing."] },
+  {
+    id: "late",
+    description: "The parcel has not arrived by its promised delivery date.",
+    examples: [
+      "Delivery was due on Friday. I am still waiting.",
+      "The promised date passed and tracking still says in transit.",
+    ],
+  },
+  {
+    id: "marked_delivered",
+    description: "Tracking says the parcel was delivered, but the customer cannot find it.",
+    examples: [
+      "The tracking page says delivered. There is nothing at my door.",
+      "I got a delivery confirmation, but the parcel is missing.",
+    ],
+  },
 ];
 const text = "Tracking says delivered this morning, but my doorstep is empty.";
 const result = await classifyDetailed(text, categories, { minScore: 0.5 });
@@ -150,10 +173,10 @@ using NativeLang.Classify;
 Category[] categories = [
     new("late", "The parcel has not arrived by its promised delivery date.",
         "Delivery was due on Friday. I am still waiting.",
-            "The promised date passed and tracking still says in transit."),
+        "The promised date passed and tracking still says in transit."),
     new("marked_delivered", "Tracking says the parcel was delivered, but the customer cannot find it.",
         "The tracking page says delivered. There is nothing at my door.",
-            "I got a delivery confirmation, but the parcel is missing."),
+        "I got a delivery confirmation, but the parcel is missing."),
 ];
 string text = "Tracking says delivered this morning, but my doorstep is empty.";
 using var model = new Classifier();
@@ -187,10 +210,10 @@ func main() {
 	categories := []classify.Category{
 		{ID: "late", Description: "The parcel has not arrived by its promised delivery date.",
 			Examples: []string{"Delivery was due on Friday. I am still waiting.",
-			    "The promised date passed and tracking still says in transit."}},
+				"The promised date passed and tracking still says in transit."}},
 		{ID: "marked_delivered", Description: "Tracking says the parcel was delivered, but the customer cannot find it.",
 			Examples: []string{"The tracking page says delivered. There is nothing at my door.",
-			    "I got a delivery confirmation, but the parcel is missing."}},
+				"I got a delivery confirmation, but the parcel is missing."}},
 	}
 	text := "Tracking says delivered this morning, but my doorstep is empty."
 	minScore := 0.5
@@ -227,14 +250,18 @@ fn main() -> std::io::Result<()> {
         Category {
             id: "late",
             description: "The parcel has not arrived by its promised delivery date.",
-            examples: &["Delivery was due on Friday. I am still waiting.",
-                "The promised date passed and tracking still says in transit."],
+            examples: &[
+                "Delivery was due on Friday. I am still waiting.",
+                "The promised date passed and tracking still says in transit.",
+            ],
         },
         Category {
             id: "marked_delivered",
             description: "Tracking says the parcel was delivered, but the customer cannot find it.",
-            examples: &["The tracking page says delivered. There is nothing at my door.",
-                "I got a delivery confirmation, but the parcel is missing."],
+            examples: &[
+                "The tracking page says delivered. There is nothing at my door.",
+                "I got a delivery confirmation, but the parcel is missing.",
+            ],
         },
     ];
     let text = "Tracking says delivered this morning, but my doorstep is empty.";
@@ -269,10 +296,14 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    const char *late_examples[] = {"Delivery was due on Friday. I am still waiting.",
-        "The promised date passed and tracking still says in transit."};
-    const char *delivered_examples[] = {"The tracking page says delivered. There is nothing at my door.",
-        "I got a delivery confirmation, but the parcel is missing."};
+    const char *late_examples[] = {
+        "Delivery was due on Friday. I am still waiting.",
+        "The promised date passed and tracking still says in transit.",
+    };
+    const char *delivered_examples[] = {
+        "The tracking page says delivered. There is nothing at my door.",
+        "I got a delivery confirmation, but the parcel is missing.",
+    };
     const classify_category categories[] = {
         {"late", "The parcel has not arrived by its promised delivery date.", late_examples, 2},
         {"marked_delivered", "Tracking says the parcel was delivered, but the customer cannot find it.", delivered_examples, 2},
@@ -283,8 +314,9 @@ int main(int argc, char **argv) {
     const double min_score = 0.5;
     classify_result result;
     const size_t count = sizeof categories / sizeof categories[0];
-    int ok = model && classify_detailed(model, "Tracking says delivered this morning, but my doorstep is empty.", categories,
-                                        count, &min_score, &result, &error);
+    const char *text = "Tracking says delivered this morning, but my doorstep is empty.";
+    int ok = model && classify_detailed(model, text, categories, count,
+                                        &min_score, &result, &error);
     if (ok) {
         puts(result.category ? result.category : "no match");
         // prints "marked_delivered"
