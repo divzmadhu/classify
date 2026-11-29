@@ -49,6 +49,6 @@ class ServiceBootstrapTest(unittest.TestCase):
             self.assertEqual(launch().stdout, "infer\n")
             self.assertEqual(legacy.read_text(), "original executable")
             self.assertTrue((legacy.parent / "classify-service").samefile(
-                work / ".nativelang/classify/bin/service-v1.1.0/classify"))
+                work / ".nativelang/classify/bin/service-v1.1.1/classify"))
             archive.unlink()
             self.assertEqual(launch().stdout, "infer\n")
