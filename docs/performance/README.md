@@ -1,14 +1,14 @@
 # Compare request latency
 
-Choose the row for the model, operating system, processor and language you deploy. The 100- and 500-character columns report the elapsed time for a warm classification request. The median describes a typical call in this sample. The p95 is the 19th ordered observation out of 20.
+Choose the row for the model, operating system, processor and language you deploy. The 100- and 500-character columns report the elapsed time for a warm classification request. The median describes a typical call in this sample. For rows with 20 observations, p95 is the 19th ordered value. Shorter batches report the measured range.
 
-[Read the 0.6.0 measurements and download the CSV](0.6.0/README.md)
+[Read the 0.6.0 measurements and download the CSV](0.6.0/README.md) · [Twenty-sample Windows/Linux x64 comparison for Tiny and Compact](0.6.0/x64-20-samples/README.md)
 
 ## What the benchmark times
 
 Each client keeps one worker alive and sends one request at a time. The timer starts when the harness writes a request and stops when it receives the classification. This includes the language binding, local communication and native inference. It uses direct mode. The C client calls the shared library inside its process.
 
-Each platform gets one machine for all three models. The eight language clients run one after another on that machine. Every client sends two warm-ups per length, then 20 timed requests per length in alternating order. Inputs contain exactly 100 or 500 Unicode characters. All calls use the same three category names. Text is drawn deterministically from the public MIT-licensed SDK fixtures and used only to measure latency. Downloading, building clients and loading the model are excluded from warm timings. The raw report includes a separate native model-open measurement.
+All three models and eight language clients run serially on the same machine for a given platform and input length. Windows and Linux x64 use one matching allocation per length, one warm-up and three timed calls. The other platforms alternate lengths, using two warm-ups and 20 timed calls per length on the same machine. All models on an OS pair see the same requests in the same order. Inputs contain exactly 100 or 500 Unicode characters. All calls use the same three category names. Text is drawn deterministically from the public MIT-licensed SDK fixtures and used only to measure latency. Downloading, building clients and loading the model are excluded from warm timings. The raw report includes a separate native model-open measurement.
 
 The study covers Linux, macOS and Windows on x64 and ARM64, including Apple silicon. It calls C, C#, Go, Java, JavaScript, Python, Rust and TypeScript. JavaScript and TypeScript share the Node binding. Each client reports its architecture. The harness verifies the frozen model and decision profile, compares decisions across clients and records the runtime backend, hardware, SDK commit and individual timings. The workflow checks the processor and VM size before reserving an allocation. Input character counts are fixed, while token counts depend on the tokenizer and text.
 
