@@ -5,11 +5,11 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command ^
   "$ErrorActionPreference = 'Stop';" ^
   "$script = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString() + '.ps1');" ^
   "try {" ^
-  "  curl.exe -q --fail --location --silent --show-error --proto '=https' --proto-redir '=https' -o $script 'https://raw.githubusercontent.com/nativelang/classify/b55cef3d0b28e0726bbf80601cbe4476a208a820/app/native-install.ps1';" ^
+  "  curl.exe -q --fail --location --silent --show-error --proto '=https' --proto-redir '=https' -o $script 'https://raw.githubusercontent.com/nativelang/classify/72efcc3bc19e2ac381827bdcfd89fe1f66b516a8/app/native-install.ps1';" ^
   "  if ($LASTEXITCODE -ne 0) { throw 'Could not download installer' };" ^
   "  $sha = [Security.Cryptography.SHA256]::Create();" ^
   "  try { $digest = [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($script))).Replace('-', '') } finally { $sha.Dispose() };" ^
-  "  if ($digest -ne '1233186478e66cf08f69457bf445a0562fc23d77fa83f27e233e721b97f4e3b2') { throw 'Installer checksum failed' };" ^
+  "  if ($digest -ne 'c22fde0f3d08ec61262076fee9f6d1e6b1285500e4c9c033881062589cdd8b93') { throw 'Installer checksum failed' };" ^
   "  & $script -Server" ^
   "} finally { if (Test-Path -LiteralPath $script) { Remove-Item -LiteralPath $script } }"
 exit /b %errorlevel%
