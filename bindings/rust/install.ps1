@@ -13,8 +13,8 @@ function Test-Digest($file, $expected) {
 if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
     $cpu = (Get-CimInstance Win32_Processor)[0].Architecture
     switch ($cpu) {
-        12 { $target = 'windows-arm64'; $sha = '99519421a468ba933382f55e0700983331e40eb4a984939d6b28372eaab22645' }
-        9 { $target = 'windows-amd64'; $sha = 'd918b2055e456568ddafd82318baa607cb0e4cba3be4bff668b724baa45ab31f' }
+        12 { $target = 'windows-arm64'; $sha = '4b19322bdc6e869aedc19b42aeb6303d556ba0b912583ec87cdc4f44abe5ef33' }
+        9 { $target = 'windows-amd64'; $sha = 'd0d6d0ceed75755bbcfda5356a5ac65b46a51a2580dcbce31cca7753e69adb1c' }
         default { throw 'Unsupported Classify service platform' }
     }
     $bin = Join-Path $env:USERPROFILE '.nativelang\classify\bin'
@@ -32,7 +32,7 @@ if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
             [void][IO.Directory]::CreateDirectory($stage)
             try {
                 $archive = Join-Path $stage 'sdk.tgz'
-                & "$env:SystemRoot\System32\curl.exe" -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o $archive "https://github.com/nativelang/classify/releases/download/service-v1.0.0/classify-service-$target.tar.gz"
+                & "$env:SystemRoot\System32\curl.exe" -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o $archive "https://github.com/nativelang/classify/releases/download/service-v1.0.1/classify-service-$target.tar.gz"
                 if ($LASTEXITCODE -ne 0) { throw "curl.exe exited with code $LASTEXITCODE downloading the Classify service" }
                 Test-Digest $archive $sha
                 & "$env:SystemRoot\System32\tar.exe" -xzf $archive -C $stage

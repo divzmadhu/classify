@@ -19,7 +19,8 @@ def run(args, cwd, **settings):
         raise RuntimeError(f"{args[0]} failed ({result.returncode}): {result.stdout[-2000:]}")
     return result.stdout.strip()
 
-def example(key, folder):
+def example(key, folder, client_env=None):
+    client_env = client_env or {}
     programs = {"python": "sentiment.py", "node": "sentiment.mjs", "go": "main.go",
                 "java": "src/main/java/Sentiment.java", "csharp": "Program.cs", "rust": "src/main.rs"}
     code = (ROOT / "examples" / key / programs[key]).read_text()
@@ -27,24 +28,26 @@ def example(key, folder):
         run([sys.executable, "-m", "venv", "venv"], folder)
         python = folder / ("venv/Scripts/python.exe" if WINDOWS else "venv/bin/python")
         run([python, "-m", "pip", "install", ROOT / "bindings/python"], folder)
-        output = run([python, "-c", code], folder)
+        output = run([python, "-c", code], folder, **client_env)
     elif key == "node":
         npm = shutil.which("npm.cmd" if WINDOWS else "npm")
         run([npm, "pack", "--pack-destination", folder], ROOT / "bindings/node")
         run([npm, "install", next(folder.glob("*.tgz"))], folder)
         (folder / "sentiment.mjs").write_text(code)
-        output = run(["node", "sentiment.mjs"], folder)
+        output = run(["node", "sentiment.mjs"], folder, **client_env)
     elif key == "go":
         run(["go", "mod", "init", "sentiment"], folder)
         run(["go", "mod", "edit", "-replace", f"github.com/nativelang/classify/bindings/go={(ROOT/'bindings/go').as_posix()}"], folder)
         run(["go", "get", "github.com/nativelang/classify/bindings/go"], folder)
         (folder / "main.go").write_text(code)
-        output = run(["go", "run", "."], folder)
+        run(["go", "build", "-o", "sentiment.exe", "."], folder)
+        output = run([folder / "sentiment.exe"], folder, **client_env)
     elif key == "rust":
         run(["cargo", "init", "--bin", "--name", "sentiment", "--vcs", "none"], folder)
         run(["cargo", "add", "--path", ROOT / "bindings/rust"], folder)
         (folder / "src/main.rs").write_text(code)
-        output = run(["cargo", "run", "--quiet"], folder)
+        run(["cargo", "build", "--quiet"], folder)
+        output = run([folder / ("target/debug/sentiment.exe" if WINDOWS else "target/debug/sentiment")], folder, **client_env)
     elif key == "java":
         gson = folder / "gson.jar"
         artifact = "com/google/code/gson/gson/2.15.0/gson-2.15.0.jar"
@@ -59,14 +62,15 @@ def example(key, folder):
         (folder / "Sentiment.java").write_text(code)
         cp = os.pathsep.join([str(next((folder / "pkg").glob("*.jar"))), str(gson), "."])
         run(["javac", "-cp", cp, "Sentiment.java"], folder)
-        output = run(["java", "-cp", cp, "Sentiment"], folder)
+        output = run(["java", "-cp", cp, "Sentiment"], folder, **client_env)
     elif key == "csharp":
         settings = {"NUGET_PACKAGES": str(folder / "cache")}
         run(["dotnet", "pack", ROOT / "bindings/csharp/NativeLang.Classify.csproj", "-o", "pkg"], folder, **settings)
-        run(["dotnet", "new", "console", "--no-restore"], folder, **settings)
+        run(["dotnet", "new", "console", "--name", "Sentiment", "--output", ".", "--no-restore"], folder, **settings)
         (folder / "Program.cs").write_text(code)
         run(["dotnet", "add", "package", "NativeLang.Classify", "--source", str(folder / "pkg")], folder, **settings)
-        output = run(["dotnet", "run", "--no-restore"], folder, **settings)
+        run(["dotnet", "publish", "--no-restore", "-o", "out"], folder, **settings)
+        output = run(["dotnet", "Sentiment.dll"], folder / "out", **client_env)
     else:
         raise ValueError(key)
     lines = output.splitlines()

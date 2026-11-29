@@ -1,0 +1,44 @@
+name: Package first run
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Public package version (leave empty to build from this checkout)
+        type: string
+  workflow_call:
+    inputs:
+      version:
+        type: string
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'bindings/**'
+      - 'release/qualification/first_run.py'
+      - 'release/qualification/build.py'
+      - '.github/workflows/package-first-run.yml'
+permissions:
+  contents: read
+jobs:
+  first-run:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2022, windows-11-arm, ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: ./.github/actions/qualification
+      - name: Classify from a separate empty profile for each language package
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ($IsWindows) {
+            $env:CLASSIFY_TEST_BASH = Join-Path $env:ProgramFiles 'Git/bin/bash.exe'
+          }
+          if ($env:VERSION) {
+            python release/qualification/first_run.py --version $env:VERSION
+          } else {
+            python release/qualification/first_run.py
+          }
