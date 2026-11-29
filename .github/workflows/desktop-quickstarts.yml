@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'app/**'
+      - 'bindings/csharp/**'
+      - 'examples/csharp/**'
       - 'bindings/node/**'
       - 'bindings/python/**'
       - '.github/workflows/desktop-quickstarts.yml'
@@ -25,6 +27,21 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - if: runner.os == 'Windows'
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: '10.0.x'
+      - name: Run the C# example with a fresh Windows model cache
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          dotnet build examples/csharp/Sentiment.csproj
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Push-Location examples/csharp/bin/Debug/net10.0
+          $result = .\Sentiment.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($result[0] -ne 'negative') { throw "Unexpected classification: $result" }
+          Pop-Location
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
