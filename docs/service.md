@@ -6,6 +6,8 @@ Classify downloads the 1.5B Q8_0 model (Compact, about 1.6 GB) by default. You c
 
 **Review preview.** Source builds from this branch accept the exact IDs below. For published packages, use `compact` or `standard`. The number before `b` is the approximate parameter count in billions, followed by the GGUF quantization and the model revision. For example, `4b` means about four billion parameters. In `q4_k_m`, K identifies the K-quant family and M is its medium preset. Most weights use four bits and selected tensors use higher precision. [llama.cpp quantization formats](https://github.com/ggml-org/llama.cpp/pull/1684)
 
+In `q8_0`, the 8 is the number of bits per quantized weight. The 0 identifies the format variant that stores 32 signed weights with one shared scale. [llama.cpp tensor formats](https://github.com/ggml-org/llama.cpp/wiki/Tensor-Encoding-Schemes)
+
 An exact ID pins a model and its decision profile. An alias selects the version registered by your package.
 
 | Exact ID | Aliases | Availability |
