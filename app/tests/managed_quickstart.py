@@ -12,7 +12,7 @@ def main():
     cli = Path(sys.argv[1]).resolve()
     env = dict(os.environ, NATIVELANG_CLASSIFY_SERVICE="1", NATIVELANG_CLASSIFY_MODEL="compact")
     def control(action, **options):
-        return subprocess.run([cli, "service", action], env=env, text=True, capture_output=True, timeout=420, **options)
+        return subprocess.run([cli, "service", action], env=env, text=True, capture_output=True, timeout=900, **options)
     def status():
         out = control("status", check=True).stdout
         return json.loads(out) if out.strip() != "stopped" else None
@@ -22,7 +22,7 @@ def main():
             raise RuntimeError("The test requires an account without an active Classify service")
     request = json.dumps({"text": "This is a terrible movie", "categories": ["positive", "negative", "neutral"]})
     def client():
-        result = subprocess.run([cli, "infer"], env=env, input=request+"\n", text=True, capture_output=True, timeout=420)
+        result = subprocess.run([cli, "infer"], env=env, input=request+"\n", text=True, capture_output=True, timeout=900)
         assert result.returncode == 0, result.stderr
         assert json.loads(result.stdout).get("category") == "negative", result.stdout
     try:

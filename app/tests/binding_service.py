@@ -85,7 +85,9 @@ def check_output(key, output):
     scores = dict(line.rsplit(" ", 1) for line in lines[-4:])
     assert set(scores) == {"positive", "negative", "neutral", "no match"}, (key, scores)
     assert abs(sum(map(float, scores.values())) - 1) < 1e-8
-    assert float(scores["negative"]) >= 0.5
+    negative = float(scores["negative"])
+    assert negative >= 0.5
+    return negative
 
 def main():
     source = Path(sys.argv[1]).resolve()
@@ -105,14 +107,20 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             instances = {}
             def check_client(key, command, cwd):
+                scores = {}
                 for model in ("compact", "standard"):
                     env = {"NATIVELANG_CLASSIFY_MODEL": model}
-                    check_output(key, run(command, cwd, **env))
+                    scores[model] = check_output(key, run(command, cwd, **env))
+                    if key == "python":
+                        direct = run(command, cwd, **env, NATIVELANG_CLASSIFY_SERVICE="0")
+                        assert abs(scores[model] - check_output(key, direct)) < 1e-5
                     state = json.loads(run([cli, "service", "status"], cwd, **env))
                     assert state["model"] == model and state["requests"] == index, state
                     assert instances.setdefault(model, state["instance"]) == state["instance"], state
                     print(key, model, "used service PID", state["pid"], flush=True)
                 assert instances["compact"] != instances["standard"]
+                # On this fixed review the two published models give different scores.
+                assert abs(scores["compact"] - scores["standard"]) > 1e-5, scores
             for index, language in enumerate(languages, 1):
                 folder = Path(tmp) / language
                 folder.mkdir()
