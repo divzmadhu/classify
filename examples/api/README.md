@@ -4,22 +4,24 @@ Send a review to Classify on your computer and get its sentiment back.
 
 ## 1. Start the server
 
-In an empty folder, run the installer once. It downloads the server and model (about 1.6 GB).
+In an empty folder, run the installer once. It downloads the server with Compact (about 1.6 GB) by default. To use Standard (about 2.5 GB), select it before installing.
 
 **macOS or Linux**
 
+For Standard, run `export NATIVELANG_CLASSIFY_MODEL=standard` first.
+
 ```sh
-curl -fLO https://raw.githubusercontent.com/nativelang/classify/df1003c024ff9db2cb203589ed671c142d59f7bb/self-hosting/install.sh && sh install.sh
+curl -fLO https://raw.githubusercontent.com/nativelang/classify/d0a4766c68bbc70440396389cfe8455970f6e311/self-hosting/install.sh && sh install.sh
 ./classify-server/start
 ```
 
 <details>
 <summary>Windows</summary>
 
-Open PowerShell and run:
+Open PowerShell. For Standard, run `$env:NATIVELANG_CLASSIFY_MODEL = 'standard'` first.
 
 ```powershell
-curl.exe -fLO https://raw.githubusercontent.com/nativelang/classify/4dfacf874b559afc95f2b27eca50ff032e0c1ff3/self-hosting/install.cmd
+curl.exe -fLO https://raw.githubusercontent.com/nativelang/classify/56244805eb48c0f1067bc35f7e8a483767aeba47/self-hosting/install.cmd
 if ($LASTEXITCODE -eq 0) { .\install.cmd }
 .\classify-server\start.cmd
 ```
