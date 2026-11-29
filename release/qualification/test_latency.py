@@ -13,7 +13,7 @@ class MatchedLatencyTests(unittest.TestCase):
             info = {"admitted": True, "allocation": runner, "cpu_model": "Microsoft Azure Cobalt 100" if arm else "AMD EPYC 9V74",
                     "azure_vm_size": "Standard_D2pds_v6" if arm else "Standard_D2ads_v6", "logical_cpus": 2}
             for model in MODELS:
-                reports.append(dict(platform=platform, runner=runner, host=info.copy(), model=model, clients=dict.fromkeys(LANGUAGES)))
+                reports.append(dict(platform=platform, runner=runner, host=info.copy(), model=model, clients={lang: {"lengths":{"100": {}, "500": {}}} for lang in LANGUAGES}))
         return reports
 
     def test_each_language_receives_the_same_lengths_and_warmups(self):
@@ -25,7 +25,7 @@ class MatchedLatencyTests(unittest.TestCase):
 
     def test_exact_cpu_and_size_required_across_operating_systems(self):
         reports = self.hosts()
-        self.assertEqual(len(verify_hosts(reports)), 6)
+        self.assertEqual(len(verify_hosts(reports)), 12)
         for field, wrong in [("cpu_model", "Neoverse-N2"), ("azure_vm_size", "Standard_D2ps_v6"), ("logical_cpus", 4)]:
             with self.subTest(field=field):
                 records = self.hosts()
