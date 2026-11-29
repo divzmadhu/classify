@@ -10,7 +10,7 @@ if [ "${NATIVELANG_CLASSIFY_SERVICE:-}" = 1 ]; then
         *) echo 'Unsupported Classify service platform' >&2; exit 1 ;;
     esac
     umask 077
-    bin="${HOME:?}/.nativelang/classify/bin/service-v1.1.0"
+    bin="${HOME:?}/.nativelang/classify/bin/service-v1.1.1"
     cli="$bin/classify"
     mkdir -p "$bin"
     # The executable is replaced atomically. Concurrent installs verify the same bytes.
@@ -18,7 +18,7 @@ if [ "${NATIVELANG_CLASSIFY_SERVICE:-}" = 1 ]; then
         tmp=$(mktemp -d "$bin/.install.XXXXXXXX")
         trap 'rm -rf "$tmp"' EXIT
         curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o "$tmp/sdk.tgz" \
-          "https://github.com/nativelang/classify/releases/download/service-v1.1.0/classify-service-$target.tar.gz"
+          "https://github.com/nativelang/classify/releases/download/service-v1.1.1/classify-service-$target.tar.gz"
         case "$target" in darwin-*) digest="shasum -a 256" ;; *) digest=sha256sum ;; esac
         (cd "$tmp" && printf '%s  sdk.tgz\n' "$sha" | $digest -c - >&2)
         tar -xzf "$tmp/sdk.tgz" -C "$tmp"
@@ -28,7 +28,7 @@ if [ "${NATIVELANG_CLASSIFY_SERVICE:-}" = 1 ]; then
         printf '%s\n' "$sha" > "$tmp/version"
         # Keep the documented control command while clients execute their pinned helper.
         # Older packages can independently replace their original control command.
-        ln -s "service-v1.1.0/classify" "$bin/../classify" 2>/dev/null || [ -e "$bin/../classify" ]
+        ln -s "service-v1.1.1/classify" "$bin/../classify" 2>/dev/null || [ -e "$bin/../classify" ]
         mv "$tmp/version" "$bin/service.version"
         rm -rf "$tmp"
         trap - EXIT

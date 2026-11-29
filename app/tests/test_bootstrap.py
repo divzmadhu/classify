@@ -14,13 +14,6 @@ import unittest
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "bootstrap.sh"
-TAG = "v0.1.1-dm-classify-compact-r3"
-TARGETS = {
-    ("Darwin", "arm64"): ("aarch64-apple-darwin", "666b9583ff4794f1537af8b6d2b60e98c383ebb87892b990066c68a1c02d219b"),
-    ("Linux", "aarch64"): ("aarch64-unknown-linux-gnu", "2daf0fde2c1a663c31e9913b0563070087d6bc8e3a02e2bb3cd0bf3295c9894a"),
-    ("Linux", "x86_64"): ("x86_64-unknown-linux-gnu", "f245e326547df8a090ea6a2d551c0658409346451f764528b6f837dd391d74c5"),
-}
-
 
 class EmbeddedBootstrapTests(unittest.TestCase):
     def test_embedded_release_data_and_package_copies(self):
@@ -37,22 +30,15 @@ class BootstrapTests(unittest.TestCase):
     def setUp(self):
         host = (platform.system(), platform.machine())
         intel = self.force_intel or host == ("Darwin", "x86_64")
-        if os.name != "posix" or (not intel and host not in TARGETS):
+        platform_key = "Darwin/x86_64" if intel else "/".join(host)
+        with SCRIPT.with_name("releases.csv").open() as stream:
+            row = next((r for r in csv.DictReader(stream) if r["platform"] == platform_key
+                        and r["model"].split("-")[0] == self.selection), None)
+        if os.name != "posix" or row is None:
             self.skipTest("requires a supported local app platform")
-        if intel:
-            target = "x86_64-apple-darwin"
-            pin = "64f13c257f242d79348f75f8d5621ffb8a938d7ea4d88000a5dcf71ed0709988"
-        else:
-            target, pin = TARGETS[host]
-        archive_id = "0.1.0-dm-classify-compact-r3" if intel else TAG[1:]
-        tag = "v" + archive_id + ("-desktop" if intel else "")
-        self.parts = 2 if self.force_intel else 1
-        if self.selection == "standard":
-            with SCRIPT.with_name("releases.csv").open() as stream:
-                row = next(r for r in csv.DictReader(stream)
-                           if r["target"] == target and r["model"] == "standard-r1")
-            tag, pin, self.parts = row["tag"], row["sha256"], int(row["parts"])
-            archive_id = tag[1:]
+        target, tag, pin = row["target"], row["tag"], row["sha256"]
+        archive_id = row["version"] + "-dm-classify-" + row["model"]
+        self.parts = 2 if self.force_intel else int(row["parts"])
         directory = tempfile.TemporaryDirectory(prefix="classify app ")
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)

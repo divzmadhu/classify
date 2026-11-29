@@ -17,7 +17,7 @@ GitHub also carries the [Compact ZIP](https://github.com/nativelang/classify-art
 
 ## Find the C library for your computer
 
-The [C SDK downloads](examples/c/BUILD.md) include the typed C header and the library for your processor. Download [SHA256SUMS](https://github.com/nativelang/classify-artifacts/releases/download/c-sdk-v0.2.0/SHA256SUMS) and compare the entry for your SDK with its local checksum. The SHA-256 of the checksum file is `c1141cd9701574ffac58baa606446474f9cbc27f9b9cb61bbbe9b65438d760b4`.
+The [C SDK downloads](examples/c/BUILD.md) include the typed C header and the library for your processor. Download [SHA256SUMS](https://github.com/nativelang/classify-artifacts/releases/download/c-sdk-v0.2.1/SHA256SUMS) and compare the entry for your SDK with its local checksum. The SHA-256 of the checksum file is `381a6ad445c7c88a8e445b1845952c665de368884a9606dcbde34100a1d6dbf2`.
 
 | Operating system | Command |
 | --- | --- |
@@ -27,7 +27,7 @@ The [C SDK downloads](examples/c/BUILD.md) include the typed C header and the li
 
 ## Hardware-specific C libraries
 
-The default library selects supported CPU instructions on Linux and can use the GPU on Apple silicon. To run on the Mac CPU, set `CLASSIFY_DEVICE=cpu` before starting your app.
+The default library selects supported CPU instructions on Windows x64 and Linux and can use the GPU on Apple silicon. To run on the Mac CPU, set `CLASSIFY_DEVICE=cpu` before starting your app.
 
 The separate accelerated SDKs below expose the JSON function `classify_infer` and use the same model ZIPs. Their Metal builds require Apple Silicon, a compatible GPU and macOS 26 or later. Their Linux x86-64-v3 builds require a CPU and OS with x86-64-v3 support. Each index includes the SDK URL and checksum.
 

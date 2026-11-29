@@ -10,6 +10,7 @@ import subprocess
 BASE = "https://github.com/nativelang/classify-artifacts/releases/download"
 STANDARD = "v0.1.0-dm-classify-standard-r1"
 MANIFESTS = {
+    "v0.1.2-dm-classify-compact-r3": "f7e118e840c4d4a2590ce89a5bd152a6581ab426e224de3e48f2106d997eeda8",
     "v0.1.1-dm-classify-compact-r3": "68f080308b42e6df3587b98a22340b12c0419ffef7417decb33edf91a1134ac6",
     "v0.1.0-dm-classify-compact-r3-desktop": "57a2cc107c059f7809b4497e5c40fbf9f5a6be76ad4402c268043a9de5fc08ee",
     STANDARD: "256d64d3f8a62fb103ce9ed59eda419fb4284f2ef53281a550ee2d2de5a43d05",
