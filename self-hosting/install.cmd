@@ -1,13 +1,15 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-rem Run the same pinned installer included in the Node and Python packages.
+rem Download and verify the pinned native server installer.
 powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command ^
   "$ErrorActionPreference = 'Stop';" ^
   "$script = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString() + '.ps1');" ^
   "try {" ^
-  "  curl.exe -q --fail --location --silent --show-error --proto '=https' --proto-redir '=https' -o $script 'https://raw.githubusercontent.com/nativelang/classify/112da1944a106872cc7ea2e3914b17b69c0ba568/app/install.ps1';" ^
+  "  curl.exe -q --fail --location --silent --show-error --proto '=https' --proto-redir '=https' -o $script 'https://raw.githubusercontent.com/nativelang/classify/40516cd938b16456da13e90276faa2ad6776bd7c/app/native-install.ps1';" ^
   "  if ($LASTEXITCODE -ne 0) { throw 'Could not download installer' };" ^
-  "  if ((Get-FileHash -LiteralPath $script -Algorithm SHA256).Hash -ne 'cd23b7ead525cb176e87186f93f8fdcc400157776971a3fffbb9cc9d5909c1df') { throw 'Installer checksum failed' };" ^
+  "  $sha = [Security.Cryptography.SHA256]::Create();" ^
+  "  try { $digest = [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($script))).Replace('-', '') } finally { $sha.Dispose() };" ^
+  "  if ($digest -ne 'f5c799f32c5e84d1a68100075786358233bfa8bae5922b022fbbe9a5be453ddb') { throw 'Installer checksum failed' };" ^
   "  & $script -Server" ^
   "} finally { if (Test-Path -LiteralPath $script) { Remove-Item -LiteralPath $script } }"
 exit /b %errorlevel%

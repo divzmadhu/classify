@@ -19,7 +19,7 @@ curl -fLO https://raw.githubusercontent.com/nativelang/classify/df1003c024ff9db2
 Open PowerShell and run:
 
 ```powershell
-curl.exe -fLO https://raw.githubusercontent.com/nativelang/classify/df1003c024ff9db2cb203589ed671c142d59f7bb/self-hosting/install.cmd
+curl.exe -fLO https://raw.githubusercontent.com/nativelang/classify/4dfacf874b559afc95f2b27eca50ff032e0c1ff3/self-hosting/install.cmd
 if ($LASTEXITCODE -eq 0) { .\install.cmd }
 .\classify-server\start.cmd
 ```
