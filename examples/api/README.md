@@ -21,7 +21,7 @@ curl -fLO https://raw.githubusercontent.com/nativelang/classify/ea304381a0c8ecf8
 Open PowerShell. For Standard, run `$env:NATIVELANG_CLASSIFY_MODEL = 'standard'` first.
 
 ```powershell
-curl.exe -fLO https://raw.githubusercontent.com/nativelang/classify/75e006d4bf319370c2434886c0ca14df844e151e/self-hosting/install.cmd
+curl.exe -fLO https://raw.githubusercontent.com/nativelang/classify/de487928c4b785852ab7820a5a0b111738350700/self-hosting/install.cmd
 if ($LASTEXITCODE -eq 0) { .\install.cmd }
 .\classify-server\start.cmd
 ```
