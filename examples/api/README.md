@@ -11,7 +11,7 @@ Run the installer in an empty folder. By default it downloads the server with a 
 For Standard, run `export NATIVELANG_CLASSIFY_MODEL=standard` first.
 
 ```sh
-curl -fLO https://raw.githubusercontent.com/nativelang/classify/d0a4766c68bbc70440396389cfe8455970f6e311/self-hosting/install.sh && sh install.sh
+curl -fLO https://raw.githubusercontent.com/nativelang/classify/ea304381a0c8ecf884f8ca19e62cbfe44e236b12/self-hosting/install.sh && sh install.sh
 ./classify-server/start
 ```
 
@@ -21,7 +21,7 @@ curl -fLO https://raw.githubusercontent.com/nativelang/classify/d0a4766c68bbc704
 Open PowerShell. For Standard, run `$env:NATIVELANG_CLASSIFY_MODEL = 'standard'` first.
 
 ```powershell
-curl.exe -fLO https://raw.githubusercontent.com/nativelang/classify/56244805eb48c0f1067bc35f7e8a483767aeba47/self-hosting/install.cmd
+curl.exe -fLO https://raw.githubusercontent.com/nativelang/classify/75e006d4bf319370c2434886c0ca14df844e151e/self-hosting/install.cmd
 if ($LASTEXITCODE -eq 0) { .\install.cmd }
 .\classify-server\start.cmd
 ```
