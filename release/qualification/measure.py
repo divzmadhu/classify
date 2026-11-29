@@ -26,7 +26,7 @@ WARM = [SENTIMENT, ("This is an excellent film.", SENTIMENT[1]),
 
 
 @contextmanager
-def worker(command, env, log):
+def worker(command, env, log, response_timeout=180):
     # One reader thread permits a per-response timeout on Windows as well as Unix.
     with log.open("w", encoding="utf-8") as errors, subprocess.Popen(
         command, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors,
@@ -43,7 +43,7 @@ def worker(command, env, log):
         reader.start()
         def receive():
             try:
-                value = lines.get(timeout=180)
+                value = lines.get(timeout=response_timeout)
             except queue.Empty as exc:
                 raise TimeoutError(f"Timed out waiting for {command[0]}") from exc
             if value is None:

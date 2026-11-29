@@ -76,10 +76,10 @@ def stage_model(model, work, tiny_zip):
     return install, artifacts
 
 
-def benchmark(language, command, env, log, calls):
+def benchmark(language, command, env, log, calls, response_timeout=180):
     samples = {size: [] for size in LENGTHS}
     predictions = []
-    with worker(command, env, log) as (pipe, receive):
+    with worker(command, env, log, response_timeout=response_timeout) as (pipe, receive):
         arch = receive().lower()
         host = platform.machine().lower()
         if not any({arch, host} <= family for family in ({"amd64", "x64", "x86_64"}, {"arm64", "aarch64"})):
@@ -99,6 +99,8 @@ def benchmark(language, command, env, log, calls):
                 samples[len(text)].append(elapsed)
     results = {}
     for size, values in samples.items():
+        if not values:
+            continue
         results[size] = dict(n=len(values), p50_ms=statistics.median(values), mean_ms=statistics.mean(values),
                              p95_ms=sorted(values)[math.ceil(len(values)*.95)-1], samples_ms=values)
     return dict(client_arch=arch, lengths=results), predictions
@@ -111,10 +113,18 @@ def main():
     parser.add_argument("--host-file", type=Path, required=True)
     parser.add_argument("--tiny-zip", type=Path)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--repeats", type=int, default=20, choices=range(5, 101), metavar="5..100")
+    parser.add_argument("--repeats", type=int, default=20, choices=range(3, 101), metavar="3..100")
+    parser.add_argument("--length", choices=LENGTHS, type=int, help="Time a single input length on this machine")
+    parser.add_argument("--response-timeout", type=int, default=180)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     calls = schedule(args.repeats)
+    if args.length:
+        calls = [(warm, text) for warm, text in calls if len(text) == args.length]
+        # A single initial call warms a length-specific job. Keep the original measured texts.
+        calls = calls[1:]
+    if args.response_timeout <= 0:
+        parser.error("response timeout must be positive")
     version = json.loads((ROOT / "bindings/node/package.json").read_bytes())["version"]
     report = dict(model=args.model, version=version, runner=args.runner, platform=platform_key(), cpu=cpu(),
                   os=platform.platform(), cores=os.cpu_count(), run_id=os.getenv("GITHUB_RUN_ID"),
@@ -123,6 +133,10 @@ def main():
     report["host"] = json.loads(args.host_file.read_bytes())
     if not report["host"]["admitted"] or report["host"]["logical_cpus"] != report["cores"]:
         raise ValueError("Host did not pass the processor selection check")
+    report["binding_tree"] = subprocess.check_output(["git", "-C", ROOT, "rev-parse", "HEAD:bindings"], text=True).strip()
+    report["client_tree"] = subprocess.check_output(["git", "-C", ROOT, "rev-parse", "HEAD:release/qualification/clients"], text=True).strip()
+    report["measured_text_sha256"] = {size: hashlib.sha256(json.dumps([text for warm, text in calls if not warm and len(text) == size]).encode()).hexdigest() for size in LENGTHS}
+    report["warmups"] = sum(warm for warm, _ in calls)
     path = args.output / f"{args.runner}-{args.model}.json"
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory).resolve()
@@ -136,7 +150,7 @@ def main():
         reference = None
         for language in LANGUAGES:
             command = client(language, version, ROOT, work, install, source_build=True)
-            result, labels = benchmark(language, command, env, args.output / (language+".log"), calls)
+            result, labels = benchmark(language, command, env, args.output / (language+".log"), calls, args.response_timeout)
             if reference is not None and reference != labels:
                 raise RuntimeError(f"{language} decisions differ on the same requests")
             reference = labels
