@@ -3,12 +3,12 @@
 set -eu
 
 # BEGIN MODEL SELECTORS
-requested=${NATIVELANG_CLASSIFY_MODEL:-dm-classify-1.5b-q8_0-r3}
+requested=${NATIVELANG_CLASSIFY_MODEL:-nativelang-classify-1.5b-q8_0-r3}
 case "$requested" in
-    dm-classify-0.6b-q8_0-r1|tiny) model_id='dm-classify-0.6b-q8_0-r1'; selection=''; service_model='dm-classify-0.6b-q8_0-r1'; availability='preview'; expected_profile='926604b0747b269d6e75f4bcb64b6504b03dbce5dda97c4ea8aff664734e2049' ;;
-    dm-classify-1.5b-q8_0-r3|compact|small|dm-classify-compact-r3) model_id='dm-classify-1.5b-q8_0-r3'; selection='compact-r3'; service_model='compact'; availability='public'; expected_profile='' ;;
-    dm-classify-4b-q4_k_m-r1|standard|dm-classify-standard-r1) model_id='dm-classify-4b-q4_k_m-r1'; selection='standard-r1'; service_model='standard'; availability='public'; expected_profile='' ;;
-    dm-classify-32b-q4_k_m-r1|large|dm-classify-large-r1) model_id='dm-classify-32b-q4_k_m-r1'; selection=''; service_model='dm-classify-32b-q4_k_m-r1'; availability='private'; expected_profile='' ;;
+    nativelang-classify-0.6b-q8_0-r1|tiny) model_id='nativelang-classify-0.6b-q8_0-r1'; selection=''; service_model='nativelang-classify-0.6b-q8_0-r1'; availability='preview'; expected_profile='55f83cc1e18eabb6c996de7163ae6fda636e2e8d103bc35bb74b5e337986a7e8' ;;
+    nativelang-classify-1.5b-q8_0-r3|compact|small|dm-classify-compact-r3) model_id='nativelang-classify-1.5b-q8_0-r3'; selection='compact-r3'; service_model='compact'; availability='public'; expected_profile='' ;;
+    nativelang-classify-4b-q4_k_m-r1|standard|dm-classify-standard-r1) model_id='nativelang-classify-4b-q4_k_m-r1'; selection='standard-r1'; service_model='standard'; availability='public'; expected_profile='' ;;
+    nativelang-classify-32b-q4_k_m-r1|large|dm-classify-large-r1) model_id='nativelang-classify-32b-q4_k_m-r1'; selection=''; service_model='nativelang-classify-32b-q4_k_m-r1'; availability='private'; expected_profile='' ;;
     *) echo "Unknown NATIVELANG_CLASSIFY_MODEL: $requested" >&2; exit 1 ;;
 esac
 if [ "$availability" = private ]; then echo "$model_id is private and has no SDK download" >&2; exit 1; fi

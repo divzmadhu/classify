@@ -153,9 +153,9 @@ esac
 
     def test_public_model_ids_share_the_pinned_cache(self):
         self.assertEqual(self.run_once().returncode, 0)
-        selectors = (("dm-classify-4b-q4_k_m-r1", "dm-classify-standard-r1")
+        selectors = (("nativelang-classify-4b-q4_k_m-r1", "dm-classify-standard-r1")
                      if self.selection == "standard" else
-                     ("dm-classify-1.5b-q8_0-r3", "dm-classify-compact-r3", "small"))
+                     ("nativelang-classify-1.5b-q8_0-r3", "dm-classify-compact-r3", "small"))
         before = self.calls.read_bytes()
         for selector in selectors:
             self.env["NATIVELANG_CLASSIFY_MODEL"] = selector
@@ -164,14 +164,14 @@ esac
         self.assertEqual(self.calls.read_bytes(), before)
 
     def test_unavailable_models_never_fall_back_to_downloads(self):
-        for selector in ("tiny", "dm-classify-0.6b-q8_0-r1", "large", "dm-classify-32b-q4_k_m-r1"):
+        for selector in ("tiny", "nativelang-classify-0.6b-q8_0-r1", "large", "nativelang-classify-32b-q4_k_m-r1"):
             self.env["NATIVELANG_CLASSIFY_MODEL"] = selector
             self.assertNotEqual(self.run_once().returncode, 0)
             self.assertFalse(self.calls.exists())
 
     def test_mismatched_preview_profile_fails_before_inference(self):
         self.env["NATIVELANG_CLASSIFY_MODEL"] = "tiny"
-        preview = Path(self.env["HOME"]) / ".nativelang/classify/preview/dm-classify-0.6b-q8_0-r1"
+        preview = Path(self.env["HOME"]) / ".nativelang/classify/preview/nativelang-classify-0.6b-q8_0-r1"
         (preview / "model").mkdir(parents=True)
         (preview / "model/profile.json").write_text("{}")
         (preview / "model/model.gguf").touch()

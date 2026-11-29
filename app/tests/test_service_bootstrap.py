@@ -51,6 +51,6 @@ class ServiceBootstrapTest(unittest.TestCase):
             self.assertEqual(subprocess.check_output([legacy.parent / "classify-service", "service", "status"], env=env), b"service compact\n")
             archive.unlink()
             self.assertEqual(launch().stdout, "infer compact\n")
-            env["NATIVELANG_CLASSIFY_MODEL"] = "dm-classify-4b-q4_k_m-r1"
+            env["NATIVELANG_CLASSIFY_MODEL"] = "nativelang-classify-4b-q4_k_m-r1"
             self.assertEqual(launch().stdout, "infer standard\n")
             self.assertEqual(subprocess.check_output([legacy.parent / "classify-service", "service", "status"], env=env), b"service standard\n")

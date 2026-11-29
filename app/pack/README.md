@@ -19,7 +19,7 @@ Commit the changes for review. The [release workflow](../../.agents/skills/nativ
 
 ## Register a model in the SDK
 
-Give each weights-and-profile pair an exact ID of the form `dm-classify-<size>b-<quant>-r<revision>`. Allocate a new revision within that size and quantization when the base, weights or decision profile changes. Retain the older exact entry so existing pinned selections can be resolved. Short aliases belong to a particular catalog version. [Selector catalog](../models.json)
+Give each weights-and-profile pair an exact ID of the form `nativelang-classify-<size>b-<quant>-r<revision>`. Allocate a new revision within that size and quantization when the base, weights or decision profile changes. Retain the older exact entry so existing pinned selections can be resolved. Short aliases belong to a particular catalog version. [Selector catalog](../models.json)
 
 For a private preview, record its profile SHA-256 and use the local review bundle. For a public model, add its platform archives and hashes to `app/releases.csv`, and assign the matching package and service keys. Each distinct artifact needs its own service registration. The currently pinned public helper understands the original `compact` and `standard` service keys. A newly downloadable model also needs a helper that understands its key.
 

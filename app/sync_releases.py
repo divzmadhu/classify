@@ -18,6 +18,8 @@ def render_selectors(source, windows):
         lines = [f'requested=${{NATIVELANG_CLASSIFY_MODEL:-{default}}}', 'case "$requested" in']
     for entry in catalog["models"]:
         model = entry["id"]
+        if not model.startswith("nativelang-classify-"):
+            raise ValueError(f"canonical model ID must begin with nativelang-classify-: {model}")
         names = [model, *entry["aliases"]]
         package = entry.get("package", "")
         service = entry.get("service", model)

@@ -4,18 +4,20 @@ Classify downloads the 1.5B Q8_0 model (Compact, about 1.6 GB) by default. You c
 
 ## Model IDs and aliases
 
-**Review preview.** Source builds from this branch accept the exact IDs below. For published packages, use `compact` or `standard`. The number before `b` is the approximate parameter count in billions, followed by the GGUF quantization and the model revision. An exact ID pins a model and its decision profile. An alias selects the version registered by your package.
+**Review preview.** Source builds from this branch accept the exact IDs below. For published packages, use `compact` or `standard`. The number before `b` is the approximate parameter count in billions, followed by the GGUF quantization and the model revision. For example, `4b` means about four billion parameters. In `q4_k_m`, K identifies the K-quant family and M is its medium preset. Most weights use four bits and selected tensors use higher precision. [llama.cpp quantization formats](https://github.com/ggml-org/llama.cpp/pull/1684)
+
+An exact ID pins a model and its decision profile. An alias selects the version registered by your package.
 
 | Exact ID | Aliases | Availability |
 | --- | --- | --- |
-| `dm-classify-0.6b-q8_0-r1` | `tiny` | Private review bundle |
-| `dm-classify-1.5b-q8_0-r3` | `compact`, `small` | Public, default |
-| `dm-classify-4b-q4_k_m-r1` | `standard` | Public |
-| `dm-classify-32b-q4_k_m-r1` | `large` | Private distribution |
+| `nativelang-classify-0.6b-q8_0-r1` | `tiny` | Private review bundle |
+| `nativelang-classify-1.5b-q8_0-r3` | `compact`, `small` | Public, default |
+| `nativelang-classify-4b-q4_k_m-r1` | `standard` | Public |
+| `nativelang-classify-32b-q4_k_m-r1` | `large` | Private distribution |
 
-To pin the 4B artifact in the preview, set `NATIVELANG_CLASSIFY_MODEL=dm-classify-4b-q4_k_m-r1` before starting your process. The pinned ID and its alias use the same download, cache and service. The package and runtime release numbers are versioned independently. Run `classify models` with the source-built CLI to list the exact selectors and availability offline. [Model registry](../app/models.json)
+To pin the 4B artifact in the preview, set `NATIVELANG_CLASSIFY_MODEL=nativelang-classify-4b-q4_k_m-r1` before starting your process. The pinned ID and its alias use the same download, cache and service. The package and runtime release numbers are versioned independently. Run `classify models` with the source-built CLI to list the exact selectors and availability offline. [Model registry](../app/models.json)
 
-For the private Tiny preview, stage the native runtime and its matching model under `~/.nativelang/classify/preview/dm-classify-0.6b-q8_0-r1/`. The directory contains the platform launcher (`classify` or `classify.exe`), its runtime libraries, and `model/profile.json` beside `model/model.gguf`. A source-built SDK accepts `NATIVELANG_CLASSIFY_MODEL=tiny` for direct inference. To review managed mode, build the service from `app/` with `go build -o <preview>/bin/classify-service .` (append `.exe` on Windows). Use that same executable for `service status` and `service stop`. An unstaged Tiny selection reports where the private bundle belongs.
+For the private Tiny preview, stage the native runtime and its matching model under `~/.nativelang/classify/preview/nativelang-classify-0.6b-q8_0-r1/`. The directory contains the platform launcher (`classify` or `classify.exe`), its runtime libraries, and `model/profile.json` beside `model/model.gguf`. A source-built SDK accepts `NATIVELANG_CLASSIFY_MODEL=tiny` for direct inference. To review managed mode, build the service from `app/` with `go build -o <preview>/bin/classify-service .` (append `.exe` on Windows). Use that same executable for `service status` and `service stop`. An unstaged Tiny selection reports where the private bundle belongs.
 
 ## Keep the model ready between runs
 

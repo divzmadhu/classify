@@ -12,12 +12,12 @@ function Test-Digest($file, $expected) {
 }
 # BEGIN MODEL SELECTORS
 $requested = $env:NATIVELANG_CLASSIFY_MODEL
-if (!$requested) { $requested = 'dm-classify-1.5b-q8_0-r3' }
+if (!$requested) { $requested = 'nativelang-classify-1.5b-q8_0-r3' }
 switch -CaseSensitive ($requested) {
-    { $_ -cin @('dm-classify-0.6b-q8_0-r1', 'tiny') } { $modelId = 'dm-classify-0.6b-q8_0-r1'; $selection = ''; $serviceModel = 'dm-classify-0.6b-q8_0-r1'; $availability = 'preview'; $expectedProfile = '926604b0747b269d6e75f4bcb64b6504b03dbce5dda97c4ea8aff664734e2049'; break }
-    { $_ -cin @('dm-classify-1.5b-q8_0-r3', 'compact', 'small', 'dm-classify-compact-r3') } { $modelId = 'dm-classify-1.5b-q8_0-r3'; $selection = 'compact-r3'; $serviceModel = 'compact'; $availability = 'public'; $expectedProfile = ''; break }
-    { $_ -cin @('dm-classify-4b-q4_k_m-r1', 'standard', 'dm-classify-standard-r1') } { $modelId = 'dm-classify-4b-q4_k_m-r1'; $selection = 'standard-r1'; $serviceModel = 'standard'; $availability = 'public'; $expectedProfile = ''; break }
-    { $_ -cin @('dm-classify-32b-q4_k_m-r1', 'large', 'dm-classify-large-r1') } { $modelId = 'dm-classify-32b-q4_k_m-r1'; $selection = ''; $serviceModel = 'dm-classify-32b-q4_k_m-r1'; $availability = 'private'; $expectedProfile = ''; break }
+    { $_ -cin @('nativelang-classify-0.6b-q8_0-r1', 'tiny') } { $modelId = 'nativelang-classify-0.6b-q8_0-r1'; $selection = ''; $serviceModel = 'nativelang-classify-0.6b-q8_0-r1'; $availability = 'preview'; $expectedProfile = '55f83cc1e18eabb6c996de7163ae6fda636e2e8d103bc35bb74b5e337986a7e8'; break }
+    { $_ -cin @('nativelang-classify-1.5b-q8_0-r3', 'compact', 'small', 'dm-classify-compact-r3') } { $modelId = 'nativelang-classify-1.5b-q8_0-r3'; $selection = 'compact-r3'; $serviceModel = 'compact'; $availability = 'public'; $expectedProfile = ''; break }
+    { $_ -cin @('nativelang-classify-4b-q4_k_m-r1', 'standard', 'dm-classify-standard-r1') } { $modelId = 'nativelang-classify-4b-q4_k_m-r1'; $selection = 'standard-r1'; $serviceModel = 'standard'; $availability = 'public'; $expectedProfile = ''; break }
+    { $_ -cin @('nativelang-classify-32b-q4_k_m-r1', 'large', 'dm-classify-large-r1') } { $modelId = 'nativelang-classify-32b-q4_k_m-r1'; $selection = ''; $serviceModel = 'nativelang-classify-32b-q4_k_m-r1'; $availability = 'private'; $expectedProfile = ''; break }
     default { throw "Unknown NATIVELANG_CLASSIFY_MODEL: $requested" }
 }
 if ($availability -eq "private") { throw "$modelId is private and has no SDK download" }
@@ -69,12 +69,12 @@ if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
 $ErrorActionPreference = 'Stop'
 # BEGIN MODEL SELECTORS
 $requested = $env:NATIVELANG_CLASSIFY_MODEL
-if (!$requested) { $requested = 'dm-classify-1.5b-q8_0-r3' }
+if (!$requested) { $requested = 'nativelang-classify-1.5b-q8_0-r3' }
 switch -CaseSensitive ($requested) {
-    { $_ -cin @('dm-classify-0.6b-q8_0-r1', 'tiny') } { $modelId = 'dm-classify-0.6b-q8_0-r1'; $selection = ''; $serviceModel = 'dm-classify-0.6b-q8_0-r1'; $availability = 'preview'; $expectedProfile = '926604b0747b269d6e75f4bcb64b6504b03dbce5dda97c4ea8aff664734e2049'; break }
-    { $_ -cin @('dm-classify-1.5b-q8_0-r3', 'compact', 'small', 'dm-classify-compact-r3') } { $modelId = 'dm-classify-1.5b-q8_0-r3'; $selection = 'compact-r3'; $serviceModel = 'compact'; $availability = 'public'; $expectedProfile = ''; break }
-    { $_ -cin @('dm-classify-4b-q4_k_m-r1', 'standard', 'dm-classify-standard-r1') } { $modelId = 'dm-classify-4b-q4_k_m-r1'; $selection = 'standard-r1'; $serviceModel = 'standard'; $availability = 'public'; $expectedProfile = ''; break }
-    { $_ -cin @('dm-classify-32b-q4_k_m-r1', 'large', 'dm-classify-large-r1') } { $modelId = 'dm-classify-32b-q4_k_m-r1'; $selection = ''; $serviceModel = 'dm-classify-32b-q4_k_m-r1'; $availability = 'private'; $expectedProfile = ''; break }
+    { $_ -cin @('nativelang-classify-0.6b-q8_0-r1', 'tiny') } { $modelId = 'nativelang-classify-0.6b-q8_0-r1'; $selection = ''; $serviceModel = 'nativelang-classify-0.6b-q8_0-r1'; $availability = 'preview'; $expectedProfile = '55f83cc1e18eabb6c996de7163ae6fda636e2e8d103bc35bb74b5e337986a7e8'; break }
+    { $_ -cin @('nativelang-classify-1.5b-q8_0-r3', 'compact', 'small', 'dm-classify-compact-r3') } { $modelId = 'nativelang-classify-1.5b-q8_0-r3'; $selection = 'compact-r3'; $serviceModel = 'compact'; $availability = 'public'; $expectedProfile = ''; break }
+    { $_ -cin @('nativelang-classify-4b-q4_k_m-r1', 'standard', 'dm-classify-standard-r1') } { $modelId = 'nativelang-classify-4b-q4_k_m-r1'; $selection = 'standard-r1'; $serviceModel = 'standard'; $availability = 'public'; $expectedProfile = ''; break }
+    { $_ -cin @('nativelang-classify-32b-q4_k_m-r1', 'large', 'dm-classify-large-r1') } { $modelId = 'nativelang-classify-32b-q4_k_m-r1'; $selection = ''; $serviceModel = 'nativelang-classify-32b-q4_k_m-r1'; $availability = 'private'; $expectedProfile = ''; break }
     default { throw "Unknown NATIVELANG_CLASSIFY_MODEL: $requested" }
 }
 if ($availability -eq "private") { throw "$modelId is private and has no SDK download" }
