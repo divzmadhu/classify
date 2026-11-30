@@ -204,8 +204,8 @@ class StandardBootstrapTests(BootstrapTests):
     selection = "standard"
 
 
-class StandardMetalBootstrapTests(StandardBootstrapTests):
-    acceleration = "metal"
+class StandardCPUCompatibilityTests(StandardBootstrapTests):
+    acceleration = "cpu"
 
 
 class IntelMultipartTests(BootstrapTests):

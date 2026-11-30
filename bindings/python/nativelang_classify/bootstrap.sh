@@ -21,10 +21,10 @@ if [ "${NATIVELANG_CLASSIFY_SERVICE:-}" = 1 ]; then
     fi
     export NATIVELANG_CLASSIFY_MODEL="$service_model"
     case "$(uname -s)/$(uname -m)" in
-        Darwin/arm64) target=darwin-arm64; sha=8a12c1ff3b24896abb2c85d8e948b9ba4e01eed0744e563d97c414220dd77cad ;;
-        Darwin/x86_64) target=darwin-amd64; sha=caef7942271e98e7b8242b9d936d5a847b887fd3ef478951b612f36f695e376a ;;
-        Linux/aarch64|Linux/arm64) target=linux-arm64; sha=d8aa71771187a882193dbd11ec1cd793acee166244604430967d258683702af1 ;;
-        Linux/x86_64) target=linux-amd64; sha=4b878a5d83e59d21995b86060d968631538c87deabd374c19085146f03fa4e44 ;;
+        Darwin/arm64) target=darwin-arm64; sha=bf457d9f60e73046264befc73410bd06bfb9c5bc0e79460c0c9378396066e4f4 ;;
+        Darwin/x86_64) target=darwin-amd64; sha=3c1f5b77fa96480dfbb09260da95d65fdc6b12607815dd27c1d21cf31f4675c9 ;;
+        Linux/aarch64|Linux/arm64) target=linux-arm64; sha=37e059fbcd20b91cd300e976fb59c5a4f5045418b4ec7efbf9d48ac04c7314e2 ;;
+        Linux/x86_64) target=linux-amd64; sha=8831887d3cec25bb2e2f04da32dacbe0025b0906ad92950b5b571ab402223224 ;;
         *) echo 'Unsupported Classify service platform' >&2; exit 1 ;;
     esac
     umask 077
@@ -95,8 +95,8 @@ fi
 platform="$(uname -s)/$(uname -m)"
 [ "$platform" != Linux/arm64 ] || platform=Linux/aarch64
 acceleration=
-if [ "$platform/$selection/${NATIVELANG_CLASSIFY_ACCELERATION:-}" = "Darwin/arm64/standard-r1/metal" ]; then
-    acceleration=metal
+if [ "$platform/$selection/${NATIVELANG_CLASSIFY_ACCELERATION:-}" = "Darwin/arm64/standard-r1/cpu" ]; then
+    acceleration=cpu
 fi
 found=
 while IFS=, read -r host target version model tag parts sha variant; do
@@ -109,8 +109,8 @@ Linux/aarch64,aarch64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-comp
 Linux/x86_64,x86_64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,f245e326547df8a090ea6a2d551c0658409346451f764528b6f837dd391d74c5,
 Windows/ARM64,aarch64-pc-windows-msvc,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,3f3b25593f23a010aa7731abd87880e89a445076c8490171d6892b21dbac72c4,
 Windows/AMD64,x86_64-pc-windows-msvc,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,930dac41bdca43ebb9e1cd70d8ea0c4f79da71ada2e9b1dc1a5c38cb8c53e566,
-Darwin/arm64,aarch64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,3eedbb8f729369754ace0d6daa83aea26d322723d0d499956c011b320701ba88,
-Darwin/arm64,aarch64-apple-darwin,0.1.1,standard-r1,v0.1.1-dm-classify-standard-r1,2,170756ee2d5ba4706e974db4c7d9c76958fcc754d5d10951a0da65d0a68241a4,metal
+Darwin/arm64,aarch64-apple-darwin,0.1.1,standard-r1,v0.1.1-dm-classify-standard-r1,2,170756ee2d5ba4706e974db4c7d9c76958fcc754d5d10951a0da65d0a68241a4,
+Darwin/arm64,aarch64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,3eedbb8f729369754ace0d6daa83aea26d322723d0d499956c011b320701ba88,cpu
 Darwin/x86_64,x86_64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,998aee9d4eb1d895222185243a0e0c6e9381c1b99f22dee74baf67dccc40d95c,
 Linux/aarch64,aarch64-unknown-linux-gnu,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,81d64421a9cf61490944e73816a9511463492ab1214249dc0a87e3967bcf3ec2,
 Linux/x86_64,x86_64-unknown-linux-gnu,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,bcfb9216007748678c417f517f19405c661c6e5d3fe48fc882690e5824c668fe,

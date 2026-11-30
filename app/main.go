@@ -152,7 +152,7 @@ func (s service) native(ctx context.Context) (string, error) {
 		return "", err
 	}
 	defer diagnostics.Close()
-	acceleration := ""
+	acceleration := "cpu"
 	if s.metal {
 		acceleration = "metal"
 	}
@@ -228,7 +228,7 @@ func run(args []string) error {
 		return e
 	}
 	name := os.Getenv("NATIVELANG_CLASSIFY_MODEL")
-	metal := runtime.GOOS == "darwin" && runtime.GOARCH == "arm64" && os.Getenv("NATIVELANG_CLASSIFY_ACCELERATION") == "metal"
+	metal := runtime.GOOS == "darwin" && runtime.GOARCH == "arm64" && os.Getenv("NATIVELANG_CLASSIFY_ACCELERATION") != "cpu"
 	daemon := len(args) == 2 && (args[0] == "daemon" || strings.HasPrefix(args[0], "daemon-"))
 	if daemon {
 		metal = args[0] == "daemon-standard-metal"
