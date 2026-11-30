@@ -10,17 +10,32 @@ function Test-Digest($file, $expected) {
     } finally { $sha256.Dispose() }
     if ([BitConverter]::ToString($digest).Replace('-', '') -ne $expected) { throw "Checksum failed for $file" }
 }
-$selection = $env:NATIVELANG_CLASSIFY_MODEL
-if (!$selection) { $selection = 'compact' }
-if ($selection -cnotin 'compact', 'standard') { throw 'NATIVELANG_CLASSIFY_MODEL must be compact or standard' }
+# BEGIN MODEL SELECTORS
+$requested = $env:NATIVELANG_CLASSIFY_MODEL
+if (!$requested) { $requested = 'nativelang-classify-1.5b-q8_0-r3' }
+switch -CaseSensitive ($requested) {
+    { $_ -cin @('nativelang-classify-0.6b-q8_0-r1', 'tiny') } { $modelId = 'nativelang-classify-0.6b-q8_0-r1'; $selection = ''; $serviceModel = 'nativelang-classify-0.6b-q8_0-r1'; $availability = 'preview'; $expectedProfile = '55f83cc1e18eabb6c996de7163ae6fda636e2e8d103bc35bb74b5e337986a7e8'; break }
+    { $_ -cin @('nativelang-classify-1.5b-q8_0-r3', 'compact', 'small', 'dm-classify-compact-r3') } { $modelId = 'nativelang-classify-1.5b-q8_0-r3'; $selection = 'compact-r3'; $serviceModel = 'compact'; $availability = 'public'; $expectedProfile = ''; break }
+    { $_ -cin @('nativelang-classify-4b-q4_k_m-r1', 'standard', 'dm-classify-standard-r1') } { $modelId = 'nativelang-classify-4b-q4_k_m-r1'; $selection = 'standard-r1'; $serviceModel = 'standard'; $availability = 'public'; $expectedProfile = ''; break }
+    { $_ -cin @('nativelang-classify-32b-q4_k_m-r1', 'large', 'dm-classify-large-r1') } { $modelId = 'nativelang-classify-32b-q4_k_m-r1'; $selection = ''; $serviceModel = 'nativelang-classify-32b-q4_k_m-r1'; $availability = 'private'; $expectedProfile = ''; break }
+    default { throw "Unknown NATIVELANG_CLASSIFY_MODEL: $requested" }
+}
+if ($availability -eq "private") { throw "$modelId is private and has no SDK download" }
+# END MODEL SELECTORS
 if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
+    if ($availability -eq 'preview') {
+        $preview = Join-Path $env:USERPROFILE '.nativelang/classify/preview/bin/classify-service.exe'
+        if (!(Test-Path -LiteralPath $preview -PathType Leaf)) { throw "Build the preview service for $modelId first" }
+        Write-Output $preview
+        return
+    }
     $cpu = (Get-CimInstance Win32_Processor)[0].Architecture
     switch ($cpu) {
-        12 { $target = 'windows-arm64'; $sha = 'f263b9a3a54511419c128fe6678f71fec7aa896d9dc57fb052cc54718cfbee93' }
-        9 { $target = 'windows-amd64'; $sha = 'f940cfdb89948a9eb4da277de7887bf9a793f5b8e2f7a5f631892979dd6a48dc' }
+        12 { $target = 'windows-arm64'; $sha = 'c0be5cc51c768204fa6a9acac4c1b3ae4b25f02d707a7a379e92dc5df97036e4' }
+        9 { $target = 'windows-amd64'; $sha = '1f7829ab156fe3a25612a90c75975ad1cf647482c6cafc8e95437931990a987e' }
         default { throw 'Unsupported Classify service platform' }
     }
-    $bin = Join-Path $env:USERPROFILE '.nativelang\classify\bin\service-v1.1.1'
+    $bin = Join-Path $env:USERPROFILE '.nativelang\classify\bin\service-v1.2.0'
     [void][IO.Directory]::CreateDirectory($bin)
     $cli = Join-Path $bin 'classify.exe'
     $stamp = Join-Path $bin 'service.version'
@@ -35,7 +50,7 @@ if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
             [void][IO.Directory]::CreateDirectory($stage)
             try {
                 $archive = Join-Path $stage 'sdk.tgz'
-                & "$env:SystemRoot\System32\curl.exe" -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o $archive "https://github.com/nativelang/classify/releases/download/service-v1.1.1/classify-service-$target.tar.gz"
+                & "$env:SystemRoot\System32\curl.exe" -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o $archive "https://github.com/nativelang/classify/releases/download/service-v1.2.0/classify-service-$target.tar.gz"
                 if ($LASTEXITCODE -ne 0) { throw "curl.exe exited with code $LASTEXITCODE downloading the Classify service" }
                 Test-Digest $archive $sha
                 & "$env:SystemRoot\System32\tar.exe" -xzf $archive -C $stage
@@ -44,16 +59,59 @@ if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
                 Move-Item -Force -LiteralPath (Join-Path $stage 'classify.exe') -Destination $cli
                 # A prior service may still be running its EXE. A CMD entry point
                 # can be refreshed independently while both helpers remain usable.
-                $control = Join-Path $stage 'classify.cmd'
-                [IO.File]::WriteAllText($control, '@"%~dp0service-v1.1.1\classify.exe" %*' + [Environment]::NewLine)
-                Move-Item -Force -LiteralPath $control -Destination (Join-Path (Split-Path $bin) 'classify.cmd')
                 $legacy = Join-Path (Split-Path $bin) 'classify.exe'
                 if (![IO.File]::Exists($legacy)) { [IO.File]::Copy($cli, $legacy) }
                 [IO.File]::WriteAllText($stamp, $sha)
             } finally { Remove-Item -Recurse -Force -LiteralPath $stage }
         }
+        $parent = Split-Path $bin
+        $script = @'
+$ErrorActionPreference = 'Stop'
+# BEGIN MODEL SELECTORS
+$requested = $env:NATIVELANG_CLASSIFY_MODEL
+if (!$requested) { $requested = 'nativelang-classify-1.5b-q8_0-r3' }
+switch -CaseSensitive ($requested) {
+    { $_ -cin @('nativelang-classify-0.6b-q8_0-r1', 'tiny') } { $modelId = 'nativelang-classify-0.6b-q8_0-r1'; $selection = ''; $serviceModel = 'nativelang-classify-0.6b-q8_0-r1'; $availability = 'preview'; $expectedProfile = '55f83cc1e18eabb6c996de7163ae6fda636e2e8d103bc35bb74b5e337986a7e8'; break }
+    { $_ -cin @('nativelang-classify-1.5b-q8_0-r3', 'compact', 'small', 'dm-classify-compact-r3') } { $modelId = 'nativelang-classify-1.5b-q8_0-r3'; $selection = 'compact-r3'; $serviceModel = 'compact'; $availability = 'public'; $expectedProfile = ''; break }
+    { $_ -cin @('nativelang-classify-4b-q4_k_m-r1', 'standard', 'dm-classify-standard-r1') } { $modelId = 'nativelang-classify-4b-q4_k_m-r1'; $selection = 'standard-r1'; $serviceModel = 'standard'; $availability = 'public'; $expectedProfile = ''; break }
+    { $_ -cin @('nativelang-classify-32b-q4_k_m-r1', 'large', 'dm-classify-large-r1') } { $modelId = 'nativelang-classify-32b-q4_k_m-r1'; $selection = ''; $serviceModel = 'nativelang-classify-32b-q4_k_m-r1'; $availability = 'private'; $expectedProfile = ''; break }
+    default { throw "Unknown NATIVELANG_CLASSIFY_MODEL: $requested" }
+}
+if ($availability -eq "private") { throw "$modelId is private and has no SDK download" }
+# END MODEL SELECTORS
+if ($availability -eq 'preview') {
+    $exe = Join-Path $env:USERPROFILE '.nativelang/classify/preview/bin/classify-service.exe'
+} else {
+    $env:NATIVELANG_CLASSIFY_MODEL = $serviceModel
+    $exe = Join-Path $env:USERPROFILE '.nativelang/classify/bin/service-v1.2.0/classify.exe'
+}
+& $exe @args
+exit $LASTEXITCODE
+'@
+        $controlScript = Join-Path $parent 'service-select.ps1'
+        $launcher = '@"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0service-select.ps1" %*' + [Environment]::NewLine
+        foreach ($pair in @(@($controlScript, $script), @((Join-Path $parent 'classify.cmd'), $launcher))) {
+            $dest, $contents = $pair
+            if (![IO.File]::Exists($dest) -or [IO.File]::ReadAllText($dest) -cne $contents) {
+                $temp = Join-Path $parent ([guid]::NewGuid().ToString())
+                [IO.File]::WriteAllText($temp, $contents)
+                Move-Item -Force -LiteralPath $temp -Destination $dest
+            }
+        }
     } finally { if ($lock) { $lock.Dispose() } }
     Write-Output $cli
+    if ($env:NATIVELANG_CLASSIFY_MODEL -and $env:NATIVELANG_CLASSIFY_MODEL -cne $serviceModel) { Write-Output $serviceModel }
+    return
+}
+# Resolve the selected native bundle.
+if ($availability -eq 'preview') {
+    if ($Server) { throw "$modelId has no public server download" }
+    $local = Join-Path $env:USERPROFILE ".nativelang/classify/preview/$modelId"
+    $exe = Join-Path $local 'classify.exe'
+    $profile = Join-Path $local 'model/profile.json'
+    if (!(Test-Path -LiteralPath $exe -PathType Leaf) -or !(Test-Path -LiteralPath $profile -PathType Leaf) -or !(Test-Path -LiteralPath (Join-Path $local "model/model.gguf") -PathType Leaf)) { throw "Stage the private $modelId bundle in $local first" }
+    Test-Digest $profile $expectedProfile
+    Write-Output $exe
     return
 }
 $releases = @'
@@ -74,7 +132,7 @@ Windows/AMD64,x86_64-pc-windows-msvc,0.1.0,standard-r1,v0.1.0-dm-classify-standa
 $cpu = (Get-CimInstance Win32_Processor)[0].Architecture
 $platform = switch ($cpu) { 9 { 'Windows/AMD64' } 12 { 'Windows/ARM64' } }
 $nativeSystem = if ([Environment]::Is64BitProcess) { "$env:SystemRoot\System32" } else { "$env:SystemRoot\Sysnative" }
-$release = $releases | Where-Object { $_.platform -eq $platform -and $_.model.Split('-')[0] -ceq $selection }
+$release = $releases | Where-Object { $_.platform -eq $platform -and $_.model -ceq $selection }
 if (!$release -or ![Environment]::Is64BitOperatingSystem) { throw 'Classify requires x64 or ARM64 Windows.' }
 $model = "dm-classify-$($release.model)"
 $tag = $release.tag

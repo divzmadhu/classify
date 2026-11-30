@@ -123,10 +123,13 @@ public sealed class Classifier : IDisposable
                 throw new IOException($"Classify installer exited with code {proc.ExitCode}. {output}".TrimEnd());
             if (output.Length == 0)
                 throw new IOException("Classify installer returned an empty executable path.");
-            info.FileName = output;
+            var lines = output.Split('\n');
+            info.FileName = lines[0].TrimEnd('\r');
+            if (lines.Length == 2)
+                info.Environment["NATIVELANG_CLASSIFY_MODEL"] = lines[1];
             info.ArgumentList.Add("infer");
             info.ArgumentList.Add("--profile");
-            info.ArgumentList.Add(Path.Combine(Path.GetDirectoryName(output)!, "model", "profile.json"));
+            info.ArgumentList.Add(Path.Combine(Path.GetDirectoryName(info.FileName)!, "model", "profile.json"));
         }
         else
         {

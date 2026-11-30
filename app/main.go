@@ -59,23 +59,26 @@ type service struct {
 
 // Keep the existing Compact registration discoverable by earlier clients.
 func modelService(home, name string) (service, error) {
-	dir := "service"
-	switch name {
-	case "", "compact":
-		name = "compact"
-	case "standard":
-		dir = "service-standard"
-	default:
-		return service{}, errors.New("NATIVELANG_CLASSIFY_MODEL must be compact or standard")
+	entry, err := selectedModel(name)
+	if err != nil {
+		return service{}, err
 	}
-	return service{filepath.Join(home, ".nativelang", "classify", dir), name}, nil
+	key := entry.Service
+	if key == "" {
+		key = entry.ID
+	}
+	dir := "service-" + key
+	if key == "compact" {
+		dir = "service"
+	}
+	return service{filepath.Join(home, ".nativelang", "classify", dir), key}, nil
 }
 
 func (s service) daemonCommand() string {
-	if s.modelName == "standard" {
-		return "daemon-standard"
+	if s.modelName == "compact" {
+		return "daemon"
 	}
-	return "daemon"
+	return "daemon-" + s.modelName
 }
 
 func secret(n int) string {
@@ -183,8 +186,9 @@ func (s service) report() error {
 			return json.NewEncoder(os.Stdout).Encode(struct {
 				record
 				status
-				Model string `json:"model"`
-			}{r, st, s.modelName})
+				Model   string `json:"model"`
+				ModelID string `json:"model_id"`
+			}{r, st, s.modelName, modelCatalog[s.modelName].ID})
 		}
 		if owned(s, i, r) {
 			return fmt.Errorf("Classify PID %d is unresponsive; see classify service logs", r.PID)
@@ -203,17 +207,20 @@ func (s service) report() error {
 	return nil
 }
 func run(args []string) error {
+	if len(args) == 1 && args[0] == "models" {
+		_, err := os.Stdout.Write(catalogJSON)
+		return err
+	}
 	home, e := os.UserHomeDir()
 	if e != nil {
 		return e
 	}
 	name := os.Getenv("NATIVELANG_CLASSIFY_MODEL")
-	daemon := len(args) == 2 && (args[0] == "daemon" || args[0] == "daemon-standard")
+	daemon := len(args) == 2 && (args[0] == "daemon" || strings.HasPrefix(args[0], "daemon-"))
 	if daemon {
-		// OS-managed jobs start outside the client's environment.
 		name = "compact"
-		if args[0] == "daemon-standard" {
-			name = "standard"
+		if args[0] != "daemon" {
+			name = strings.TrimPrefix(args[0], "daemon-")
 		}
 	}
 	s, e := modelService(home, name)
@@ -242,7 +249,7 @@ func run(args []string) error {
 		return e
 	}
 	if len(args) != 2 || args[0] != "service" {
-		return errors.New("usage: classify service start|stop|status|logs")
+		return errors.New("usage: classify models | classify service start|stop|status|logs")
 	}
 	switch args[1] {
 	case "start":

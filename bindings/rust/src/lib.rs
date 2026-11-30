@@ -48,9 +48,17 @@ fn worker_command() -> io::Result<Command> {
         return Err(io::Error::other("Classify installation failed"));
     }
     let path = String::from_utf8(install.stdout).map_err(io::Error::other)?;
-    let exe = PathBuf::from(path.trim());
+    let mut lines = path.trim_end().lines();
+    let exe = PathBuf::from(
+        lines
+            .next()
+            .ok_or_else(|| io::Error::other("empty installer output"))?,
+    );
     let profile = exe.with_file_name("model").join("profile.json");
     let mut command = Command::new(exe);
+    if let Some(model) = lines.next() {
+        command.env("NATIVELANG_CLASSIFY_MODEL", model);
+    }
     command.arg("infer").arg("--profile").arg(profile);
     Ok(command)
 }

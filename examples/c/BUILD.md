@@ -7,7 +7,7 @@ git clone https://github.com/nativelang/classify.git
 cd classify
 ```
 
-Download [Compact, the small language model][compact], into this folder. From the table below, download the C development kit (SDK) for your processor. It contains the header and library your program needs.
+Download [the 1.5B Q8_0 language model (Compact)][compact], into this folder. From the table below, download the C development kit (SDK) for your processor. It contains the header and library your program needs.
 
 | Computer | ARM64 | x64 |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Download [Compact, the small language model][compact], into this folder. From th
 | Linux | [ARM64 SDK][linux-arm] | [x64 SDK][linux-x64] |
 | Windows | [ARM64 SDK][win-arm] | [x64 SDK][win-x64] |
 
-To try the larger language model, Standard, use its ZIP file in the extraction command below. Both models include the `profile.json` file the example opens. [Model downloads](../../RELEASES.md#choose-a-model)
+To try the 4B Q4_K_M model (Standard), use its ZIP file in the extraction command below. Both models include the `profile.json` file the example opens. [Model downloads](../../RELEASES.md#choose-a-model)
 
 [Download checksums](../../RELEASES.md#find-the-c-library-for-your-computer)
 
@@ -31,7 +31,7 @@ Use a C compiler and glibc and libstdc++ compatible with Debian 12 (Bookworm). O
 ```sh
 mkdir sdk
 tar -xzf classify-c-sdk-0.2.1-*-unknown-linux-gnu.tar.gz -C sdk
-unzip -q dm-classify-compact-r3.zip -d model
+unzip -q nativelang-classify-1.5b-q8_0-r3.zip -d model
 cc -std=c11 -Isdk/include examples/c/sentiment.c -Lsdk/lib -lclassify_core \
   '-Wl,-rpath,$ORIGIN/sdk/lib' -o sentiment-example
 ./sentiment-example model/profile.json
@@ -51,7 +51,7 @@ Install the Xcode Command Line Tools if you need a C compiler (`xcode-select --i
 ```sh
 mkdir sdk
 tar -xzf classify-c-sdk-0.2.1-*-apple-darwin.tar.gz -C sdk
-unzip -q dm-classify-compact-r3.zip -d model
+unzip -q nativelang-classify-1.5b-q8_0-r3.zip -d model
 cc -std=c11 -Isdk/include examples/c/sentiment.c -Lsdk/lib -lclassify_core \
   -Wl,-rpath,@executable_path/sdk/lib -o sentiment-example
 ./sentiment-example model/profile.json
@@ -68,7 +68,7 @@ Open a Visual Studio 2022 Developer PowerShell targeting the SDK architecture. I
 $sdkZip = (Get-Item .\classify-c-sdk-0.2.1-*-pc-windows-msvc.zip).FullName
 Expand-Archive -LiteralPath $sdkZip -DestinationPath sdk
 mkdir model
-tar.exe -xf dm-classify-compact-r3.zip -C model
+tar.exe -xf nativelang-classify-1.5b-q8_0-r3.zip -C model
 cl.exe /nologo /std:c11 /Isdk\include examples\c\sentiment.c /link sdk\lib\classify_core.lib /OUT:sentiment-example.exe
 Copy-Item sdk\bin\*.dll .
 .\sentiment-example.exe model\profile.json
@@ -86,4 +86,4 @@ The first output line is `negative`, followed by the scores for positive, negati
 [mac-x64]: https://github.com/nativelang/classify-artifacts/releases/download/c-sdk-v0.2.1/classify-c-sdk-0.2.1-x86_64-apple-darwin.tar.gz
 [win-arm]: https://github.com/nativelang/classify-artifacts/releases/download/c-sdk-v0.2.1/classify-c-sdk-0.2.1-aarch64-pc-windows-msvc.zip
 [win-x64]: https://github.com/nativelang/classify-artifacts/releases/download/c-sdk-v0.2.1/classify-c-sdk-0.2.1-x86_64-pc-windows-msvc.zip
-[compact]: https://huggingface.co/nativelang/classify-models/resolve/47ab2a3f4280647a64e6ac307f262a74a1b4694e/models/dm-classify-compact-r3.zip
+[compact]: https://huggingface.co/nativelang/classify-models/resolve/38942482f0e769c471142c42702c23b14339bb73/models/nativelang-classify-1.5b-q8_0-r3.zip

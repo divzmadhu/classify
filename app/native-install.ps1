@@ -10,9 +10,29 @@ function Test-Digest($file, $expected) {
     } finally { $sha256.Dispose() }
     if ([BitConverter]::ToString($digest).Replace('-', '') -ne $expected) { throw "Checksum failed for $file" }
 }
-$selection = $env:NATIVELANG_CLASSIFY_MODEL
-if (!$selection) { $selection = 'compact' }
-if ($selection -cnotin 'compact', 'standard') { throw 'NATIVELANG_CLASSIFY_MODEL must be compact or standard' }
+# BEGIN MODEL SELECTORS
+$requested = $env:NATIVELANG_CLASSIFY_MODEL
+if (!$requested) { $requested = 'nativelang-classify-1.5b-q8_0-r3' }
+switch -CaseSensitive ($requested) {
+    { $_ -cin @('nativelang-classify-0.6b-q8_0-r1', 'tiny') } { $modelId = 'nativelang-classify-0.6b-q8_0-r1'; $selection = ''; $serviceModel = 'nativelang-classify-0.6b-q8_0-r1'; $availability = 'preview'; $expectedProfile = '55f83cc1e18eabb6c996de7163ae6fda636e2e8d103bc35bb74b5e337986a7e8'; break }
+    { $_ -cin @('nativelang-classify-1.5b-q8_0-r3', 'compact', 'small', 'dm-classify-compact-r3') } { $modelId = 'nativelang-classify-1.5b-q8_0-r3'; $selection = 'compact-r3'; $serviceModel = 'compact'; $availability = 'public'; $expectedProfile = ''; break }
+    { $_ -cin @('nativelang-classify-4b-q4_k_m-r1', 'standard', 'dm-classify-standard-r1') } { $modelId = 'nativelang-classify-4b-q4_k_m-r1'; $selection = 'standard-r1'; $serviceModel = 'standard'; $availability = 'public'; $expectedProfile = ''; break }
+    { $_ -cin @('nativelang-classify-32b-q4_k_m-r1', 'large', 'dm-classify-large-r1') } { $modelId = 'nativelang-classify-32b-q4_k_m-r1'; $selection = ''; $serviceModel = 'nativelang-classify-32b-q4_k_m-r1'; $availability = 'private'; $expectedProfile = ''; break }
+    default { throw "Unknown NATIVELANG_CLASSIFY_MODEL: $requested" }
+}
+if ($availability -eq "private") { throw "$modelId is private and has no SDK download" }
+# END MODEL SELECTORS
+# Resolve the selected native bundle.
+if ($availability -eq 'preview') {
+    if ($Server) { throw "$modelId has no public server download" }
+    $local = Join-Path $env:USERPROFILE ".nativelang/classify/preview/$modelId"
+    $exe = Join-Path $local 'classify.exe'
+    $profile = Join-Path $local 'model/profile.json'
+    if (!(Test-Path -LiteralPath $exe -PathType Leaf) -or !(Test-Path -LiteralPath $profile -PathType Leaf) -or !(Test-Path -LiteralPath (Join-Path $local "model/model.gguf") -PathType Leaf)) { throw "Stage the private $modelId bundle in $local first" }
+    Test-Digest $profile $expectedProfile
+    Write-Output $exe
+    return
+}
 $releases = @'
 platform,target,version,model,tag,parts,sha256
 Darwin/arm64,aarch64-apple-darwin,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,3661242fcc6346fcfef41112419d494f54a8f3196c773c633aa92db5eb616e24
@@ -31,7 +51,7 @@ Windows/AMD64,x86_64-pc-windows-msvc,0.1.0,standard-r1,v0.1.0-dm-classify-standa
 $cpu = (Get-CimInstance Win32_Processor)[0].Architecture
 $platform = switch ($cpu) { 9 { 'Windows/AMD64' } 12 { 'Windows/ARM64' } }
 $nativeSystem = if ([Environment]::Is64BitProcess) { "$env:SystemRoot\System32" } else { "$env:SystemRoot\Sysnative" }
-$release = $releases | Where-Object { $_.platform -eq $platform -and $_.model.Split('-')[0] -ceq $selection }
+$release = $releases | Where-Object { $_.platform -eq $platform -and $_.model -ceq $selection }
 if (!$release -or ![Environment]::Is64BitOperatingSystem) { throw 'Classify requires x64 or ARM64 Windows.' }
 $model = "dm-classify-$($release.model)"
 $tag = $release.tag

@@ -151,12 +151,40 @@ esac
         self.assertEqual(stdout, b'test\n')
         self.assertEqual(self.calls.read_text().splitlines(), ["download"] * (1 + self.parts))
 
+    def test_public_model_ids_share_the_pinned_cache(self):
+        self.assertEqual(self.run_once().returncode, 0)
+        selectors = (("nativelang-classify-4b-q4_k_m-r1", "dm-classify-standard-r1")
+                     if self.selection == "standard" else
+                     ("nativelang-classify-1.5b-q8_0-r3", "dm-classify-compact-r3", "small"))
+        before = self.calls.read_bytes()
+        for selector in selectors:
+            self.env["NATIVELANG_CLASSIFY_MODEL"] = selector
+            result = self.run_once()
+            self.assertEqual((result.returncode, result.stdout), (0, b'test\n'), result.stderr)
+        self.assertEqual(self.calls.read_bytes(), before)
+
+    def test_unavailable_models_never_fall_back_to_downloads(self):
+        for selector in ("tiny", "nativelang-classify-0.6b-q8_0-r1", "large", "nativelang-classify-32b-q4_k_m-r1"):
+            self.env["NATIVELANG_CLASSIFY_MODEL"] = selector
+            self.assertNotEqual(self.run_once().returncode, 0)
+            self.assertFalse(self.calls.exists())
+
+    def test_mismatched_preview_profile_fails_before_inference(self):
+        self.env["NATIVELANG_CLASSIFY_MODEL"] = "tiny"
+        preview = Path(self.env["HOME"]) / ".nativelang/classify/preview/nativelang-classify-0.6b-q8_0-r1"
+        (preview / "model").mkdir(parents=True)
+        (preview / "model/profile.json").write_text("{}")
+        (preview / "model/model.gguf").touch()
+        (preview / "classify").symlink_to("/bin/cat")
+        self.assertNotEqual(self.run_once().returncode, 0)
+        self.assertFalse(self.calls.exists())
+
     def test_invalid_model_fails_before_download(self):
         for service in ("0", "1"):
             self.env.update(NATIVELANG_CLASSIFY_MODEL="other", NATIVELANG_CLASSIFY_SERVICE=service)
             result = self.run_once()
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn(b"compact or standard", result.stderr)
+            self.assertIn(b"Unknown NATIVELANG_CLASSIFY_MODEL", result.stderr)
             self.assertFalse(self.calls.exists())
 
     def test_corrupt_download_never_installs(self):

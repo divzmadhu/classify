@@ -43,8 +43,12 @@ func start() (*session, error) {
 		if err != nil {
 			return nil, fmt.Errorf("install Classify: %w", err)
 		}
-		exe := strings.TrimSpace(string(path))
+		lines := strings.Split(strings.TrimSpace(string(path)), "\n")
+		exe := strings.TrimSuffix(lines[0], "\r")
 		cmd = exec.Command(exe, "infer", "--profile", filepath.Join(filepath.Dir(exe), "model", "profile.json"))
+		if len(lines) == 2 {
+			cmd.Env = append(os.Environ(), "NATIVELANG_CLASSIFY_MODEL="+lines[1])
+		}
 	}
 	cmd.Stderr = os.Stderr
 	in, err := cmd.StdinPipe()

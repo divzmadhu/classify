@@ -25,7 +25,7 @@ class ServiceBootstrapTest(unittest.TestCase):
             curl.write_text('#!/bin/sh\nwhile [ "$1" != "-o" ]; do shift; done\ncp "$ARCHIVE" "$2"\n')
             curl.chmod(0o755)
             exe = work / "classify"
-            exe.write_text('#!/bin/sh\nprintf "%s\\n" "$1"\n')
+            exe.write_text('#!/bin/sh\nprintf "%s %s\\n" "$1" "$NATIVELANG_CLASSIFY_MODEL"\n')
             exe.chmod(0o755)
             license_file = work / "LICENSE.txt"
             license_file.write_text("test fixture")
@@ -46,9 +46,11 @@ class ServiceBootstrapTest(unittest.TestCase):
             legacy = work / ".nativelang/classify/bin/classify"
             legacy.write_text("original executable")
             archive.write_bytes(good)
-            self.assertEqual(launch().stdout, "infer\n")
+            self.assertEqual(launch().stdout, "infer compact\n")
             self.assertEqual(legacy.read_text(), "original executable")
-            self.assertTrue((legacy.parent / "classify-service").samefile(
-                work / ".nativelang/classify/bin/service-v1.1.1/classify"))
+            self.assertEqual(subprocess.check_output([legacy.parent / "classify-service", "service", "status"], env=env), b"service compact\n")
             archive.unlink()
-            self.assertEqual(launch().stdout, "infer\n")
+            self.assertEqual(launch().stdout, "infer compact\n")
+            env["NATIVELANG_CLASSIFY_MODEL"] = "nativelang-classify-4b-q4_k_m-r1"
+            self.assertEqual(launch().stdout, "infer standard\n")
+            self.assertEqual(subprocess.check_output([legacy.parent / "classify-service", "service", "status"], env=env), b"service standard\n")

@@ -2,6 +2,8 @@
 
 Use this server when your app sends HTTP requests to Classify. If you already call Classify through a language package and want faster startup between runs, [enable the background service](../docs/service.md).
 
+From a review checkout, set `NATIVELANG_CLASSIFY_MODEL` to a public exact ID and run the checkout’s `self-hosting/install.sh` or `self-hosting/install.cmd` from an empty directory. [Model IDs and aliases](../docs/service.md#model-ids-and-aliases)
+
 ## Install and start
 
 [Start the server, send a request with curl, and stop it](../examples/api/). The example includes Windows instructions.

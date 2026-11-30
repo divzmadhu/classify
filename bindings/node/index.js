@@ -10,6 +10,7 @@ let queue = Promise.resolve();
 process.once("exit", () => worker?.child.kill());
 
 async function startWorker() {
+  let env = process.env;
   let command = "/bin/sh";
   let args = [bootstrap];
   if (process.platform === "win32") {
@@ -18,10 +19,12 @@ async function startWorker() {
     const install = promisify(execFile)(powershell,
       ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", script], { windowsHide: true });
     install.child.stderr.pipe(process.stderr, { end: false });
-    command = (await install).stdout.trimEnd();
+    const [path, serviceModel] = (await install).stdout.trimEnd().split(/\r?\n/);
+    command = path;
+    if (serviceModel) env = { ...process.env, NATIVELANG_CLASSIFY_MODEL: serviceModel };
     args = ["infer", "--profile", join(dirname(command), "model", "profile.json")];
   }
-  const child = spawn(command, args, { stdio: ["pipe", "pipe", "inherit"], windowsHide: true });
+  const child = spawn(command, args, { env, stdio: ["pipe", "pipe", "inherit"], windowsHide: true });
   const output = createInterface({ input: child.stdout, crlfDelay: Infinity });
   const current = { child, lines: output[Symbol.asyncIterator](), error: null };
 

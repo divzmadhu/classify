@@ -26,7 +26,7 @@ WARM = [SENTIMENT, ("This is an excellent film.", SENTIMENT[1]),
 
 
 @contextmanager
-def worker(command, env, log):
+def worker(command, env, log, response_timeout=180):
     # One reader thread permits a per-response timeout on Windows as well as Unix.
     with log.open("w", encoding="utf-8") as errors, subprocess.Popen(
         command, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors,
@@ -43,7 +43,7 @@ def worker(command, env, log):
         reader.start()
         def receive():
             try:
-                value = lines.get(timeout=180)
+                value = lines.get(timeout=response_timeout)
             except queue.Empty as exc:
                 raise TimeoutError(f"Timed out waiting for {command[0]}") from exc
             if value is None:
@@ -190,11 +190,19 @@ def run(args):
             raise SystemExit("One or more clients failed")
 
 
+def public_selector(value):
+    catalog = json.loads((Path(__file__).resolve().parents[2] / "app/models.json").read_text())
+    for entry in catalog["models"]:
+        if value in (entry["id"], *entry["aliases"]) and entry["availability"] == "public":
+            return entry["service"]
+    raise argparse.ArgumentTypeError("qualification needs a published model ID or alias")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--version", required=True)
     p.add_argument("--runner", required=True)
-    p.add_argument("--model", choices=("compact", "standard"), required=True)
+    p.add_argument("--model", type=public_selector, required=True)
     p.add_argument("--release", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--eval", choices=LANGUAGES)

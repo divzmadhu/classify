@@ -31,6 +31,7 @@ print(classify("This is a terrible movie", categories))
 ## Developer guides
 
 - [Define your categories](docs/API.md) with examples, read the score for each category, and set a minimum score for a match.
-- On your first call, the language package downloads Compact, a small language model. You can [try Standard, a larger model](docs/service.md#try-the-larger-model), with the same code.
+- On your first call, the package downloads the 1.5B Q8_0 model (Compact). You can [try the 4B Q4_K_M model (Standard)](docs/service.md#try-the-larger-model) with the same code.
 - Loading a model can take several seconds each time your script starts. [Keep the model in memory between runs](docs/service.md#keep-the-model-ready-between-runs) for faster startup.
+- [Compare request latency](docs/performance/README.md) by processor, operating system and language.
 - [Check the requirements for your operating system, processor, and language](docs/platforms.md).

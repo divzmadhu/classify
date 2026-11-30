@@ -1,6 +1,6 @@
 # Upgrade Classify
 
-Choose your language. Keep your downloaded models and your existing settings.
+Choose your language. Keep your downloaded models and your existing settings. To pin the same model across SDK updates, select its exact ID. [Model selection](service.md#model-ids-and-aliases)
 
 <details name="upgrade" open>
 <summary>Python</summary>

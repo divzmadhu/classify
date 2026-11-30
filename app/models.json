@@ -1,0 +1,42 @@
+{
+  "default": "nativelang-classify-1.5b-q8_0-r3",
+  "models": [
+    {
+      "id": "nativelang-classify-0.6b-q8_0-r1",
+      "aliases": [
+        "tiny"
+      ],
+      "availability": "preview",
+      "profile_sha256": "55f83cc1e18eabb6c996de7163ae6fda636e2e8d103bc35bb74b5e337986a7e8"
+    },
+    {
+      "id": "nativelang-classify-1.5b-q8_0-r3",
+      "aliases": [
+        "compact",
+        "small",
+        "dm-classify-compact-r3"
+      ],
+      "availability": "public",
+      "package": "compact-r3",
+      "service": "compact"
+    },
+    {
+      "id": "nativelang-classify-4b-q4_k_m-r1",
+      "aliases": [
+        "standard",
+        "dm-classify-standard-r1"
+      ],
+      "availability": "public",
+      "package": "standard-r1",
+      "service": "standard"
+    },
+    {
+      "id": "nativelang-classify-32b-q4_k_m-r1",
+      "aliases": [
+        "large",
+        "dm-classify-large-r1"
+      ],
+      "availability": "private"
+    }
+  ]
+}

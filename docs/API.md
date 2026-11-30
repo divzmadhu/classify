@@ -2,6 +2,8 @@
 
 Give Classify some text and 1–16 categories. Use the simple call for a category name, or the detailed call for the decision and a score for every category.
 
+Select a local model with `NATIVELANG_CLASSIFY_MODEL` in any language package. C takes a model profile path. HTTP clients use the model loaded by their server. [Model IDs and aliases](service.md#model-ids-and-aliases)
+
 [Try a larger language model](service.md#try-the-larger-model) with the same classification calls. To update an existing installation, see [Upgrade Classify](upgrade.md).
 
 ## Choose categories
