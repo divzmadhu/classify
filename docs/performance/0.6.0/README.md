@@ -174,6 +174,4 @@ Each row compares models and clients on one selected allocation for its input le
 | Windows/ARM64 | csharp | 14294.98 | 29217.89 |
 | Windows/ARM64 | c | 14294.24 | 29025.11 |
 
-[Six-platform run](https://github.com/nativelang/classify-core/actions/runs/46318065231) · [Length-specific x64 continuation](https://github.com/nativelang/classify-core/actions/runs/46323598919)
-
 [Additional twenty-sample x64 measurements for Tiny and Compact](x64-20-samples/README.md)
