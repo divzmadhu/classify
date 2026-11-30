@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-Classify lets your app act on what someone wrote. Give it a string and the categories you care about, such as positive, negative and neutral. It returns the category that fits. Classify is free and runs on your computer, so your text stays there.
+Use Classify when your code needs to answer a question about a string. Give it the text and the possible answers your app cares about. Classify returns the answer that fits, or no match. It’s free and runs on your computer, so your text stays there.
 
 <a id="examples"></a>
 <a id="try-it-in-your-language"></a>
@@ -19,10 +19,20 @@ pip install nativelang-classify
 ```python
 from nativelang_classify import classify
 
-categories = ["positive", "negative", "neutral"]
-print(classify("This is a terrible movie", categories))
-# prints "negative"
+message = "I was charged twice for my order."
+
+# Which team should read this?
+teams = ["billing", "delivery", "technical support"]
+print(classify(message, teams))
+# prints "billing"
+
+# What kind of message is it?
+kinds = ["complaint", "compliment", "question"]
+print(classify(message, kinds))
+# prints "complaint"
 ```
+
+A travel diary says, “The conductor checked my ticket in the sleeper car.” To ask how the writer traveled, pass `train`, `bicycle`, and `airplane` as the choices. Classify returns `train`.
 
 [Python](https://nativelang.ai/docs/?lang=py) · [JavaScript](https://nativelang.ai/docs/?lang=js) · [TypeScript](https://nativelang.ai/docs/?lang=ts) · [Java](https://nativelang.ai/docs/?lang=java) · [C#](https://nativelang.ai/docs/?lang=cs) · [Go](https://nativelang.ai/docs/?lang=go) · [Rust](https://nativelang.ai/docs/?lang=rs) · [C](https://nativelang.ai/docs/?lang=c)
 

@@ -1,6 +1,8 @@
 # Classify API
 
-Pass some text and 1–16 categories to Classify. The simple call returns the category that fits, or an empty result if none fits. Use the detailed call when your app needs a score for each category or a way to decide which messages need a person’s attention.
+Each call answers one question about a string. Pass the text and 1–16 possible answers, called **categories**. The categories express the question. Suppose someone writes, “I was charged twice for my order.” The choices `billing`, `delivery`, and `technical support` ask where to route the message. The choices `complaint`, `compliment`, and `question` ask what kind of message it is.
+
+The simple call returns the matching category, or an empty result if none fits. Use the detailed call to see how each answer scored or to set the minimum score your app will accept.
 
 ## Choose categories
 
