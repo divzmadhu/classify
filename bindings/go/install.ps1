@@ -31,11 +31,11 @@ if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
     }
     $cpu = (Get-CimInstance Win32_Processor)[0].Architecture
     switch ($cpu) {
-        12 { $target = 'windows-arm64'; $sha = 'c0be5cc51c768204fa6a9acac4c1b3ae4b25f02d707a7a379e92dc5df97036e4' }
-        9 { $target = 'windows-amd64'; $sha = '1f7829ab156fe3a25612a90c75975ad1cf647482c6cafc8e95437931990a987e' }
+        12 { $target = 'windows-arm64'; $sha = 'c29683fe7bfccb403771a36e5cbe0390666198549650c493e0d84838a08dfe82' }
+        9 { $target = 'windows-amd64'; $sha = 'c7fdd946753d2f77b0630239c508cab41ac9ff82e44349ef40a3caa4194fdd6d' }
         default { throw 'Unsupported Classify service platform' }
     }
-    $bin = Join-Path $env:USERPROFILE '.nativelang\classify\bin\service-v1.2.0'
+    $bin = Join-Path $env:USERPROFILE '.nativelang\classify\bin\service-v1.2.1'
     [void][IO.Directory]::CreateDirectory($bin)
     $cli = Join-Path $bin 'classify.exe'
     $stamp = Join-Path $bin 'service.version'
@@ -50,7 +50,7 @@ if (!$Server -and $env:NATIVELANG_CLASSIFY_SERVICE -eq '1') {
             [void][IO.Directory]::CreateDirectory($stage)
             try {
                 $archive = Join-Path $stage 'sdk.tgz'
-                & "$env:SystemRoot\System32\curl.exe" -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o $archive "https://github.com/nativelang/classify/releases/download/service-v1.2.0/classify-service-$target.tar.gz"
+                & "$env:SystemRoot\System32\curl.exe" -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o $archive "https://github.com/nativelang/classify/releases/download/service-v1.2.1/classify-service-$target.tar.gz"
                 if ($LASTEXITCODE -ne 0) { throw "curl.exe exited with code $LASTEXITCODE downloading the Classify service" }
                 Test-Digest $archive $sha
                 & "$env:SystemRoot\System32\tar.exe" -xzf $archive -C $stage
@@ -83,7 +83,7 @@ if ($availability -eq 'preview') {
     $exe = Join-Path $env:USERPROFILE '.nativelang/classify/preview/bin/classify-service.exe'
 } else {
     $env:NATIVELANG_CLASSIFY_MODEL = $serviceModel
-    $exe = Join-Path $env:USERPROFILE '.nativelang/classify/bin/service-v1.2.0/classify.exe'
+    $exe = Join-Path $env:USERPROFILE '.nativelang/classify/bin/service-v1.2.1/classify.exe'
 }
 & $exe @args
 exit $LASTEXITCODE
@@ -122,7 +122,7 @@ Linux/aarch64,aarch64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-comp
 Linux/x86_64,x86_64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,f245e326547df8a090ea6a2d551c0658409346451f764528b6f837dd391d74c5
 Windows/ARM64,aarch64-pc-windows-msvc,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,3f3b25593f23a010aa7731abd87880e89a445076c8490171d6892b21dbac72c4
 Windows/AMD64,x86_64-pc-windows-msvc,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,930dac41bdca43ebb9e1cd70d8ea0c4f79da71ada2e9b1dc1a5c38cb8c53e566
-Darwin/arm64,aarch64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,3eedbb8f729369754ace0d6daa83aea26d322723d0d499956c011b320701ba88
+Darwin/arm64,aarch64-apple-darwin,0.1.1,standard-r1,v0.1.1-dm-classify-standard-r1,2,170756ee2d5ba4706e974db4c7d9c76958fcc754d5d10951a0da65d0a68241a4
 Darwin/x86_64,x86_64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,998aee9d4eb1d895222185243a0e0c6e9381c1b99f22dee74baf67dccc40d95c
 Linux/aarch64,aarch64-unknown-linux-gnu,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,81d64421a9cf61490944e73816a9511463492ab1214249dc0a87e3967bcf3ec2
 Linux/x86_64,x86_64-unknown-linux-gnu,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,bcfb9216007748678c417f517f19405c661c6e5d3fe48fc882690e5824c668fe
