@@ -5823,5 +5823,535 @@
     },
     "native_load_ms": 9943.5178,
     "backend": []
+  },
+  {
+    "model": "nativelang-classify-0.6b-q8_0-r1",
+    "version": "0.6.0",
+    "runner": "windows-2022",
+    "platform": "Windows/AMD64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "os": "Windows-2022Server-10.0.20348-SP0",
+    "cores": 2,
+    "run_id": "46323598919",
+    "sdk_commit": "cdf61e13aeacb1768de47728f6a23a4a56d965cf",
+    "fixture_sha256": "f9401e456cb1c93633d512f68fe423e3f308ba11957cddfe5b6871ef54bf9e76",
+    "menu": [
+      "positive",
+      "negative",
+      "neutral"
+    ],
+    "clients": {
+      "python": {
+        "client_arch": "amd64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 2722.1139,
+            "mean_ms": 2708.5887333333335,
+            "p95_ms": 2812.6277,
+            "samples_ms": [
+              2722.1139,
+              2591.0246,
+              2812.6277
+            ]
+          }
+        }
+      },
+      "javascript": {
+        "client_arch": "x64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 3017.2715,
+            "mean_ms": 3242.8227333333334,
+            "p95_ms": 3870.6135,
+            "samples_ms": [
+              2840.5832,
+              3870.6135,
+              3017.2715
+            ]
+          }
+        }
+      },
+      "typescript": {
+        "client_arch": "x64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 2691.6766,
+            "mean_ms": 2748.1592666666666,
+            "p95_ms": 2918.5567,
+            "samples_ms": [
+              2691.6766,
+              2634.2445,
+              2918.5567
+            ]
+          }
+        }
+      },
+      "go": {
+        "client_arch": "amd64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 2696.7033,
+            "mean_ms": 2750.718,
+            "p95_ms": 2941.0528,
+            "samples_ms": [
+              2696.7033,
+              2614.3979,
+              2941.0528
+            ]
+          }
+        }
+      },
+      "rust": {
+        "client_arch": "x86_64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 2726.6718,
+            "mean_ms": 2687.091766666667,
+            "p95_ms": 2740.1334,
+            "samples_ms": [
+              2726.6718,
+              2594.4701,
+              2740.1334
+            ]
+          }
+        }
+      },
+      "java": {
+        "client_arch": "amd64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 2686.5992,
+            "mean_ms": 2716.9920666666667,
+            "p95_ms": 2822.3913,
+            "samples_ms": [
+              2686.5992,
+              2641.9857,
+              2822.3913
+            ]
+          }
+        }
+      },
+      "csharp": {
+        "client_arch": "x64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 2757.8576,
+            "mean_ms": 2759.4474333333333,
+            "p95_ms": 2828.0648,
+            "samples_ms": [
+              2692.4199,
+              2828.0648,
+              2757.8576
+            ]
+          }
+        }
+      },
+      "c": {
+        "client_arch": "x64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 2691.816,
+            "mean_ms": 2691.1426333333334,
+            "p95_ms": 2746.8338,
+            "samples_ms": [
+              2691.816,
+              2634.7781,
+              2746.8338
+            ]
+          }
+        }
+      }
+    },
+    "host": {
+      "system": "Windows",
+      "arch": "x64",
+      "cpu_model": "AMD EPYC 9V74",
+      "logical_cpus": 2,
+      "cpu_name": "AMD EPYC 9V74 80-Core Processor",
+      "firmware_processor": "",
+      "azure_vm_size": "Standard_D2ads_v6",
+      "allocation": "1f2ba85a-34a3-4202-873a-676ad2aadc9a",
+      "admitted": true
+    },
+    "binding_tree": "af5d004478c6ea9d3ee66c901ced849a0b2dbd2c",
+    "client_tree": "42eca46545b98a228e99fbb88af8c779b11d5261",
+    "measured_text_sha256": {
+      "100": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "500": "feb7fc98978cd2a8b1eacb520e0128b9fb73057f8afb562b6d698c8fff5d9061"
+    },
+    "warmups": 1,
+    "artifacts": {
+      "profile": "nativelang-classify-0.6b-q8_0-r1",
+      "archive": "classify-server-0.1.2-dm-classify-compact-r3-x86_64-pc-windows-msvc.zip",
+      "sha256": "930dac41bdca43ebb9e1cd70d8ea0c4f79da71ada2e9b1dc1a5c38cb8c53e566",
+      "sdk_sha256": "c669cd73f6d47f6c7cc10e5df0ab296d311e47f020f16484de75b2699ba7b5e1",
+      "profile_sha256": "55f83cc1e18eabb6c996de7163ae6fda636e2e8d103bc35bb74b5e337986a7e8",
+      "tiny_zip_sha256": "24fe8e489de2effa88dd02692cc9d9112cdf76d0f6e5e5852dc7d7e7d181882e",
+      "model_sha256": "f2c95f9e243a2d9233ffa3f098a2b4acb864e1f01f56a0b6598c2c2698b98e34"
+    },
+    "native_load_ms": 1895.7371,
+    "backend": [
+      "Classify CPU backend: haswell"
+    ]
+  },
+  {
+    "model": "nativelang-classify-1.5b-q8_0-r3",
+    "version": "0.6.0",
+    "runner": "windows-2022",
+    "platform": "Windows/AMD64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "os": "Windows-2022Server-10.0.20348-SP0",
+    "cores": 2,
+    "run_id": "46323598919",
+    "sdk_commit": "cdf61e13aeacb1768de47728f6a23a4a56d965cf",
+    "fixture_sha256": "f9401e456cb1c93633d512f68fe423e3f308ba11957cddfe5b6871ef54bf9e76",
+    "menu": [
+      "positive",
+      "negative",
+      "neutral"
+    ],
+    "clients": {
+      "python": {
+        "client_arch": "amd64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 7999.1001,
+            "mean_ms": 8036.764933333333,
+            "p95_ms": 8114.9808,
+            "samples_ms": [
+              7999.1001,
+              7996.2139,
+              8114.9808
+            ]
+          }
+        }
+      },
+      "javascript": {
+        "client_arch": "x64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 7947.2742,
+            "mean_ms": 8014.282866666666,
+            "p95_ms": 8160.828,
+            "samples_ms": [
+              7934.7464,
+              7947.2742,
+              8160.828
+            ]
+          }
+        }
+      },
+      "typescript": {
+        "client_arch": "x64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 8119.6782,
+            "mean_ms": 8004.547833333334,
+            "p95_ms": 8133.8842,
+            "samples_ms": [
+              8133.8842,
+              7760.0811,
+              8119.6782
+            ]
+          }
+        }
+      },
+      "go": {
+        "client_arch": "amd64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 7946.0271,
+            "mean_ms": 7921.323433333333,
+            "p95_ms": 8104.285,
+            "samples_ms": [
+              7946.0271,
+              7713.6582,
+              8104.285
+            ]
+          }
+        }
+      },
+      "rust": {
+        "client_arch": "x86_64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 8256.3115,
+            "mean_ms": 8224.859133333333,
+            "p95_ms": 8427.3286,
+            "samples_ms": [
+              8256.3115,
+              7990.9373,
+              8427.3286
+            ]
+          }
+        }
+      },
+      "java": {
+        "client_arch": "amd64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 8374.8487,
+            "mean_ms": 8514.8164,
+            "p95_ms": 9221.9757,
+            "samples_ms": [
+              9221.9757,
+              8374.8487,
+              7947.6248
+            ]
+          }
+        }
+      },
+      "csharp": {
+        "client_arch": "x64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 7875.0645,
+            "mean_ms": 7809.113133333333,
+            "p95_ms": 8064.5462,
+            "samples_ms": [
+              8064.5462,
+              7487.7287,
+              7875.0645
+            ]
+          }
+        }
+      },
+      "c": {
+        "client_arch": "x64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 8039.1256,
+            "mean_ms": 7949.930566666667,
+            "p95_ms": 8108.6526,
+            "samples_ms": [
+              8039.1256,
+              7702.0135,
+              8108.6526
+            ]
+          }
+        }
+      }
+    },
+    "host": {
+      "system": "Windows",
+      "arch": "x64",
+      "cpu_model": "AMD EPYC 9V74",
+      "logical_cpus": 2,
+      "cpu_name": "AMD EPYC 9V74 80-Core Processor",
+      "firmware_processor": "",
+      "azure_vm_size": "Standard_D2ads_v6",
+      "allocation": "1f2ba85a-34a3-4202-873a-676ad2aadc9a",
+      "admitted": true
+    },
+    "binding_tree": "af5d004478c6ea9d3ee66c901ced849a0b2dbd2c",
+    "client_tree": "42eca46545b98a228e99fbb88af8c779b11d5261",
+    "measured_text_sha256": {
+      "100": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "500": "feb7fc98978cd2a8b1eacb520e0128b9fb73057f8afb562b6d698c8fff5d9061"
+    },
+    "warmups": 1,
+    "artifacts": {
+      "profile": "dm-classify-compact-r3",
+      "archive": "classify-server-0.1.2-dm-classify-compact-r3-x86_64-pc-windows-msvc.zip",
+      "sha256": "930dac41bdca43ebb9e1cd70d8ea0c4f79da71ada2e9b1dc1a5c38cb8c53e566",
+      "sdk_sha256": "c669cd73f6d47f6c7cc10e5df0ab296d311e47f020f16484de75b2699ba7b5e1",
+      "profile_sha256": "b91b72f9469f6b136b04c8855b1105151b12a333f9131e4b285d495736375cfd",
+      "model_sha256": "fa809a30c67eb1684ff188a98a7e46e03b0bb15a9d9d2cedbef6e37866d7ad8b"
+    },
+    "native_load_ms": 1590.8643,
+    "backend": [
+      "Classify CPU backend: haswell"
+    ]
+  },
+  {
+    "model": "nativelang-classify-4b-q4_k_m-r1",
+    "version": "0.6.0",
+    "runner": "windows-2022",
+    "platform": "Windows/AMD64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "os": "Windows-2022Server-10.0.20348-SP0",
+    "cores": 2,
+    "run_id": "46323598919",
+    "sdk_commit": "cdf61e13aeacb1768de47728f6a23a4a56d965cf",
+    "fixture_sha256": "f9401e456cb1c93633d512f68fe423e3f308ba11957cddfe5b6871ef54bf9e76",
+    "menu": [
+      "positive",
+      "negative",
+      "neutral"
+    ],
+    "clients": {
+      "python": {
+        "client_arch": "amd64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 257887.9292,
+            "mean_ms": 257374.37943333335,
+            "p95_ms": 263188.3935,
+            "samples_ms": [
+              257887.9292,
+              251046.8156,
+              263188.3935
+            ]
+          }
+        }
+      },
+      "javascript": {
+        "client_arch": "x64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 258949.34,
+            "mean_ms": 258556.7986,
+            "p95_ms": 264088.8313,
+            "samples_ms": [
+              258949.34,
+              252632.2245,
+              264088.8313
+            ]
+          }
+        }
+      },
+      "typescript": {
+        "client_arch": "x64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 257817.4351,
+            "mean_ms": 257927.78949999998,
+            "p95_ms": 263832.8038,
+            "samples_ms": [
+              257817.4351,
+              252133.1296,
+              263832.8038
+            ]
+          }
+        }
+      },
+      "go": {
+        "client_arch": "amd64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 256954.8444,
+            "mean_ms": 256710.696,
+            "p95_ms": 262462.563,
+            "samples_ms": [
+              256954.8444,
+              250714.6806,
+              262462.563
+            ]
+          }
+        }
+      },
+      "rust": {
+        "client_arch": "x86_64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 257353.986,
+            "mean_ms": 256868.30586666666,
+            "p95_ms": 262766.6665,
+            "samples_ms": [
+              257353.986,
+              250484.2651,
+              262766.6665
+            ]
+          }
+        }
+      },
+      "java": {
+        "client_arch": "amd64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 257388.4125,
+            "mean_ms": 257049.90469999998,
+            "p95_ms": 262756.5696,
+            "samples_ms": [
+              257388.4125,
+              251004.732,
+              262756.5696
+            ]
+          }
+        }
+      },
+      "csharp": {
+        "client_arch": "x64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 261711.2591,
+            "mean_ms": 259209.7028,
+            "p95_ms": 263336.3903,
+            "samples_ms": [
+              261711.2591,
+              252581.459,
+              263336.3903
+            ]
+          }
+        }
+      },
+      "c": {
+        "client_arch": "x64",
+        "lengths": {
+          "500": {
+            "n": 3,
+            "p50_ms": 257497.5972,
+            "mean_ms": 257198.4801,
+            "p95_ms": 263038.5964,
+            "samples_ms": [
+              257497.5972,
+              251059.2467,
+              263038.5964
+            ]
+          }
+        }
+      }
+    },
+    "host": {
+      "system": "Windows",
+      "arch": "x64",
+      "cpu_model": "AMD EPYC 9V74",
+      "logical_cpus": 2,
+      "cpu_name": "AMD EPYC 9V74 80-Core Processor",
+      "firmware_processor": "",
+      "azure_vm_size": "Standard_D2ads_v6",
+      "allocation": "1f2ba85a-34a3-4202-873a-676ad2aadc9a",
+      "admitted": true
+    },
+    "binding_tree": "af5d004478c6ea9d3ee66c901ced849a0b2dbd2c",
+    "client_tree": "42eca46545b98a228e99fbb88af8c779b11d5261",
+    "measured_text_sha256": {
+      "100": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "500": "feb7fc98978cd2a8b1eacb520e0128b9fb73057f8afb562b6d698c8fff5d9061"
+    },
+    "warmups": 1,
+    "artifacts": {
+      "profile": "dm-classify-standard-r1",
+      "archive": "classify-server-0.1.0-dm-classify-standard-r1-x86_64-pc-windows-msvc.zip",
+      "sha256": "fa7fddf19ed3ee54294d9c791a0a9f8009954cdd7dee2b00532731d524bcea0b",
+      "sdk_sha256": "4ba0ab394cc55c7585ab584bbd163d2105929507a974e86f4e9f990f9c94f6e0",
+      "profile_sha256": "197faa5a00924c58ef0760aced44c111ee5be51a6adf08d632befec6a02c2922",
+      "model_sha256": "956755b6d0afe745f5d4e75330222bca83847e3123054787445cfb1789fa87f4"
+    },
+    "native_load_ms": 12232.6387,
+    "backend": []
   }
 ]
