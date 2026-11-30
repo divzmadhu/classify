@@ -1,0 +1,40 @@
+name: Maven deployment status
+on:
+  workflow_dispatch:
+    inputs:
+      deployment:
+        description: Central deployment UUID printed by the Maven publish job
+        type: string
+        required: true
+permissions: {}
+jobs:
+  status:
+    if: github.repository == 'nativelang/classify' && github.ref == 'refs/heads/main'
+    environment: registry-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Read the existing deployment
+        env:
+          DEPLOYMENT_ID: ${{ inputs.deployment }}
+          CENTRAL_PORTAL_TOKEN: ${{ secrets.CENTRAL_PORTAL_TOKEN }}
+        working-directory: release
+        shell: python
+        run: |
+          import json
+          import os
+          import sys
+          import uuid
+          sys.path.insert(0, os.getcwd())
+          from registry import central_request
+
+          deployment = str(uuid.UUID(os.environ["DEPLOYMENT_ID"]))
+          info = json.loads(central_request("status?id=" + deployment, b"", "application/json"))
+          print("Central deployment", deployment, info.get("deploymentName", ""), info["deploymentState"])
+          if info["deploymentState"] == "FAILED":
+              raise SystemExit(info.get("errors", "Central validation failed"))
