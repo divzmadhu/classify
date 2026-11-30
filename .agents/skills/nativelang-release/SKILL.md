@@ -23,7 +23,7 @@ gh run watch RUN_ID --repo nativelang/classify --exit-status
 
 The preparation job publishes six service archives, the versioned language assets with SHA-256 checksums and the nested Go module tag. The registry jobs publish to npm, crates.io, NuGet, Maven Central and PyPI. The final job downloads from each public registry and the Go module proxy. Report the version and link to the successful run.
 
-If a job fails, read its log with `gh run view RUN_ID --repo nativelang/classify --log-failed`. For an interrupted Maven upload, check the deployment ID in the job log before retrying. For a transient failure, rerun the failed jobs with `gh run rerun RUN_ID --failed --repo nativelang/classify`. Keep already-published versions immutable.
+If a job fails, read its log with `gh run view RUN_ID --repo nativelang/classify --log-failed`. For an interrupted Maven upload, use the UUID from the job log to inspect the existing deployment. Run `gh workflow run maven-deployment-status.yml --repo nativelang/classify --ref main -f deployment=UUID` and read the status job log. If Central is publishing, wait for the versioned JAR to become available before rerunning the failed jobs. For a transient failure, rerun the failed jobs with `gh run rerun RUN_ID --failed --repo nativelang/classify`. Keep already-published versions immutable.
 
 ## Restore repository publishing configuration
 
