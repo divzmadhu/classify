@@ -106,7 +106,9 @@ Run `shasum -a 256 FILENAME` on macOS or `sha256sum FILENAME` on Linux, replacin
 
 Standard is the larger language model (about 2.5 GB). Its servers and Docker images are split into two downloads. Choose the archive for your computer and download both parts.
 
-For the [Standard servers and Docker images](https://github.com/nativelang/classify-artifacts/releases/tag/v0.1.0-dm-classify-standard-r1-manual), the SHA-256 checksum for `downloads.json` is `01430ddd1a9ba0d319e561c95be4dfbe978b3f27686b6fd5b67acd091e59bf67`. Choose a `classify-server-` archive to run directly or a `classify-image-` archive for Docker. The [accelerated server releases](#optional-accelerated-servers) have their own index checksums.
+For the default Apple silicon server, download the [Standard 0.1.1 Mac release](https://github.com/nativelang/classify-artifacts/releases/tag/v0.1.1-dm-classify-standard-r1-manual). Its `downloads.json` SHA-256 is `f1d0cbf54d94e0a6809633776e6f397ac3afb26d2bd68dc047065e1318ea3b66`. The server selects Metal when available.
+
+For the [previous Mac CPU server, other platforms and Docker images](https://github.com/nativelang/classify-artifacts/releases/tag/v0.1.0-dm-classify-standard-r1-manual), the SHA-256 checksum for `downloads.json` is `01430ddd1a9ba0d319e561c95be4dfbe978b3f27686b6fd5b67acd091e59bf67`. Choose a `classify-server-` archive to run directly or a `classify-image-` archive for Docker. The [accelerated server releases](#optional-accelerated-servers) have their own index checksums.
 
 ### Join the two parts
 
@@ -118,8 +120,8 @@ For the [Standard servers and Docker images](https://github.com/nativelang/class
 <summary>macOS (Apple silicon)</summary>
 
 ```sh
-archive='classify-server-0.1.0-dm-classify-standard-r1-aarch64-apple-darwin.tar.gz'
-expected='3eedbb8f729369754ace0d6daa83aea26d322723d0d499956c011b320701ba88'
+archive='classify-server-0.1.1-dm-classify-standard-r1-aarch64-apple-darwin.tar.gz'
+expected='170756ee2d5ba4706e974db4c7d9c76958fcc754d5d10951a0da65d0a68241a4'
 cat "$archive.part-0001-of-0002" "$archive.part-0002-of-0002" > "$archive.partial" &&
   printf '%s  %s\n' "$expected" "$archive.partial" | shasum -a 256 -c - &&
   mv "$archive.partial" "$archive"

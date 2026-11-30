@@ -69,6 +69,8 @@ Download the SDK and model for your platform, then [build and run the C example]
 
 ## Release notes
 
+[Classify 0.6.1 · Faster Standard on Apple silicon](docs/releases/0.6.1.md)
+
 [Classify 0.6.0](docs/releases/0.6.0.md)
 
 ## Major release testing
