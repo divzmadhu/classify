@@ -3,6 +3,7 @@
 To estimate how long your app will wait for an answer, choose your computer, language and model in the [timing tables](0.6.0/README.md). A **warm request** starts after the model is already in memory. A script that starts from scratch also has to load the model.
 
 - For a typical call, read the **median** time for text close to your input length (100 or 500 characters). Times are in milliseconds. Where the study collected 20 samples, p95 is the 19th fastest call. Shorter batches report the observed range.
+- For Compact, the default model, compare warm requests and startup on Windows ARM64, Windows x64 and Linux x64. [Compare the previous and 0.6.2 CPU runtimes](../releases/0.6.2.md)
 - If you use Standard, the larger language model, on an Apple silicon Mac, [compare startup and warm calls on an M2 Max](../releases/0.6.1.md#startup-and-request-times).
 - To compare Windows and Linux on the same x64 processor, see the [20-sample comparison for Tiny and Compact](0.6.0/x64-20-samples/README.md).
 
