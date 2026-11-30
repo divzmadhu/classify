@@ -47,6 +47,22 @@ nativelang-classify-0.6b-q8_0-r1,Windows/AMD64,javascript,100,AMD EPYC 9V74,2,St
 nativelang-classify-0.6b-q8_0-r1,Windows/AMD64,python,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,1346.7652,,1389.8701666666666,1309.4631,1513.3822,0.8857660466209895
 nativelang-classify-0.6b-q8_0-r1,Windows/AMD64,rust,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,1297.0384,,1310.2874,1295.935,1337.8888,0.853060782891935
 nativelang-classify-0.6b-q8_0-r1,Windows/AMD64,typescript,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,1316.2044,,1415.3102666666666,1289.1884,1640.538,0.8656662408066019
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,c,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,1149.3614499999999,1218.2861,1154.148835,1095.5876,1254.0717,1.0
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,c,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,2308.7200000000003,2600.7428,2354.892485,2267.2862,2912.1352,1.0
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,csharp,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,1142.83865,1245.9043,1166.893645,1090.758,1593.3177,0.9943248488106157
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,csharp,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,2316.9591,2378.5535,2317.663915,2261.0514,2385.3567,1.0035686874112062
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,go,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,1135.87525,1186.4772,1142.971515,1086.2246,1265.7785,0.9882663543309201
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,go,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,2318.8447,2368.1086,2310.715595,2259.4703,2372.6891,1.004385417027617
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,java,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,1133.0362,1189.3205,1140.073235,1087.3613,1223.5324,0.9857962436446778
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,java,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,2313.6875,2381.3767,2316.75407,2259.2057,2456.3005,1.0021516251429363
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,javascript,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,1135.9274500000001,1188.6864,1155.4503300000001,1086.0908,1497.0066,0.9883117708532858
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,javascript,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,2307.8624,2406.9991,2324.42221,2261.5873,2492.7035,0.9996285387574065
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,python,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,1134.8922,1186.9444,1140.655665,1085.6011,1213.4098,0.9874110533287854
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,python,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,2304.18405,2400.8041,2313.21443,2263.376,2418.3306,0.9980352966145741
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,rust,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,1144.0974,1185.9141,1145.96412,1088.8256,1265.4739,0.9954200221348996
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,rust,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,2298.63595,2382.0845,2313.2134,2254.3011,2400.6018,0.995632190131328
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,typescript,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,1130.2111,1187.0529,1135.2983,1088.8721,1187.1448,0.9833382701325158
+nativelang-classify-0.6b-q8_0-r1,Windows/ARM64,typescript,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,2312.07835,2427.269,2317.626175,2261.0596,2427.5024,1.001454637201566
 nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,c,100,Apple M2 Pro (Virtual),5,,20,431.469021,462.57225,434.54490615,412.453666,484.009625,1.0
 nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,c,500,Apple M2 Pro (Virtual),5,,20,738.512146,777.77225,744.169525,717.659417,779.783708,1.0
 nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,csharp,100,Apple M2 Pro (Virtual),5,,20,429.8036245,448.753292,431.1602771,412.857417,463.792583,0.9961401713241425
@@ -95,6 +111,22 @@ nativelang-classify-1.5b-q8_0-r3,Windows/AMD64,javascript,100,AMD EPYC 9V74,2,St
 nativelang-classify-1.5b-q8_0-r3,Windows/AMD64,python,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,3824.7607,,3845.9771,3816.2435,3896.9271,0.9972850767692898
 nativelang-classify-1.5b-q8_0-r3,Windows/AMD64,rust,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,3841.3784,,3954.5658333333336,3762.3095,4260.0096,1.0016180496060556
 nativelang-classify-1.5b-q8_0-r3,Windows/AMD64,typescript,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,3707.6982,,3740.1837666666665,3696.1852,3816.6679,0.9667616810704935
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,c,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,3251.84855,3486.6909,3277.66439,3127.7032,3509.2382,1.0
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,c,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,6558.2835,6788.3725,6612.95319,6467.9754,6815.4002,1.0
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,csharp,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,3266.1729,4338.3667,3378.93338,3116.3572,4351.9917,1.0044049868189586
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,csharp,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,6658.47725,7173.8085,7006.280105,6461.3206,13451.5149,1.015277435017867
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,go,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,3247.2989500000003,3343.1832,3259.33205,3186.8427,3455.7811,0.9986009188527554
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,go,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,6600.904500000001,6757.0288,6598.6488150000005,6471.7789,6776.2198,1.0064988041459326
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,java,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,3229.33255,3441.5259,3265.158745,3149.1415,3445.7166,0.993075938299771
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,java,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,6569.859549999999,6789.7044,6598.02607,6469.5194,6818.6305,1.0017651036281063
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,javascript,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,3260.4378,3502.3402,3377.289625,3125.7339,5097.7257,1.0026413437981299
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,javascript,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,6569.1776,6751.9023,6599.33226,6466.4007,6827.301,1.0016611206270667
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,python,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,3263.71685,3413.2393,3274.376745,3120.1127,3435.46,1.0036497087172156
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,python,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,6598.772849999999,6832.5578,6622.642815,6477.2624,6849.801,1.0061737724512825
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,rust,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,3250.4142,3334.9744,3250.488975,3139.6617,3410.835,0.9995589124222898
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,rust,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,6635.38495,6968.9952,6664.8376149999995,6454.0994,7160.9793,1.011756346001206
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,typescript,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,3251.2959,3366.1477,3258.177015,3103.3795,3393.8001,0.9998300505108086
+nativelang-classify-1.5b-q8_0-r3,Windows/ARM64,typescript,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,6597.45455,6754.815,6601.4573,6448.2883,6768.0359,1.0059727594880583
 nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,c,100,Apple M2 Pro (Virtual),5,,20,3226.574854,3446.971334,3256.6946937,3074.55775,3526.12875,1.0
 nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,c,500,Apple M2 Pro (Virtual),5,,20,6555.9805415,7054.608875,6616.48857925,6390.747417,7130.473584,1.0
 nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,csharp,100,Apple M2 Pro (Virtual),5,,20,3196.074646,3356.325666,3214.70717505,3076.985542,3370.686666,0.9905471872248094
@@ -143,3 +175,19 @@ nativelang-classify-4b-q4_k_m-r1,Windows/AMD64,javascript,100,AMD EPYC 9V74,2,St
 nativelang-classify-4b-q4_k_m-r1,Windows/AMD64,python,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,124936.2246,,125834.40166666667,124140.6795,128426.3009,1.0064285029783637
 nativelang-classify-4b-q4_k_m-r1,Windows/AMD64,rust,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,124187.0616,,125363.99086666666,123826.514,128078.397,1.0003935919748437
 nativelang-classify-4b-q4_k_m-r1,Windows/AMD64,typescript,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,124188.1497,,125372.24936666667,123875.7387,128052.8597,1.0004023572057252
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,c,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,14294.242549999999,14809.6527,14348.75742,13789.6648,14977.9232,1.0
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,c,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,29025.1069,30120.4519,29181.86897,28608.7372,30185.8466,1.0
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,csharp,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,14294.98235,15104.9446,14446.791150000001,13670.2454,16889.3566,1.0000517551033161
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,csharp,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,29217.88625,29750.6681,29197.734685,28592.4037,30180.5303,1.0066418136086177
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,go,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,16238.90105,17619.5345,15938.075175,14130.4209,17660.7971,1.1360448791321232
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,go,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,32656.07115,38174.0723,33051.55222,28660.0812,39287.0893,1.125097360106536
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,java,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,14206.1104,14719.4447,14302.71783,13836.6735,15046.2761,0.9938344302126033
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,java,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,29073.9905,29783.8329,29111.046145,28475.7383,30105.5782,1.0016841832889167
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,javascript,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,14250.12445,14762.9291,14282.80055,13688.8408,14921.6118,0.996913575529051
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,javascript,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,28998.0593,29750.6233,29060.042195,28479.1088,29981.5761,0.9990681309084172
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,python,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,14243.558850000001,14833.4501,14311.001545,13836.0444,14894.8353,0.9964542577319008
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,python,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,29005.435299999997,29850.9968,29157.35312,28544.2971,30063.0138,0.9993222557261279
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,rust,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,14406.5029,14638.9912,14323.57188,13677.5837,15049.228,1.0078535361077947
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,rust,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,28908.3086,29690.0421,29077.42233,28524.2652,30122.801,0.9959759562504833
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,typescript,100,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,14249.34835,14762.6431,14308.892055,13696.648,14927.5132,0.9968592809417524
+nativelang-classify-4b-q4_k_m-r1,Windows/ARM64,typescript,500,Microsoft Azure Cobalt 100,2,Standard_D2pds_v6,20,29021.3975,29806.6156,29153.733585,28633.6108,30207.0954,0.999872200298425

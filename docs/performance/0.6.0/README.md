@@ -1,6 +1,6 @@
 # Classify 0.6.0 request latency
 
-144 of 288 primary measurements have complete samples. Times below are median warm milliseconds per request. The separate 20-sample x86 study covers Tiny and Compact on both operating systems.
+192 of 288 primary measurements have complete samples. Times below are median warm milliseconds per request. The separate 20-sample x86 study covers Tiny and Compact on both operating systems.
 
 [All eight clients and observed ranges](latency.csv) · [Raw samples and hardware](samples.json) · [Additional paired x86 results](x64-20-samples/README.md) · [Method](../README.md)
 
@@ -24,3 +24,9 @@
 | Windows/AMD64 | `nativelang-classify-0.6b-q8_0-r1` | 100 | 3 | 1520.45 | 1346.77 | 1303.52 | 1297.04 |
 | Windows/AMD64 | `nativelang-classify-1.5b-q8_0-r3` | 100 | 3 | 3835.17 | 3824.76 | 3876.22 | 3841.38 |
 | Windows/AMD64 | `nativelang-classify-4b-q4_k_m-r1` | 100 | 3 | 124138.20 | 124936.22 | 124474.48 | 124187.06 |
+| Windows/ARM64 | `nativelang-classify-0.6b-q8_0-r1` | 100 | 20 | 1149.36 | 1134.89 | 1135.88 | 1144.10 |
+| Windows/ARM64 | `nativelang-classify-0.6b-q8_0-r1` | 500 | 20 | 2308.72 | 2304.18 | 2318.84 | 2298.64 |
+| Windows/ARM64 | `nativelang-classify-1.5b-q8_0-r3` | 100 | 20 | 3251.85 | 3263.72 | 3247.30 | 3250.41 |
+| Windows/ARM64 | `nativelang-classify-1.5b-q8_0-r3` | 500 | 20 | 6558.28 | 6598.77 | 6600.90 | 6635.38 |
+| Windows/ARM64 | `nativelang-classify-4b-q4_k_m-r1` | 100 | 20 | 14294.24 | 14243.56 | 16238.90 | 14406.50 |
+| Windows/ARM64 | `nativelang-classify-4b-q4_k_m-r1` | 500 | 20 | 29025.11 | 29005.44 | 32656.07 | 28908.31 |
