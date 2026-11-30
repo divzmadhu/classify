@@ -1,4 +1,4 @@
-"""Assemble a signed Maven Central bundle of Classify's v0.6.1 Java release."""
+"""Assemble a signed Maven Central bundle of Classify's v0.6.2 Java release."""
 
 import argparse
 import hashlib
@@ -26,8 +26,8 @@ def main():
     root = java.parent.parent
     gson = args.gson.resolve()
     package = Path("io/nativelang/classify")
-    artifact = "classify-0.6.1"
-    prefix = "io/github/nativelang/classify/0.6.1"
+    artifact = "classify-0.6.2"
+    prefix = "io/github/nativelang/classify/0.6.2"
 
     with tempfile.TemporaryDirectory(dir=args.output.resolve().parent) as tmp:
         work = Path(tmp)
@@ -35,9 +35,9 @@ def main():
         subprocess.run(["sh", java / "build.sh", gson, files], check=True)
         binary = files / f"{artifact}.jar"
         if hashlib.sha256(binary.read_bytes()).hexdigest() != (
-            "660dee6030060cef7e7b4e1b0e2c09b04e41f4bf86bf56d7585997aaad9abd8f"
+            "71ef6552d680463856ab0c62821fd003bd679c2e3add988d83eb5a407982444e"
         ):
-            raise SystemExit("Binary differs from the v0.6.1 release. Use the documented JDK and source.")
+            raise SystemExit("Binary differs from the v0.6.2 release. Use the documented JDK and source.")
 
         date = "--date=2020-01-01T00:00:00Z"
         sources = work / "sources"
@@ -46,7 +46,7 @@ def main():
         if hashlib.sha256(source.read_bytes()).hexdigest() != (
             "097da1d538e9259fc6799634f40f11b01b115f00545f504054f39834f95b81cf"
         ):
-            raise SystemExit("Java source differs from the v0.6.1 release.")
+            raise SystemExit("Java source differs from the v0.6.2 release.")
         shutil.copyfile(source, sources / package / "Classifier.java")
         for resource in ("bootstrap.sh", "install.ps1"):
             shutil.copyfile(root / "app" / resource, sources / package / resource)

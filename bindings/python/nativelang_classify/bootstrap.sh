@@ -21,14 +21,14 @@ if [ "${NATIVELANG_CLASSIFY_SERVICE:-}" = 1 ]; then
     fi
     export NATIVELANG_CLASSIFY_MODEL="$service_model"
     case "$(uname -s)/$(uname -m)" in
-        Darwin/arm64) target=darwin-arm64; sha=bf457d9f60e73046264befc73410bd06bfb9c5bc0e79460c0c9378396066e4f4 ;;
-        Darwin/x86_64) target=darwin-amd64; sha=3c1f5b77fa96480dfbb09260da95d65fdc6b12607815dd27c1d21cf31f4675c9 ;;
-        Linux/aarch64|Linux/arm64) target=linux-arm64; sha=37e059fbcd20b91cd300e976fb59c5a4f5045418b4ec7efbf9d48ac04c7314e2 ;;
-        Linux/x86_64) target=linux-amd64; sha=8831887d3cec25bb2e2f04da32dacbe0025b0906ad92950b5b571ab402223224 ;;
+        Darwin/arm64) target=darwin-arm64; sha=0279c56761cb6ff67ae7d9349369940767c0540e38155d627036093b125f871e ;;
+        Darwin/x86_64) target=darwin-amd64; sha=57b6a4f167d24028e2c8cf6a2339c55bc02411b45cc85aa2d0c14b01455048c1 ;;
+        Linux/aarch64|Linux/arm64) target=linux-arm64; sha=7ac895b4d451cdfc2396341425771dfd7f0d6a77714e8c74c674137d28680ffb ;;
+        Linux/x86_64) target=linux-amd64; sha=a0edfe2237f7d3394a43838f20552950c3067a6a5b5e87168c936aecde40f9c4 ;;
         *) echo 'Unsupported Classify service platform' >&2; exit 1 ;;
     esac
     umask 077
-    bin="${HOME:?}/.nativelang/classify/bin/service-v1.2.1"
+    bin="${HOME:?}/.nativelang/classify/bin/service-v1.2.2"
     cli="$bin/classify"
     mkdir -p "$bin"
     # The executable is replaced atomically. Concurrent installs verify the same bytes.
@@ -36,7 +36,7 @@ if [ "${NATIVELANG_CLASSIFY_SERVICE:-}" = 1 ]; then
         tmp=$(mktemp -d "$bin/.install.XXXXXXXX")
         trap 'rm -rf "$tmp"' EXIT
         curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o "$tmp/sdk.tgz" \
-          "https://github.com/nativelang/classify/releases/download/service-v1.2.1/classify-service-$target.tar.gz"
+          "https://github.com/nativelang/classify/releases/download/service-v1.2.2/classify-service-$target.tar.gz"
         case "$target" in darwin-*) digest="shasum -a 256" ;; *) digest=sha256sum ;; esac
         (cd "$tmp" && printf '%s  sdk.tgz\n' "$sha" | $digest -c - >&2)
         tar -xzf "$tmp/sdk.tgz" -C "$tmp"
@@ -46,7 +46,7 @@ if [ "${NATIVELANG_CLASSIFY_SERVICE:-}" = 1 ]; then
         printf '%s\n' "$sha" > "$tmp/version"
         # Keep the documented control command while clients execute their pinned helper.
         # Older packages can independently replace their original control command.
-        ln -s "service-v1.2.1/classify" "$bin/../classify" 2>/dev/null || [ -e "$bin/../classify" ]
+        ln -s "service-v1.2.2/classify" "$bin/../classify" 2>/dev/null || [ -e "$bin/../classify" ]
         mv "$tmp/version" "$bin/service.version"
         rm -rf "$tmp"
         trap - EXIT
@@ -71,7 +71,7 @@ if [ "$availability" = preview ]; then
     exec "${HOME:?}/.nativelang/classify/preview/bin/classify-service" "$@"
 fi
 export NATIVELANG_CLASSIFY_MODEL="$service_model"
-exec "${HOME:?}/.nativelang/classify/bin/service-v1.2.1/classify" "$@"
+exec "${HOME:?}/.nativelang/classify/bin/service-v1.2.2/classify" "$@"
 CLASSIFY_CONTROL
     if ! cmp -s "$control" "$bin/../classify-service"; then
         chmod 700 "$control"
@@ -106,9 +106,9 @@ platform,target,version,model,tag,parts,sha256,acceleration
 Darwin/arm64,aarch64-apple-darwin,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,3661242fcc6346fcfef41112419d494f54a8f3196c773c633aa92db5eb616e24,
 Darwin/x86_64,x86_64-apple-darwin,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,806cc4cecf95f347fb313df4f61ce0e386f613b8b050ef5c7af47115055c53e3,
 Linux/aarch64,aarch64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,2daf0fde2c1a663c31e9913b0563070087d6bc8e3a02e2bb3cd0bf3295c9894a,
-Linux/x86_64,x86_64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,f245e326547df8a090ea6a2d551c0658409346451f764528b6f837dd391d74c5,
-Windows/ARM64,aarch64-pc-windows-msvc,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,3f3b25593f23a010aa7731abd87880e89a445076c8490171d6892b21dbac72c4,
-Windows/AMD64,x86_64-pc-windows-msvc,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,930dac41bdca43ebb9e1cd70d8ea0c4f79da71ada2e9b1dc1a5c38cb8c53e566,
+Linux/x86_64,x86_64-unknown-linux-gnu,0.1.3,compact-r3,v0.1.3-dm-classify-compact-r3,1,a57e574308d9aaf437a904476a7aa652ee21732de51bdd08b7dc8fa27ad5ec4a,
+Windows/ARM64,aarch64-pc-windows-msvc,0.1.3,compact-r3,v0.1.3-dm-classify-compact-r3,1,635b798d739671c6589cfd96d596a4ad848605ac071e916ac0d0b92edcb98fdd,
+Windows/AMD64,x86_64-pc-windows-msvc,0.1.3,compact-r3,v0.1.3-dm-classify-compact-r3,1,7e354e7c034bfdf49b9c256e55f3d0e5172912f911c735612f2366ac43c4ef7d,
 Darwin/arm64,aarch64-apple-darwin,0.1.1,standard-r1,v0.1.1-dm-classify-standard-r1,2,170756ee2d5ba4706e974db4c7d9c76958fcc754d5d10951a0da65d0a68241a4,
 Darwin/arm64,aarch64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,3eedbb8f729369754ace0d6daa83aea26d322723d0d499956c011b320701ba88,cpu
 Darwin/x86_64,x86_64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,998aee9d4eb1d895222185243a0e0c6e9381c1b99f22dee74baf67dccc40d95c,
