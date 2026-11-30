@@ -55,10 +55,11 @@ type status struct {
 type service struct {
 	dir       string
 	modelName string
+	metal     bool
 }
 
 // Keep the existing Compact registration discoverable by earlier clients.
-func modelService(home, name string) (service, error) {
+func modelService(home, name string, metal bool) (service, error) {
 	entry, err := selectedModel(name)
 	if err != nil {
 		return service{}, err
@@ -71,10 +72,17 @@ func modelService(home, name string) (service, error) {
 	if key == "compact" {
 		dir = "service"
 	}
-	return service{filepath.Join(home, ".nativelang", "classify", dir), key}, nil
+	metal = metal && key == "standard"
+	if metal {
+		dir += "-metal"
+	}
+	return service{dir: filepath.Join(home, ".nativelang", "classify", dir), modelName: key, metal: metal}, nil
 }
 
 func (s service) daemonCommand() string {
+	if s.metal {
+		return "daemon-standard-metal"
+	}
 	if s.modelName == "compact" {
 		return "daemon"
 	}
@@ -144,7 +152,11 @@ func (s service) native(ctx context.Context) (string, error) {
 		return "", err
 	}
 	defer diagnostics.Close()
-	cmd.Env = append(os.Environ(), "NATIVELANG_CLASSIFY_MODEL="+s.modelName)
+	acceleration := "cpu"
+	if s.metal {
+		acceleration = "metal"
+	}
+	cmd.Env = append(os.Environ(), "NATIVELANG_CLASSIFY_MODEL="+s.modelName, "NATIVELANG_CLASSIFY_ACCELERATION="+acceleration)
 	cmd.Stderr = diagnostics
 	b, e := cmd.Output()
 	return strings.TrimSpace(string(b)), e
@@ -216,14 +228,18 @@ func run(args []string) error {
 		return e
 	}
 	name := os.Getenv("NATIVELANG_CLASSIFY_MODEL")
+	metal := runtime.GOOS == "darwin" && runtime.GOARCH == "arm64" && os.Getenv("NATIVELANG_CLASSIFY_ACCELERATION") != "cpu"
 	daemon := len(args) == 2 && (args[0] == "daemon" || strings.HasPrefix(args[0], "daemon-"))
 	if daemon {
+		metal = args[0] == "daemon-standard-metal"
 		name = "compact"
-		if args[0] != "daemon" {
+		if metal {
+			name = "standard"
+		} else if args[0] != "daemon" {
 			name = strings.TrimPrefix(args[0], "daemon-")
 		}
 	}
-	s, e := modelService(home, name)
+	s, e := modelService(home, name, metal)
 	if e != nil {
 		return e
 	}

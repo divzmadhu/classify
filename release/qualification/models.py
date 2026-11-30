@@ -15,7 +15,11 @@ MANIFESTS = {
     "v0.1.0-dm-classify-compact-r3-desktop": "57a2cc107c059f7809b4497e5c40fbf9f5a6be76ad4402c268043a9de5fc08ee",
     STANDARD: "256d64d3f8a62fb103ce9ed59eda419fb4284f2ef53281a550ee2d2de5a43d05",
 }
-STANDARD_INDEX = "01430ddd1a9ba0d319e561c95be4dfbe978b3f27686b6fd5b67acd091e59bf67"
+APPLE_STANDARD = "v0.1.1-dm-classify-standard-r1"
+STANDARD_INDEXES = {
+    APPLE_STANDARD: "f1d0cbf54d94e0a6809633776e6f397ac3afb26d2bd68dc047065e1318ea3b66",
+    STANDARD: "01430ddd1a9ba0d319e561c95be4dfbe978b3f27686b6fd5b67acd091e59bf67",
+}
 
 
 def sha256(path):
@@ -49,14 +53,19 @@ def platform_key():
 def stage(release, work, model):
     with (release / "app/releases.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["platform"] == platform_key()]
+    acceleration = os.environ.get("NATIVELANG_CLASSIFY_ACCELERATION")
+    selected = [r for r in rows if r.get("acceleration") == acceleration and r["model"].split("-")[0] == model]
+    rows = selected or [r for r in rows if not r.get("acceleration")]
     if not rows:
         raise ValueError(f"No model download for {platform_key()}")
     # Older package releases know only Compact and require the isolated cache override.
     row = next((r for r in rows if r["model"].split("-")[0] == model), rows[0])
     target = row["target"]
-    tag = row["tag"] if model == "compact" else STANDARD
+    tag = row["tag"] if row["model"].split("-")[0] == model else STANDARD
+    # The Standard Apple bundle uses the exact native library already shipped for Compact.
+    runtime_tag = "v0.1.2-dm-classify-compact-r3" if tag == APPLE_STANDARD else tag
     manifest = work / "manifest.json"
-    download(f"{BASE}/{tag}/manifest.json", manifest, MANIFESTS[tag])
+    download(f"{BASE}/{runtime_tag}/manifest.json", manifest, MANIFESTS[runtime_tag])
     sdk = json.loads(manifest.read_text())["targets"][target]["runtime"]
     archive = work / sdk["name"]
     download(sdk["url"], archive, sdk["sha256"])
@@ -70,10 +79,12 @@ def stage(release, work, model):
         download(f"{BASE}/{tag}/{name}", archive, digest)
     else:
         index = work / "downloads.json"
-        download(f"{BASE}/{tag}-manual/downloads.json", index, STANDARD_INDEX)
+        download(f"{BASE}/{tag}-manual/downloads.json", index, STANDARD_INDEXES[tag])
         name = f"classify-server-{tag[1:]}-{target}{suffix}"
         entry = next(a for a in json.loads(index.read_text())["archives"] if a["name"] == name)
         digest = entry["sha256"]
+        if row["tag"] == tag and row["sha256"] != digest:
+            raise ValueError(f"Release pin differs from the multipart index for {name}")
         archive = work / name
         with archive.open("wb") as joined:
             for part in entry["parts"]:
