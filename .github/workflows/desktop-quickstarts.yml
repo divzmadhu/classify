@@ -38,6 +38,11 @@ jobs:
           $feed = Join-Path $env:RUNNER_TEMP 'nuget-feed'
           dotnet pack bindings/csharp/NativeLang.Classify.csproj --output $feed
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # The published example can still pin the preceding release during qualification.
+          $version = dotnet msbuild bindings/csharp/NativeLang.Classify.csproj -getProperty:PackageVersion
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet add examples/csharp/Sentiment.csproj package NativeLang.Classify --version $version --no-restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dotnet restore examples/csharp/Sentiment.csproj --source $feed --packages "$env:RUNNER_TEMP/nuget-packages"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dotnet build examples/csharp/Sentiment.csproj --no-restore
