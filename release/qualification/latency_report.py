@@ -125,7 +125,7 @@ def aggregate(source, output):
     csv_table(output/"windows-linux.csv", pairs)
     (output/"samples.json").write_text(json.dumps(reports, indent=2)+"\n")
     lines = ["# Warm request latency", "",
-             f"Measured SDK {reports[0]['version']}. Times below are median warm milliseconds per request.",
+             f"Find your model, then your processor and programming language. Each time is the median number of milliseconds that Classify {reports[0]['version']} took to answer one request with the model already loaded.", "",
              "Each row compares models and clients on one selected allocation for its input length. Windows and Linux use the same processor model, VM size and CPU count within each architecture. Three-sample batches report a median and range. Twenty-sample batches also report p95 in the CSV.",
              "", "[Windows vs Linux by processor](windows-linux.csv) · [Every language and its ratio to bare C](latency.csv) · [Raw timings, hardware and artifact hashes](samples.json)",
              "", "| Platform | Processor | vCPUs | VM size |", "| --- | --- | ---: | --- |"]

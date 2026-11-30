@@ -1,10 +1,6 @@
 # Classify API
 
-Give Classify some text and 1–16 categories. Use the simple call for a category name, or the detailed call for the decision and a score for every category.
-
-Select a local model with `NATIVELANG_CLASSIFY_MODEL` in any language package. C takes a model profile path. HTTP clients use the model loaded by their server. [Model IDs and aliases](service.md#model-ids-and-aliases)
-
-[Try a larger language model](service.md#try-the-larger-model) with the same classification calls. To update an existing installation, see [Upgrade Classify](upgrade.md).
+Pass some text and 1–16 categories to Classify. The simple call returns the category that fits, or an empty result if none fits. Use the detailed call when your app needs a score for each category or a way to decide which messages need a person’s attention.
 
 ## Choose categories
 
@@ -16,6 +12,8 @@ The example classifies “Tracking says delivered this morning, but my doorstep 
 
 <details name="delivery-example" open>
 <summary>Python</summary>
+
+<a id="example-python"></a>
 
 ```python
 from nativelang_classify import classify_detailed
@@ -55,6 +53,8 @@ print("no match", result.unknown_probability)
 <details name="delivery-example">
 <summary>JavaScript</summary>
 
+<a id="example-javascript"></a>
+
 ```javascript
 import { classifyDetailed } from "@nativelang/classify";
 
@@ -93,6 +93,8 @@ console.log("no match", result.unknownProbability);
 
 <details name="delivery-example">
 <summary>TypeScript</summary>
+
+<a id="example-typescript"></a>
 
 ```typescript
 import { classifyDetailed } from "@nativelang/classify";
@@ -134,6 +136,8 @@ console.log("no match", result.unknownProbability);
 <details name="delivery-example">
 <summary>Java</summary>
 
+<a id="example-java"></a>
+
 ```java
 import io.nativelang.classify.Classifier;
 import io.nativelang.classify.Classifier.Category;
@@ -168,6 +172,8 @@ public class Delivery {
 <details name="delivery-example">
 <summary>C#</summary>
 
+<a id="example-csharp"></a>
+
 ```csharp
 using System;
 using NativeLang.Classify;
@@ -197,6 +203,8 @@ Console.WriteLine($"no match {result.UnknownProbability}");
 
 <details name="delivery-example">
 <summary>Go</summary>
+
+<a id="example-go"></a>
 
 ```go
 package main
@@ -244,6 +252,8 @@ func main() {
 <details name="delivery-example">
 <summary>Rust</summary>
 
+<a id="example-rust"></a>
+
 ```rust
 use classify::{classify_detailed, Category};
 
@@ -285,6 +295,8 @@ fn main() -> std::io::Result<()> {
 
 <details name="delivery-example">
 <summary>C</summary>
+
+<a id="example-c"></a>
 
 [Download the C SDK and model for your computer](../examples/c/BUILD.md). Pass the path to the extracted `profile.json` when running the program.
 
@@ -342,6 +354,8 @@ int main(int argc, char **argv) {
 <details name="delivery-example">
 <summary>HTTP</summary>
 
+<a id="example-http"></a>
+
 Send this JSON to `POST /v1/classify`. [Start the server](../examples/api/).
 
 ```json
@@ -376,24 +390,11 @@ The response contains `"category": "marked_delivered"`. [HTTP API](api/http.md)
 
 </details>
 
-## Request fields
-
-| Field | What to pass |
-| --- | --- |
-| `text` | A nonblank string containing the text you want to classify. |
-| `categories` | A list of 1–16 categories with unique, case-sensitive IDs. A string supplies both the ID and the description. |
-| `categories[].id` | For a category object, the nonblank string your app receives on a match. |
-| `categories[].description` | For a category object, a required nonblank string explaining what belongs here. |
-| `categories[].examples` | Optional list of nonblank strings. Each is an example of text **belonging to this category**. |
-| `settings` | Optional object for HTTP and C requests. See [how to request scores](#get-a-score-for-every-category). |
-
-All six language packages accept descriptions and examples in their detailed call. Each language example links to its API reference. If a JSON request contains an unrecognized field or invalid value, Classify returns an error. [HTTP response codes](api/http.md#response-codes)
-
 ## Get a score for every category
 
 Use scores when your app needs to show possible choices, for example when a support ticket needs a person to pick the right queue. The [delivery example](#choose-categories) shows how to read each score in your language.
 
-All six packages return the decision (`status`, `category`, `score`), a map of every category ID to its probability, and the remaining probability for no match. The map is available even when `status` is `unknown`. The selected category’s score is empty in that case. Look up scores by ID.
+A score runs from 0 to 1. A higher score means the model favors that category more strongly for this text. Look up each score by category ID. The detailed call also gives a score for “none of these.” If Classify declines to pick a category, you can still read all the scores.
 
 In C, use [the detailed call](api/c.md#get-scores-and-use-examples) to read scores directly from the result. For a JSON request, set `settings.maxAlternatives` to the **number of categories you sent**. On a match, the winner’s score is in `score` and every other score is in `alternatives`. On an unknown result, all the category scores are in `alternatives`.
 
@@ -427,6 +428,19 @@ Example HTTP response (scores rounded):
 
 </details>
 
+## Request fields
+
+| Field | What to pass |
+| --- | --- |
+| `text` | A nonblank string containing the text you want to classify. |
+| `categories` | A list of 1–16 categories with unique, case-sensitive IDs. A string supplies both the ID and the description. |
+| `categories[].id` | For a category object, the nonblank string your app receives on a match. |
+| `categories[].description` | For a category object, a required nonblank string explaining what belongs here. |
+| `categories[].examples` | Optional list of nonblank strings. Each is an example of text **belonging to this category**. |
+| `settings` | Optional object for HTTP and C requests. See [how to request scores](#get-a-score-for-every-category). |
+
+For HTTP or the C JSON function, an unrecognized field or an invalid value produces an error. [HTTP response codes](api/http.md#response-codes)
+
 ## Read a JSON result
 
 | Field | Meaning |
@@ -437,7 +451,7 @@ Example HTTP response (scores rounded):
 | `alternatives` | Present when `maxAlternatives` is positive. Each entry has a `category` ID and a `score`. Entries are sorted from highest score to lowest. |
 | `source` | `self_hosted` for the HTTP server or `local` for the C library. |
 
-The model also scores the possibility that none of the supplied categories fits. That’s why the scores for your categories can add up to less than 1. A score measures the model’s preference for this request. For example, a score of 0.9 by itself doesn’t establish 90% accuracy on your tickets.
+The model also scores the possibility that none of the supplied categories fits. That’s why the scores for your categories can add up to less than 1. For example, a score of 0.9 means the model strongly favors that category. To find out how often that choice is correct on your tickets, check its answers against tickets your team has already labeled.
 
 ## Control when Classify returns a match
 

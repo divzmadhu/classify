@@ -1,4 +1,4 @@
-# Sentiment analysis in Java
+# Classify a review in Java
 
 Add Classify under `<dependencies>` in your Maven `pom.xml`.
 
@@ -25,6 +25,6 @@ public class Sentiment {
 }
 ```
 
-[Use example reviews and get a score for every category](src/main/java/Sentiment.java)
+[Give each category two example reviews and read its score](src/main/java/Sentiment.java)
 
-[Try a larger language model or speed up startup between runs](../../docs/service.md).
+If your script runs often, [keep the model ready between runs](../../docs/service.md#keep-the-model-ready-between-runs).

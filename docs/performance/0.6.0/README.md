@@ -1,6 +1,7 @@
 # Warm request latency
 
-Measured SDK 0.6.0. Times below are median warm milliseconds per request.
+Find your model, then your processor and programming language. Each time is the median number of milliseconds that Classify 0.6.0 took to answer one request with the model already loaded.
+
 Each row compares models and clients on one selected allocation for its input length. Windows and Linux use the same processor model, VM size and CPU count within each architecture. Three-sample batches report a median and range. Twenty-sample batches also report p95 in the CSV.
 
 [Windows vs Linux by processor](windows-linux.csv) · [Every language and its ratio to bare C](latency.csv) · [Raw timings, hardware and artifact hashes](samples.json)
@@ -172,7 +173,5 @@ Each row compares models and clients on one selected allocation for its input le
 | Windows/ARM64 | java | 14206.11 | 29073.99 |
 | Windows/ARM64 | csharp | 14294.98 | 29217.89 |
 | Windows/ARM64 | c | 14294.24 | 29025.11 |
-
-[Six-platform run](https://github.com/nativelang/classify-core/actions/runs/46318065231) · [Length-specific x64 continuation](https://github.com/nativelang/classify-core/actions/runs/46323598919)
 
 [Additional twenty-sample x64 measurements for Tiny and Compact](x64-20-samples/README.md)

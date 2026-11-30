@@ -1,12 +1,12 @@
 # Manual downloads and checksums
 
-The language packages and the [HTTP server installer](self-hosting/README.md) download the model automatically. Use this page when downloading files yourself, for example to [build a C app](examples/c/BUILD.md).
+If you use a language package, it downloads the files it needs. Use the tables here to download a model yourself or check that a file arrived intact. For a C project, [build the example with the kit for your computer](examples/c/BUILD.md).
 
 <a id="free-downloads"></a>
 
 ## Choose a model
 
-The default model is **1.5B Q8_0 r3** (Compact, about 1.6 GB). The larger model is **4B Q4_K_M r1** (Standard, about 2.5 GB). [Exact selectors and aliases](docs/service.md#model-ids-and-aliases). With a language package, [select Standard](docs/service.md) to download it automatically on first use. For a C app you need the model ZIP and the matching C library for your computer.
+Choose Compact (about 1.6 GB) for the small language model that Classify uses by default. Choose Standard (about 2.5 GB) to try a larger model. A C app needs one model ZIP and a C library for its processor. Compare the SHA-256 checksum of your downloaded file with the value in the table.
 
 | Model ZIP (single file) | Exact model ID | Bytes | SHA-256 |
 | --- | --- | ---: | --- |

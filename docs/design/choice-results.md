@@ -1,10 +1,10 @@
 # Decision-model interoperability
 
-The [detailed classification call](../API.md#get-a-score-for-every-category) returns one decision and scores for every category.
+If your app combines results from several classifiers, it needs the same meaning for a score across APIs. Classify scores each category and one extra possibility, “none of these.” Keep that last score when translating a result. [Read the detailed result in your language](../API.md#get-a-score-for-every-category).
 
 ## Detailed result
 
-Python exposes `classify_detailed(text, categories, *, min_score=None)`. Each package has an equivalent call with its own result type. The packages ask the runtime for all alternatives and collect them by ID. The remaining probability, rounded to zero at the lower bound, belongs to the no-match option. HTTP and C expose the winner and ranked alternatives directly.
+Python exposes `classify_detailed(text, categories, *, min_score=None)`. Each package has an equivalent call with its own result type. The packages ask the runtime for all alternatives and collect them by ID. The remaining probability, rounded to zero at the lower bound, belongs to the no-match option. HTTP and the C JSON function expose the winner and ranked alternatives. The typed C function returns the scores in input order.
 
 For example, a JavaScript result can contain these values (illustrative).
 

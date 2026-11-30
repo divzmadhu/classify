@@ -7,15 +7,13 @@ git clone https://github.com/nativelang/classify.git
 cd classify
 ```
 
-Download [the 1.5B Q8_0 language model (Compact)][compact], into this folder. From the table below, download the C development kit (SDK) for your processor. It contains the header and library your program needs.
+Save [the Compact model ZIP][compact] in the cloned folder. Compact is the small language model used by default. The model reads the text you pass to the C library. From the table below, download the C development kit (SDK) for your processor. It contains the header and library your program needs.
 
 | Computer | ARM64 | x64 |
 | --- | --- | --- |
 | macOS 15+ | [Apple Silicon][mac-arm] | [Intel][mac-x64] |
 | Linux | [ARM64 SDK][linux-arm] | [x64 SDK][linux-x64] |
 | Windows | [ARM64 SDK][win-arm] | [x64 SDK][win-x64] |
-
-To try the 4B Q4_K_M model (Standard), use its ZIP file in the extraction command below. Both models include the `profile.json` file the example opens. [Model downloads](../../RELEASES.md#choose-a-model)
 
 [Download checksums](../../RELEASES.md#find-the-c-library-for-your-computer)
 
@@ -79,6 +77,8 @@ Keep all SDK DLLs next to the executable so Windows can load it when the program
 </details>
 
 The first output line is `negative`, followed by the scores for positive, negative, neutral and no match.
+
+To try Standard, a larger language model, substitute its ZIP in the extraction command for your system. Both models include the `profile.json` the example opens. [Model downloads](../../RELEASES.md#choose-a-model).
 
 [linux-arm]: https://github.com/nativelang/classify-artifacts/releases/download/c-sdk-v0.2.1/classify-c-sdk-0.2.1-aarch64-unknown-linux-gnu.tar.gz
 [linux-x64]: https://github.com/nativelang/classify-artifacts/releases/download/c-sdk-v0.2.1/classify-c-sdk-0.2.1-x86_64-unknown-linux-gnu.tar.gz

@@ -1,15 +1,13 @@
 # Local API with curl
 
-Send a movie review to a server running on your computer and read its category from the response.
+Send a review to Classify over HTTP when you want to use it from a program that can send web requests. Here you’ll use curl to read the answer from a server on your own computer.
 
 ## 1. Start the server
 
-Run the installer in an empty folder. By default it downloads the server with the 1.5B Q8_0 language model (Compact, about 1.6 GB). To try the 4B Q4_K_M model (Standard, about 2.5 GB), select it before installing.
+Run the installer in an empty folder. It downloads the server and Compact, the small language model (about 1.6 GB), the first time.
 
 <details name="platform-1" open>
 <summary>macOS or Linux</summary>
-
-For Standard, run `export NATIVELANG_CLASSIFY_MODEL=standard` first.
 
 ```sh
 curl -fLO https://raw.githubusercontent.com/nativelang/classify/d2dae2277a16470ccbf04547f796f445359e2f89/self-hosting/install.sh && sh install.sh
@@ -20,8 +18,6 @@ curl -fLO https://raw.githubusercontent.com/nativelang/classify/d2dae2277a16470c
 
 <details name="platform-1">
 <summary>Windows (PowerShell)</summary>
-
-Open PowerShell. For Standard, run `$env:NATIVELANG_CLASSIFY_MODEL = 'standard'` first.
 
 ```powershell
 curl.exe -fLO https://raw.githubusercontent.com/nativelang/classify/de487928c4b785852ab7820a5a0b111738350700/self-hosting/install.cmd
@@ -79,3 +75,5 @@ The server returns JSON. The category is `negative`. Its score can vary.
 Press **Ctrl+C** in the first terminal. To use it again, run the start command. The model stays on disk.
 
 [Send category descriptions and examples, get scores, and handle errors](../../docs/api/http.md)
+
+To try Standard, a larger language model (about 2.5 GB), set `NATIVELANG_CLASSIFY_MODEL=standard` before running the installer in a fresh folder. [How to set the variable on your operating system](../../docs/service.md#try-the-larger-model).

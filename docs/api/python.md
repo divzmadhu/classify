@@ -8,6 +8,8 @@ An invalid classification request raises `ValueError`. A failure while classifyi
 
 ## Category descriptions and scores
 
-`classify_detailed(text, categories, *, min_score=None)` returns a `Classification`. Read `result.category`, `result.score`, `result.status`, `result.probabilities[id]` and `result.unknown_probability`. See [how the scores work](../API.md#get-a-score-for-every-category).
+`classify_detailed(text, categories, *, min_score=None)` returns a `Classification`. Pass `min_score` to set the lowest score your app will accept.
+
+Use `result.category` for the decision and `result.score` for the winning score. When `result.status` is `unknown`, there is no winner. You can still read every category’s score from `result.probabilities[id]` and the score for “none of these” from `result.unknown_probability`. See the delivery example in [Python](../API.md#example-python).
 
 [Install and try the Python example](../../examples/python/) · [Upgrade the package](../upgrade.md#upgrade-py)

@@ -1,12 +1,10 @@
 # Run Classify as an HTTP server
 
-Use this server when your app sends HTTP requests to Classify. If you already call Classify through a language package and want faster startup between runs, [enable the background service](../docs/service.md).
-
-From a review checkout, set `NATIVELANG_CLASSIFY_MODEL` to a public exact ID and run the checkout’s `self-hosting/install.sh` or `self-hosting/install.cmd` from an empty directory. [Model IDs and aliases](../docs/service.md#model-ids-and-aliases)
+If your app can send an HTTP request, it can classify text using a server on your computer. Send the text and categories as JSON and read the category from the response.
 
 ## Install and start
 
-[Start the server, send a request with curl, and stop it](../examples/api/). The example includes Windows instructions.
+[Start the server, send a request with curl, and stop it](../examples/api/). If you already call the library and want quicker startup, [let it start the background service for you](../docs/service.md#keep-the-model-ready-between-runs).
 
 ## Use a different port
 

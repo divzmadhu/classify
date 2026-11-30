@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-Classify helps your code understand text by sorting it into categories you define. It’s free and runs on your computer, so your text stays there.
+Classify lets your app act on what someone wrote. Give it a string and the categories you care about, such as positive, negative and neutral. It returns the category that fits. Classify is free and runs on your computer, so your text stays there.
 
 <a id="examples"></a>
 <a id="try-it-in-your-language"></a>
@@ -30,8 +30,7 @@ print(classify("This is a terrible movie", categories))
 
 ## Developer guides
 
-- [Define your categories](docs/API.md) with examples, read the score for each category, and set a minimum score for a match.
-- On your first call, the package downloads the 1.5B Q8_0 model (Compact). You can [try the 4B Q4_K_M model (Standard)](docs/service.md#try-the-larger-model) with the same code.
-- Loading a model can take several seconds each time your script starts. [Keep the model in memory between runs](docs/service.md#keep-the-model-ready-between-runs) for faster startup.
-- [Compare request latency](docs/performance/README.md) by processor, operating system and language.
-- [Check the requirements for your operating system, processor, and language](docs/platforms.md).
+- [Show Classify what belongs in each category](docs/API.md#choose-categories) with a few examples. You can also read each category’s score and decide when your app should accept a match.
+- The first call downloads Compact, the small language model that reads your text. To see how a larger model handles your categories, [try Standard](docs/service.md#try-the-larger-model) with the same code.
+- If your script runs often, [keep the model in memory between runs](docs/service.md#keep-the-model-ready-between-runs) to save several seconds on startup.
+- [Check whether Classify runs on your computer](docs/platforms.md) or [see how long a request takes](docs/performance/README.md).

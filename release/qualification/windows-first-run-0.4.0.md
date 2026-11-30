@@ -1,5 +1,7 @@
 # Windows first-run failure in Classify 0.4.0
 
+If you use 0.4.0 and your first call fails after the download, [upgrade your language package](../../docs/upgrade.md). Later releases include the Windows installer fix.
+
 A developer restored NativeLang.Classify from NuGet, built the C# sentiment example, and launched it from a VS Code PowerShell terminal. The first call downloaded the model and then threw a generic installation exception.
 
 ## What failed

@@ -6,6 +6,8 @@ Pass the text followed by the category names. The method returns the selected na
 
 ## Category descriptions and scores
 
-`model.ClassifyDetailed(text, categories, minScore)` accepts an `IReadOnlyList<Category>`. Construct each category with its ID, description and sample strings. The threshold is optional. Read `Status`, `Category`, `Score`, `Probabilities[id]` and `UnknownProbability` from the result. See [how the scores work](../API.md#get-a-score-for-every-category).
+`model.ClassifyDetailed(text, categories, minScore)` accepts an `IReadOnlyList<Category>`. Construct each category with its ID, description and sample strings. Omit the minimum score to use the model’s default.
+
+Use `Category` for the decision and `Score` for the winning score. When `Status` is `unknown`, there is no winner. You can still read every category’s score from `Probabilities[id]` and the score for “none of these” from `UnknownProbability`. See the delivery example in [C#](../API.md#example-csharp).
 
 [Install and try the C# example](../../examples/csharp/) · [Upgrade the package](../upgrade.md#upgrade-cs)

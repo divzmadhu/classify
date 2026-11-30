@@ -6,6 +6,8 @@ Pass the text followed by the category names. The method returns the selected na
 
 ## Category descriptions and scores
 
-`model.classifyDetailed(text, categories, minScore)` accepts a `List<Classifier.Category>`. Construct a category with its ID, description and a list of sample strings. Omit the threshold argument to use the model default. The result record exposes `status()`, `category()`, `score()`, `probabilities()` and `unknownProbability()`. See [how the scores work](../API.md#get-a-score-for-every-category).
+`model.classifyDetailed(text, categories, minScore)` accepts a `List<Classifier.Category>`. Construct a category with its ID, description and a list of sample strings. Omit the threshold argument to use the model default.
+
+The result record exposes the scores by category ID. Use `category()` for the decision and `score()` for the winning score. When `status()` is `unknown`, there is no winner. You can still read every category’s score from `probabilities().get(id)` and the score for “none of these” from `unknownProbability()`. See the delivery example in [Java](../API.md#example-java).
 
 [Install and try the Java example](../../examples/java/) · [Upgrade the package](../upgrade.md#upgrade-java)

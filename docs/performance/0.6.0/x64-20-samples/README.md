@@ -1,6 +1,6 @@
 # Twenty-sample x64 measurements
 
-Linux and Windows used AMD EPYC 9V74 processors on two-vCPU Standard_D2ads_v6 VMs. Each OS ran the same eight clients on the same allocation. The table shows median warm milliseconds per request. [All eight languages, p95s and ratios](windows-linux.csv) · [Individual observations and CPU records](samples.json)
+Linux and Windows used AMD EPYC 9V74 processors on two-vCPU Standard_D2ads_v6 VMs. Each OS ran the same eight clients on the same allocation. Read across a row to compare how long the same request took with the model already loaded. Times are in milliseconds. A Windows / Linux value of 1 means the two median times were equal. [All eight languages, p95s and ratios](windows-linux.csv) · [Individual observations and CPU records](samples.json)
 
 | Model | Client | Characters | Linux median (ms) | Windows median (ms) | Windows / Linux |
 | --- | --- | ---: | ---: | ---: | ---: |

@@ -1,10 +1,10 @@
 # Local API reference
 
-`POST /v1/classify` accepts a JSON object with `text`, `categories` and optional `settings`. It returns a JSON classification result. [Start the server and send your first request with curl](../../examples/api/).
+`POST /v1/classify` accepts a JSON object with `text`, `categories` and optional `settings`. Read `category` in the JSON response to find the match. [Start the server and send your first request with curl](../../examples/api/).
 
 ## Get scores for every category
 
-To try descriptions, two example reviews per category, a minimum score and all category scores, download [sentiment.json](../../examples/api/sentiment.json). Open a terminal in the download folder.
+With the server running, download [sentiment.json](https://raw.githubusercontent.com/nativelang/classify/main/examples/api/sentiment.json) into your working folder. The file gives each category two example reviews and asks for the scores of all three categories.
 
 <details name="platform-1" open>
 <summary>macOS or Linux</summary>
