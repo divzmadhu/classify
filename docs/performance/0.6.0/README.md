@@ -1,6 +1,6 @@
 # Classify 0.6.0 request latency
 
-192 of 288 primary measurements have complete samples. Times below are median warm milliseconds per request. The separate 20-sample x86 study covers Tiny and Compact on both operating systems.
+192 of 288 primary measurements have complete samples. Times below are median warm milliseconds per request. Including the separate 20-sample x86 study, 224 distinct combinations have measured results. The study covers Tiny and Compact on both operating systems.
 
 [Matched Windows/Linux medians and ratios](windows-linux.csv) · [All eight clients and observed ranges](latency.csv) · [Raw samples and hardware](samples.json) · [Additional paired x86 results](x64-20-samples/README.md) · [Method](../README.md)
 
