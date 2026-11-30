@@ -2,7 +2,7 @@
 
 192 of 288 primary measurements have complete samples. Times below are median warm milliseconds per request. The separate 20-sample x86 study covers Tiny and Compact on both operating systems.
 
-[All eight clients and observed ranges](latency.csv) · [Raw samples and hardware](samples.json) · [Additional paired x86 results](x64-20-samples/README.md) · [Method](../README.md)
+[Matched Windows/Linux medians and ratios](windows-linux.csv) · [All eight clients and observed ranges](latency.csv) · [Raw samples and hardware](samples.json) · [Additional paired x86 results](x64-20-samples/README.md) · [Method](../README.md)
 
 | Platform | Model | Characters | Samples | Bare C (ms) | Python (ms) | Go (ms) | Rust (ms) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
