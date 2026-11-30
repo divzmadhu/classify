@@ -24,7 +24,7 @@ jobs:
       - name: Run the published build instructions
         shell: python {0}
         run: |
-          import hashlib, os, re, subprocess
+          import hashlib, os, re, subprocess, time
           from pathlib import Path
           guide = Path("examples/c/BUILD.md").read_text(encoding="utf-8")
           urls = dict(re.findall(r"^\[([\w-]+)\]: (https://\S+)$", guide, re.M))
@@ -32,10 +32,17 @@ jobs:
           platform = {"Windows": "win", "Linux": "linux", "macOS": "mac"}[system]
           arch = "arm" if os.environ["RUNNER_ARCH"] == "ARM64" else "x64"
           sdk = urls[f"{platform}-{arch}"]
-          def download(url):
+          def download(url, mirror=None):
               path = Path(url.rsplit("/", 1)[1])
-              subprocess.run(["curl", "-fsSL", "--retry", "3", "-o", path, url], check=True)
-              return path
+              command = ["curl", "-fsSL", "--connect-timeout", "20", "--retry", "2", "-o", path]
+              candidates = [url, url + "?download=" + str(time.time_ns())]
+              if mirror:
+                  candidates.append(mirror + "?download=" + str(time.time_ns()))
+              for candidate in candidates:
+                  result = subprocess.run(command + [candidate])
+                  if result.returncode == 0:
+                      return path
+              result.check_returncode()
           def verify(path, expected):
               digest = hashlib.sha256()
               with path.open("rb") as data:
@@ -48,7 +55,7 @@ jobs:
           sums = checksum_file.read_text()
           sdk_path = download(sdk)
           verify(sdk_path, next(line.split()[0] for line in sums.splitlines() if line.split()[1] == sdk_path.name))
-          model = download(urls["compact"])
+          model = download(urls["compact"], urls["compact-mirror"])
           model_row = next(row for row in release_guide.splitlines() if row.startswith("| [Compact]("))
           verify(model, re.search(r"`([0-9a-f]{64})`", model_row)[1])
           blocks = re.findall(r"```(?:sh|powershell)\n(.*?)\n```", guide, re.S)

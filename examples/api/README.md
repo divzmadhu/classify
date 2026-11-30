@@ -10,7 +10,7 @@ Run the installer in an empty folder. It downloads the server and Compact, the s
 <summary>macOS or Linux</summary>
 
 ```sh
-curl -fLO https://raw.githubusercontent.com/nativelang/classify/d2dae2277a16470ccbf04547f796f445359e2f89/self-hosting/install.sh && sh install.sh
+curl -fLO https://raw.githubusercontent.com/nativelang/classify/dc6c10cd0020cc7714e3f0a836839fc072a693ca/self-hosting/install.sh && sh install.sh
 ./classify-server/start
 ```
 

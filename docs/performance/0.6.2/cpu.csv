@@ -1,0 +1,433 @@
+host,build,block,interface,operation,characters,sample,milliseconds
+Windows ARM64 · Cobalt 100,previous,1,C,load_library,100,1,35.8219
+Windows ARM64 · Cobalt 100,previous,1,C,open_model,100,1,2890.2081
+Windows ARM64 · Cobalt 100,previous,1,C,first inference,100,1,4145.2712
+Windows ARM64 · Cobalt 100,previous,1,C,warm inference,100,1,3198.459
+Windows ARM64 · Cobalt 100,previous,1,C,warm inference,100,2,3185.9408
+Windows ARM64 · Cobalt 100,previous,1,C,warm inference,100,3,3235.5674
+Windows ARM64 · Cobalt 100,previous,1,C,"load, open and first inference",100,1,7071.3012
+Windows ARM64 · Cobalt 100,previous,1,C,load_library,500,1,4.9968
+Windows ARM64 · Cobalt 100,previous,1,C,open_model,500,1,3110.9352
+Windows ARM64 · Cobalt 100,previous,1,C,first inference,500,1,6319.9814
+Windows ARM64 · Cobalt 100,previous,1,C,warm inference,500,1,5930.267
+Windows ARM64 · Cobalt 100,previous,1,C,warm inference,500,2,5889.9613
+Windows ARM64 · Cobalt 100,previous,1,C,warm inference,500,3,5983.1826
+Windows ARM64 · Cobalt 100,previous,1,C,"load, open and first inference",500,1,9435.9134
+Windows ARM64 · Cobalt 100,previous,1,C,load_library,1000,1,3.869
+Windows ARM64 · Cobalt 100,previous,1,C,open_model,1000,1,2729.3032
+Windows ARM64 · Cobalt 100,previous,1,C,first inference,1000,1,9496.7813
+Windows ARM64 · Cobalt 100,previous,1,C,warm inference,1000,1,9509.0159
+Windows ARM64 · Cobalt 100,previous,1,C,warm inference,1000,2,9378.1682
+Windows ARM64 · Cobalt 100,previous,1,C,warm inference,1000,3,9385.9301
+Windows ARM64 · Cobalt 100,previous,1,C,"load, open and first inference",1000,1,12229.9535
+Windows ARM64 · Cobalt 100,previous,1,CLI,launch through exit,100,1,8073.0481
+Windows ARM64 · Cobalt 100,previous,1,CLI,launch through exit,500,1,9109.9069
+Windows ARM64 · Cobalt 100,previous,1,CLI,launch through exit,1000,1,12570.1481
+Windows ARM64 · Cobalt 100,previous,1,HTTP,launch through ready,,1,3179.7343
+Windows ARM64 · Cobalt 100,previous,1,HTTP,launch through first response,100,1,6398.1261
+Windows ARM64 · Cobalt 100,previous,1,HTTP,first,100,1,3218.3918
+Windows ARM64 · Cobalt 100,previous,1,HTTP,warm,100,1,3180.6577
+Windows ARM64 · Cobalt 100,previous,1,HTTP,warm,500,1,5919.1393
+Windows ARM64 · Cobalt 100,previous,1,HTTP,warm,1000,1,12076.9327
+Windows ARM64 · Cobalt 100,previous,1,HTTP,warm,500,2,6116.2335
+Windows ARM64 · Cobalt 100,previous,1,HTTP,warm,1000,2,9450.5072
+Windows ARM64 · Cobalt 100,previous,1,HTTP,warm,100,2,3158.64
+Windows ARM64 · Cobalt 100,previous,1,HTTP,warm,1000,3,9389.8746
+Windows ARM64 · Cobalt 100,previous,1,HTTP,warm,100,3,3207.8577
+Windows ARM64 · Cobalt 100,previous,1,HTTP,warm,500,3,5930.8493
+Windows ARM64 · Cobalt 100,0.6.2,2,C,load_library,100,1,4.7329
+Windows ARM64 · Cobalt 100,0.6.2,2,C,open_model,100,1,3118.0304
+Windows ARM64 · Cobalt 100,0.6.2,2,C,first inference,100,1,1028.9259
+Windows ARM64 · Cobalt 100,0.6.2,2,C,warm inference,100,1,1092.6867
+Windows ARM64 · Cobalt 100,0.6.2,2,C,warm inference,100,2,1036.6838
+Windows ARM64 · Cobalt 100,0.6.2,2,C,warm inference,100,3,1019.6679
+Windows ARM64 · Cobalt 100,0.6.2,2,C,"load, open and first inference",100,1,4151.6892
+Windows ARM64 · Cobalt 100,0.6.2,2,C,load_library,500,1,3.7765
+Windows ARM64 · Cobalt 100,0.6.2,2,C,open_model,500,1,3130.7882
+Windows ARM64 · Cobalt 100,0.6.2,2,C,first inference,500,1,1878.2401
+Windows ARM64 · Cobalt 100,0.6.2,2,C,warm inference,500,1,1874.9016
+Windows ARM64 · Cobalt 100,0.6.2,2,C,warm inference,500,2,1882.3037
+Windows ARM64 · Cobalt 100,0.6.2,2,C,warm inference,500,3,1866.1189
+Windows ARM64 · Cobalt 100,0.6.2,2,C,"load, open and first inference",500,1,5012.8048
+Windows ARM64 · Cobalt 100,0.6.2,2,C,load_library,1000,1,3.572
+Windows ARM64 · Cobalt 100,0.6.2,2,C,open_model,1000,1,3097.7652
+Windows ARM64 · Cobalt 100,0.6.2,2,C,first inference,1000,1,2942.0161
+Windows ARM64 · Cobalt 100,0.6.2,2,C,warm inference,1000,1,2983.8084
+Windows ARM64 · Cobalt 100,0.6.2,2,C,warm inference,1000,2,2910.6015
+Windows ARM64 · Cobalt 100,0.6.2,2,C,warm inference,1000,3,2919.6551
+Windows ARM64 · Cobalt 100,0.6.2,2,C,"load, open and first inference",1000,1,6043.3533
+Windows ARM64 · Cobalt 100,0.6.2,2,CLI,launch through exit,100,1,4534.3556
+Windows ARM64 · Cobalt 100,0.6.2,2,CLI,launch through exit,500,1,5384.6711
+Windows ARM64 · Cobalt 100,0.6.2,2,CLI,launch through exit,1000,1,6836.3569
+Windows ARM64 · Cobalt 100,0.6.2,2,HTTP,launch through ready,,1,3600.8648
+Windows ARM64 · Cobalt 100,0.6.2,2,HTTP,launch through first response,100,1,4693.948
+Windows ARM64 · Cobalt 100,0.6.2,2,HTTP,first,100,1,1093.0832
+Windows ARM64 · Cobalt 100,0.6.2,2,HTTP,warm,100,1,1051.3759
+Windows ARM64 · Cobalt 100,0.6.2,2,HTTP,warm,500,1,2455.4096
+Windows ARM64 · Cobalt 100,0.6.2,2,HTTP,warm,1000,1,3073.9404
+Windows ARM64 · Cobalt 100,0.6.2,2,HTTP,warm,500,2,1902.405
+Windows ARM64 · Cobalt 100,0.6.2,2,HTTP,warm,1000,2,2975.5754
+Windows ARM64 · Cobalt 100,0.6.2,2,HTTP,warm,100,2,1032.7544
+Windows ARM64 · Cobalt 100,0.6.2,2,HTTP,warm,1000,3,3596.1594
+Windows ARM64 · Cobalt 100,0.6.2,2,HTTP,warm,100,3,1057.4662
+Windows ARM64 · Cobalt 100,0.6.2,2,HTTP,warm,500,3,2081.8502
+Windows ARM64 · Cobalt 100,0.6.2,3,C,load_library,100,1,5.6435
+Windows ARM64 · Cobalt 100,0.6.2,3,C,open_model,100,1,3488.0132
+Windows ARM64 · Cobalt 100,0.6.2,3,C,first inference,100,1,3341.3572
+Windows ARM64 · Cobalt 100,0.6.2,3,C,warm inference,100,1,1396.5741
+Windows ARM64 · Cobalt 100,0.6.2,3,C,warm inference,100,2,1801.7402
+Windows ARM64 · Cobalt 100,0.6.2,3,C,warm inference,100,3,1059.6122
+Windows ARM64 · Cobalt 100,0.6.2,3,C,"load, open and first inference",100,1,6835.0139
+Windows ARM64 · Cobalt 100,0.6.2,3,C,load_library,500,1,3.7213
+Windows ARM64 · Cobalt 100,0.6.2,3,C,open_model,500,1,3205.6397
+Windows ARM64 · Cobalt 100,0.6.2,3,C,first inference,500,1,2070.521
+Windows ARM64 · Cobalt 100,0.6.2,3,C,warm inference,500,1,1941.5469
+Windows ARM64 · Cobalt 100,0.6.2,3,C,warm inference,500,2,1904.9341
+Windows ARM64 · Cobalt 100,0.6.2,3,C,warm inference,500,3,1938.0931
+Windows ARM64 · Cobalt 100,0.6.2,3,C,"load, open and first inference",500,1,5279.882
+Windows ARM64 · Cobalt 100,0.6.2,3,C,load_library,1000,1,3.6132
+Windows ARM64 · Cobalt 100,0.6.2,3,C,open_model,1000,1,3116.9645
+Windows ARM64 · Cobalt 100,0.6.2,3,C,first inference,1000,1,3113.3048
+Windows ARM64 · Cobalt 100,0.6.2,3,C,warm inference,1000,1,2993.2724
+Windows ARM64 · Cobalt 100,0.6.2,3,C,warm inference,1000,2,2968.4015
+Windows ARM64 · Cobalt 100,0.6.2,3,C,warm inference,1000,3,2966.2144
+Windows ARM64 · Cobalt 100,0.6.2,3,C,"load, open and first inference",1000,1,6233.8825
+Windows ARM64 · Cobalt 100,0.6.2,3,CLI,launch through exit,100,1,5392.1167
+Windows ARM64 · Cobalt 100,0.6.2,3,CLI,launch through exit,500,1,5319.6015
+Windows ARM64 · Cobalt 100,0.6.2,3,CLI,launch through exit,1000,1,6402.9317
+Windows ARM64 · Cobalt 100,0.6.2,3,HTTP,launch through ready,,1,3617.4208
+Windows ARM64 · Cobalt 100,0.6.2,3,HTTP,launch through first response,100,1,4649.3547
+Windows ARM64 · Cobalt 100,0.6.2,3,HTTP,first,100,1,1031.9339
+Windows ARM64 · Cobalt 100,0.6.2,3,HTTP,warm,100,1,1062.0104
+Windows ARM64 · Cobalt 100,0.6.2,3,HTTP,warm,500,1,1900.7705
+Windows ARM64 · Cobalt 100,0.6.2,3,HTTP,warm,1000,1,2979.0868
+Windows ARM64 · Cobalt 100,0.6.2,3,HTTP,warm,500,2,1902.6063
+Windows ARM64 · Cobalt 100,0.6.2,3,HTTP,warm,1000,2,2993.3676
+Windows ARM64 · Cobalt 100,0.6.2,3,HTTP,warm,100,2,1024.6531
+Windows ARM64 · Cobalt 100,0.6.2,3,HTTP,warm,1000,3,2926.5134
+Windows ARM64 · Cobalt 100,0.6.2,3,HTTP,warm,100,3,1019.1141
+Windows ARM64 · Cobalt 100,0.6.2,3,HTTP,warm,500,3,1866.1224
+Windows ARM64 · Cobalt 100,previous,4,C,load_library,100,1,5.1512
+Windows ARM64 · Cobalt 100,previous,4,C,open_model,100,1,2681.7614
+Windows ARM64 · Cobalt 100,previous,4,C,first inference,100,1,3158.2248
+Windows ARM64 · Cobalt 100,previous,4,C,warm inference,100,1,3146.6739
+Windows ARM64 · Cobalt 100,previous,4,C,warm inference,100,2,3148.9179
+Windows ARM64 · Cobalt 100,previous,4,C,warm inference,100,3,3177.5053
+Windows ARM64 · Cobalt 100,previous,4,C,"load, open and first inference",100,1,5845.1374
+Windows ARM64 · Cobalt 100,previous,4,C,load_library,500,1,3.608
+Windows ARM64 · Cobalt 100,previous,4,C,open_model,500,1,2671.0177
+Windows ARM64 · Cobalt 100,previous,4,C,first inference,500,1,5887.9879
+Windows ARM64 · Cobalt 100,previous,4,C,warm inference,500,1,5973.6101
+Windows ARM64 · Cobalt 100,previous,4,C,warm inference,500,2,5877.7258
+Windows ARM64 · Cobalt 100,previous,4,C,warm inference,500,3,5900.6642
+Windows ARM64 · Cobalt 100,previous,4,C,"load, open and first inference",500,1,8562.6136
+Windows ARM64 · Cobalt 100,previous,4,C,load_library,1000,1,3.7862
+Windows ARM64 · Cobalt 100,previous,4,C,open_model,1000,1,2672.0867
+Windows ARM64 · Cobalt 100,previous,4,C,first inference,1000,1,9352.3727
+Windows ARM64 · Cobalt 100,previous,4,C,warm inference,1000,1,9347.6067
+Windows ARM64 · Cobalt 100,previous,4,C,warm inference,1000,2,9344.9907
+Windows ARM64 · Cobalt 100,previous,4,C,warm inference,1000,3,9338.6359
+Windows ARM64 · Cobalt 100,previous,4,C,"load, open and first inference",1000,1,12028.2456
+Windows ARM64 · Cobalt 100,previous,4,CLI,launch through exit,100,1,6187.1212
+Windows ARM64 · Cobalt 100,previous,4,CLI,launch through exit,500,1,9088.6666
+Windows ARM64 · Cobalt 100,previous,4,CLI,launch through exit,1000,1,12364.9755
+Windows ARM64 · Cobalt 100,previous,4,HTTP,launch through ready,,1,3101.1568
+Windows ARM64 · Cobalt 100,previous,4,HTTP,launch through first response,100,1,6249.191
+Windows ARM64 · Cobalt 100,previous,4,HTTP,first,100,1,3148.0342
+Windows ARM64 · Cobalt 100,previous,4,HTTP,warm,100,1,3135.2769
+Windows ARM64 · Cobalt 100,previous,4,HTTP,warm,500,1,5929.3097
+Windows ARM64 · Cobalt 100,previous,4,HTTP,warm,1000,1,9324.3109
+Windows ARM64 · Cobalt 100,previous,4,HTTP,warm,500,2,5901.9712
+Windows ARM64 · Cobalt 100,previous,4,HTTP,warm,1000,2,9477.2907
+Windows ARM64 · Cobalt 100,previous,4,HTTP,warm,100,2,3159.5247
+Windows ARM64 · Cobalt 100,previous,4,HTTP,warm,1000,3,9337.3772
+Windows ARM64 · Cobalt 100,previous,4,HTTP,warm,100,3,3159.6039
+Windows ARM64 · Cobalt 100,previous,4,HTTP,warm,500,3,5906.7497
+Windows x64 · Xeon Platinum 8573C,previous,1,C,load_library,100,1,3.658
+Windows x64 · Xeon Platinum 8573C,previous,1,C,open_model,100,1,1829.2368
+Windows x64 · Xeon Platinum 8573C,previous,1,C,first inference,100,1,5149.756
+Windows x64 · Xeon Platinum 8573C,previous,1,C,warm inference,100,1,5082.605
+Windows x64 · Xeon Platinum 8573C,previous,1,C,warm inference,100,2,4817.5698
+Windows x64 · Xeon Platinum 8573C,previous,1,C,warm inference,100,3,4874.323
+Windows x64 · Xeon Platinum 8573C,previous,1,C,"load, open and first inference",100,1,6982.6508
+Windows x64 · Xeon Platinum 8573C,previous,1,C,load_library,500,1,2.3937
+Windows x64 · Xeon Platinum 8573C,previous,1,C,open_model,500,1,1828.3871
+Windows x64 · Xeon Platinum 8573C,previous,1,C,first inference,500,1,9111.4189
+Windows x64 · Xeon Platinum 8573C,previous,1,C,warm inference,500,1,8843.6494
+Windows x64 · Xeon Platinum 8573C,previous,1,C,warm inference,500,2,9093.2033
+Windows x64 · Xeon Platinum 8573C,previous,1,C,warm inference,500,3,8934.7586
+Windows x64 · Xeon Platinum 8573C,previous,1,C,"load, open and first inference",500,1,10942.1997
+Windows x64 · Xeon Platinum 8573C,previous,1,C,load_library,1000,1,2.6244
+Windows x64 · Xeon Platinum 8573C,previous,1,C,open_model,1000,1,1838.4725
+Windows x64 · Xeon Platinum 8573C,previous,1,C,first inference,1000,1,14725.9756
+Windows x64 · Xeon Platinum 8573C,previous,1,C,warm inference,1000,1,14161.5568
+Windows x64 · Xeon Platinum 8573C,previous,1,C,warm inference,1000,2,14246.6448
+Windows x64 · Xeon Platinum 8573C,previous,1,C,warm inference,1000,3,14259.5015
+Windows x64 · Xeon Platinum 8573C,previous,1,C,"load, open and first inference",1000,1,16567.0725
+Windows x64 · Xeon Platinum 8573C,previous,1,CLI,launch through exit,100,1,7136.9004
+Windows x64 · Xeon Platinum 8573C,previous,1,CLI,launch through exit,500,1,11540.3562
+Windows x64 · Xeon Platinum 8573C,previous,1,CLI,launch through exit,1000,1,16629.1717
+Windows x64 · Xeon Platinum 8573C,previous,1,HTTP,launch through ready,,1,2161.5947
+Windows x64 · Xeon Platinum 8573C,previous,1,HTTP,launch through first response,100,1,7264.507
+Windows x64 · Xeon Platinum 8573C,previous,1,HTTP,first,100,1,5102.9123
+Windows x64 · Xeon Platinum 8573C,previous,1,HTTP,warm,100,1,4844.0523
+Windows x64 · Xeon Platinum 8573C,previous,1,HTTP,warm,500,1,8994.1117
+Windows x64 · Xeon Platinum 8573C,previous,1,HTTP,warm,1000,1,14255.9249
+Windows x64 · Xeon Platinum 8573C,previous,1,HTTP,warm,500,2,9051.6711
+Windows x64 · Xeon Platinum 8573C,previous,1,HTTP,warm,1000,2,14637.4647
+Windows x64 · Xeon Platinum 8573C,previous,1,HTTP,warm,100,2,4897.2113
+Windows x64 · Xeon Platinum 8573C,previous,1,HTTP,warm,1000,3,15102.7478
+Windows x64 · Xeon Platinum 8573C,previous,1,HTTP,warm,100,3,4887.1731
+Windows x64 · Xeon Platinum 8573C,previous,1,HTTP,warm,500,3,9144.3907
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,load_library,100,1,9.8339
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,open_model,100,1,2189.5265
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,first inference,100,1,4794.5753
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,warm inference,100,1,3932.2842
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,warm inference,100,2,3917.1703
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,warm inference,100,3,3916.3373
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,"load, open and first inference",100,1,6993.9357
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,load_library,500,1,2.521
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,open_model,500,1,1823.1029
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,first inference,500,1,7630.8147
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,warm inference,500,1,7332.907
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,warm inference,500,2,7341.4586
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,warm inference,500,3,7376.3126
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,"load, open and first inference",500,1,9456.4386
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,load_library,1000,1,2.5586
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,open_model,1000,1,1825.6883
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,first inference,1000,1,11823.7015
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,warm inference,1000,1,11732.8325
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,warm inference,1000,2,11709.3388
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,warm inference,1000,3,11513.0754
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,C,"load, open and first inference",1000,1,13651.9484
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,CLI,launch through exit,100,1,6298.0501
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,CLI,launch through exit,500,1,9695.8879
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,CLI,launch through exit,1000,1,14058.537
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,HTTP,launch through ready,,1,2103.023
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,HTTP,launch through first response,100,1,6313.2036
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,HTTP,first,100,1,4210.1806
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,HTTP,warm,100,1,3962.6455
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,HTTP,warm,500,1,8236.4917
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,HTTP,warm,1000,1,12776.3914
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,HTTP,warm,500,2,9146.4865
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,HTTP,warm,1000,2,11871.2022
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,HTTP,warm,100,2,3923.0751
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,HTTP,warm,1000,3,12336.6988
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,HTTP,warm,100,3,3938.7005
+Windows x64 · Xeon Platinum 8573C,0.6.2,2,HTTP,warm,500,3,9488.5324
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,load_library,100,1,2.9058
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,open_model,100,1,2113.7933
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,first inference,100,1,4222.3897
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,warm inference,100,1,3957.2643
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,warm inference,100,2,3927.7486
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,warm inference,100,3,3910.4557
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,"load, open and first inference",100,1,6339.0888
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,load_library,500,1,3.0426
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,open_model,500,1,2128.1431
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,first inference,500,1,7898.9441
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,warm inference,500,1,7743.6224
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,warm inference,500,2,7534.9699
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,warm inference,500,3,7552.74
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,"load, open and first inference",500,1,10030.1298
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,load_library,1000,1,2.6556
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,open_model,1000,1,3053.8257
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,first inference,1000,1,12298.7482
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,warm inference,1000,1,11703.058
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,warm inference,1000,2,11566.8237
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,warm inference,1000,3,11758.4767
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,C,"load, open and first inference",1000,1,15355.2295
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,CLI,launch through exit,100,1,6698.1868
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,CLI,launch through exit,500,1,10032.1082
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,CLI,launch through exit,1000,1,13992.9037
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,HTTP,launch through ready,,1,2104.7754
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,HTTP,launch through first response,100,1,6325.7596
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,HTTP,first,100,1,4220.9842
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,HTTP,warm,100,1,3914.0359
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,HTTP,warm,500,1,7396.1111
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,HTTP,warm,1000,1,11727.9984
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,HTTP,warm,500,2,7356.876
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,HTTP,warm,1000,2,11530.5809
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,HTTP,warm,100,2,4104.3426
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,HTTP,warm,1000,3,11486.7051
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,HTTP,warm,100,3,3933.5286
+Windows x64 · Xeon Platinum 8573C,0.6.2,3,HTTP,warm,500,3,7344.0867
+Windows x64 · Xeon Platinum 8573C,previous,4,C,load_library,100,1,3.0099
+Windows x64 · Xeon Platinum 8573C,previous,4,C,open_model,100,1,1865.8278
+Windows x64 · Xeon Platinum 8573C,previous,4,C,first inference,100,1,5955.4857
+Windows x64 · Xeon Platinum 8573C,previous,4,C,warm inference,100,1,4803.0724
+Windows x64 · Xeon Platinum 8573C,previous,4,C,warm inference,100,2,4797.4668
+Windows x64 · Xeon Platinum 8573C,previous,4,C,warm inference,100,3,4802.4088
+Windows x64 · Xeon Platinum 8573C,previous,4,C,"load, open and first inference",100,1,7824.3234
+Windows x64 · Xeon Platinum 8573C,previous,4,C,load_library,500,1,2.491
+Windows x64 · Xeon Platinum 8573C,previous,4,C,open_model,500,1,1821.4278
+Windows x64 · Xeon Platinum 8573C,previous,4,C,first inference,500,1,9351.0686
+Windows x64 · Xeon Platinum 8573C,previous,4,C,warm inference,500,1,8946.2993
+Windows x64 · Xeon Platinum 8573C,previous,4,C,warm inference,500,2,8880.368
+Windows x64 · Xeon Platinum 8573C,previous,4,C,warm inference,500,3,9259.6558
+Windows x64 · Xeon Platinum 8573C,previous,4,C,"load, open and first inference",500,1,11174.9874
+Windows x64 · Xeon Platinum 8573C,previous,4,C,load_library,1000,1,2.5053
+Windows x64 · Xeon Platinum 8573C,previous,4,C,open_model,1000,1,1826.9259
+Windows x64 · Xeon Platinum 8573C,previous,4,C,first inference,1000,1,14382.6465
+Windows x64 · Xeon Platinum 8573C,previous,4,C,warm inference,1000,1,14266.0581
+Windows x64 · Xeon Platinum 8573C,previous,4,C,warm inference,1000,2,14115.4675
+Windows x64 · Xeon Platinum 8573C,previous,4,C,warm inference,1000,3,14250.8277
+Windows x64 · Xeon Platinum 8573C,previous,4,C,"load, open and first inference",1000,1,16212.0777
+Windows x64 · Xeon Platinum 8573C,previous,4,CLI,launch through exit,100,1,7146.2716
+Windows x64 · Xeon Platinum 8573C,previous,4,CLI,launch through exit,500,1,11280.7387
+Windows x64 · Xeon Platinum 8573C,previous,4,CLI,launch through exit,1000,1,16676.7803
+Windows x64 · Xeon Platinum 8573C,previous,4,HTTP,launch through ready,,1,2008.354
+Windows x64 · Xeon Platinum 8573C,previous,4,HTTP,launch through first response,100,1,7068.3517
+Windows x64 · Xeon Platinum 8573C,previous,4,HTTP,first,100,1,5059.9977
+Windows x64 · Xeon Platinum 8573C,previous,4,HTTP,warm,100,1,4792.3362
+Windows x64 · Xeon Platinum 8573C,previous,4,HTTP,warm,500,1,8993.2409
+Windows x64 · Xeon Platinum 8573C,previous,4,HTTP,warm,1000,1,14666.5537
+Windows x64 · Xeon Platinum 8573C,previous,4,HTTP,warm,500,2,8929.6535
+Windows x64 · Xeon Platinum 8573C,previous,4,HTTP,warm,1000,2,14113.8887
+Windows x64 · Xeon Platinum 8573C,previous,4,HTTP,warm,100,2,5014.9798
+Windows x64 · Xeon Platinum 8573C,previous,4,HTTP,warm,1000,3,14215.0192
+Windows x64 · Xeon Platinum 8573C,previous,4,HTTP,warm,100,3,4822.3028
+Windows x64 · Xeon Platinum 8573C,previous,4,HTTP,warm,500,3,9002.5112
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,load_library,100,1,2.2601
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,open_model,100,1,4111.2508
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,first inference,100,1,2441.497
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,warm inference,100,1,2437.493
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,warm inference,100,2,2419.4542
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,warm inference,100,3,2467.1661
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,"load, open and first inference",100,1,6555.0078
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,load_library,500,1,2.4341
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,open_model,500,1,3865.941
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,first inference,500,1,4466.0958
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,warm inference,500,1,4500.522
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,warm inference,500,2,4526.3064
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,warm inference,500,3,4531.6085
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,"load, open and first inference",500,1,8334.4709
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,load_library,1000,1,2.3891
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,open_model,1000,1,3988.4188
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,first inference,1000,1,7177.9562
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,warm inference,1000,1,7177.2608
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,warm inference,1000,2,7124.3754
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,warm inference,1000,3,7152.5619
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,C,"load, open and first inference",1000,1,11168.7641
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,CLI,launch through exit,100,1,6711.0936
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,CLI,launch through exit,500,1,8794.8761
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,CLI,launch through exit,1000,1,11375.7481
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,HTTP,launch through ready,,1,4069.2719
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,HTTP,launch through first response,100,1,6462.1801
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,HTTP,first,100,1,2392.9083
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,HTTP,warm,100,1,2385.0879
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,HTTP,warm,500,1,4400.8353
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,HTTP,warm,1000,1,7055.4789
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,HTTP,warm,500,2,4453.3753
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,HTTP,warm,1000,2,7047.6926
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,HTTP,warm,100,2,2632.3854
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,HTTP,warm,1000,3,7561.8801
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,HTTP,warm,100,3,2551.5899
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,1,HTTP,warm,500,3,4923.4749
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,load_library,100,1,2.6104
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,open_model,100,1,4233.8971
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,first inference,100,1,1643.8814
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,warm inference,100,1,1681.7195
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,warm inference,100,2,1623.4159
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,warm inference,100,3,1691.3628
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,"load, open and first inference",100,1,5880.3888
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,load_library,500,1,2.5041
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,open_model,500,1,4282.4405
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,first inference,500,1,3178.6085
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,warm inference,500,1,3079.0958
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,warm inference,500,2,3000.4439
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,warm inference,500,3,2899.1958
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,"load, open and first inference",500,1,7463.5531
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,load_library,1000,1,2.4799
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,open_model,1000,1,4162.8757
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,first inference,1000,1,4503.7979
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,warm inference,1000,1,4459.7871
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,warm inference,1000,2,4348.0694
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,warm inference,1000,3,4406.1712
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,C,"load, open and first inference",1000,1,8669.1535
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,CLI,launch through exit,100,1,6023.6552
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,CLI,launch through exit,500,1,6958.2751
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,CLI,launch through exit,1000,1,8415.6119
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,HTTP,launch through ready,,1,3929.8438
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,HTTP,launch through first response,100,1,5522.2046
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,HTTP,first,100,1,1592.3608
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,HTTP,warm,100,1,1612.0963
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,HTTP,warm,500,1,2857.6164
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,HTTP,warm,1000,1,4418.1839
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,HTTP,warm,500,2,2819.6117
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,HTTP,warm,1000,2,4311.1196
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,HTTP,warm,100,2,1539.5007
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,HTTP,warm,1000,3,4241.3896
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,HTTP,warm,100,3,1626.3378
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,2,HTTP,warm,500,3,2950.4833
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,load_library,100,1,2.8096
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,open_model,100,1,3993.1973
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,first inference,100,1,1532.4688
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,warm inference,100,1,1540.8881
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,warm inference,100,2,1527.3747
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,warm inference,100,3,1564.1134
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,"load, open and first inference",100,1,5528.4757
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,load_library,500,1,2.2667
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,open_model,500,1,3819.4438
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,first inference,500,1,2768.9545
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,warm inference,500,1,2774.5235
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,warm inference,500,2,2791.8715
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,warm inference,500,3,2751.8728
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,"load, open and first inference",500,1,6590.6649
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,load_library,1000,1,2.4157
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,open_model,1000,1,3840.0115
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,first inference,1000,1,4258.9525
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,warm inference,1000,1,4287.6637
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,warm inference,1000,2,4371.117
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,warm inference,1000,3,4304.3437
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,C,"load, open and first inference",1000,1,8101.3797
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,CLI,launch through exit,100,1,5488.5165
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,CLI,launch through exit,500,1,6705.1519
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,CLI,launch through exit,1000,1,8338.3207
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,HTTP,launch through ready,,1,3880.2239
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,HTTP,launch through first response,100,1,5429.5586
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,HTTP,first,100,1,1549.3347
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,HTTP,warm,100,1,1536.0144
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,HTTP,warm,500,1,2769.5001
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,HTTP,warm,1000,1,4380.3683
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,HTTP,warm,500,2,2740.7883
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,HTTP,warm,1000,2,4192.5772
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,HTTP,warm,100,2,1545.8957
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,HTTP,warm,1000,3,4228.0452
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,HTTP,warm,100,3,1520.5661
+Linux x64 · AMD EPYC 9V45 96-Core Processor,0.6.2,3,HTTP,warm,500,3,2741.3775
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,load_library,100,1,2.376
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,open_model,100,1,3827.6724
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,first inference,100,1,2344.9012
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,warm inference,100,1,2323.4868
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,warm inference,100,2,2338.5234
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,warm inference,100,3,2357.5203
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,"load, open and first inference",100,1,6174.9495
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,load_library,500,1,2.3558
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,open_model,500,1,3781.543
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,first inference,500,1,4513.2729
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,warm inference,500,1,4464.1815
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,warm inference,500,2,4409.8989
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,warm inference,500,3,4350.4711
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,"load, open and first inference",500,1,8297.1717
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,load_library,1000,1,2.3705
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,open_model,1000,1,3800.7157
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,first inference,1000,1,7106.5401
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,warm inference,1000,1,6997.1872
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,warm inference,1000,2,7069.3347
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,warm inference,1000,3,6878.3334
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,C,"load, open and first inference",1000,1,10909.6263
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,CLI,launch through exit,100,1,6341.4747
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,CLI,launch through exit,500,1,8280.691
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,CLI,launch through exit,1000,1,10911.6533
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,HTTP,launch through ready,,1,3828.2916
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,HTTP,launch through first response,100,1,6242.5306
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,HTTP,first,100,1,2414.239
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,HTTP,warm,100,1,2436.7499
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,HTTP,warm,500,1,4512.0664
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,HTTP,warm,1000,1,7138.0723
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,HTTP,warm,500,2,4948.8851
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,HTTP,warm,1000,2,7383.2607
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,HTTP,warm,100,2,2422.6781
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,HTTP,warm,1000,3,7040.7741
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,HTTP,warm,100,3,2445.754
+Linux x64 · AMD EPYC 9V45 96-Core Processor,previous,4,HTTP,warm,500,3,4459.3421

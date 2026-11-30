@@ -2,6 +2,8 @@
 
 Choose your language to update the package in your project. Classify can reuse models you already downloaded.
 
+On Windows ARM64, Windows x64 and Linux x64, the first Compact call after upgrading to 0.6.2 downloads the updated bundle (about 1.6 GB). [Compare CPU request times](releases/0.6.2.md)
+
 <details name="upgrade" open>
 <summary>Python</summary>
 
