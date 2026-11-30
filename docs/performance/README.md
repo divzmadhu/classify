@@ -1,5 +1,7 @@
 # Compare request latency
 
+For Standard on Apple silicon, the M2 Max comparison covers startup and warm requests at 100, 500 and 1,000 characters. [Compare 0.6.0 and 0.6.1](../releases/0.6.1.md#startup-and-request-times)
+
 Choose the row for the model, operating system, processor and language you deploy. The 100- and 500-character columns report the elapsed time for a warm classification request. The median describes a typical call in this sample. For rows with 20 observations, p95 is the 19th ordered value. Shorter batches report the measured range.
 
 [Read the 0.6.0 measurements and download the CSV](0.6.0/README.md) · [Twenty-sample Windows/Linux x64 comparison for Tiny and Compact](0.6.0/x64-20-samples/README.md)

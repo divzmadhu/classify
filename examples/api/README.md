@@ -12,7 +12,7 @@ Run the installer in an empty folder. By default it downloads the server with th
 For Standard, run `export NATIVELANG_CLASSIFY_MODEL=standard` first.
 
 ```sh
-curl -fLO https://raw.githubusercontent.com/nativelang/classify/ea304381a0c8ecf884f8ca19e62cbfe44e236b12/self-hosting/install.sh && sh install.sh
+curl -fLO https://raw.githubusercontent.com/nativelang/classify/d2dae2277a16470ccbf04547f796f445359e2f89/self-hosting/install.sh && sh install.sh
 ./classify-server/start
 ```
 

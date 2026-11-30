@@ -1,0 +1,115 @@
+implementation,interface,block,phase,characters,sample,milliseconds
+0.6.0 CPU,C,1,open model,,1,8882.104
+0.6.0 CPU,C,1,first,100,1,3098.513
+0.6.0 CPU,C,1,warm,100,2,3095.967
+0.6.0 CPU,C,1,warm,100,3,3096.257
+0.6.0 CPU,C,1,warm,100,4,3104.176
+0.6.0 CPU,C,1,warm,100,5,3098.836
+0.6.1 Metal,C,2,open model,,1,14682.701
+0.6.1 Metal,C,2,first,100,1,136.184
+0.6.1 Metal,C,2,warm,100,2,118.958
+0.6.1 Metal,C,2,warm,100,3,118.565
+0.6.1 Metal,C,2,warm,100,4,118.534
+0.6.1 Metal,C,2,warm,100,5,118.397
+0.6.1 Metal,C,3,open model,,1,1352.799
+0.6.1 Metal,C,3,first,100,1,136.456
+0.6.1 Metal,C,3,warm,100,2,118.425
+0.6.1 Metal,C,3,warm,100,3,118.501
+0.6.1 Metal,C,3,warm,100,4,118.423
+0.6.1 Metal,C,3,warm,100,5,118.496
+0.6.0 CPU,C,4,open model,,1,8623.225
+0.6.0 CPU,C,4,first,100,1,3104.255
+0.6.0 CPU,C,4,warm,100,2,3106.67
+0.6.0 CPU,C,4,warm,100,3,3114.625
+0.6.0 CPU,C,4,warm,100,4,3113.621
+0.6.0 CPU,C,4,warm,100,5,3106.561
+0.6.1 Metal,C,5,open model,,1,1357.831
+0.6.1 Metal,C,5,first,500,1,193.169
+0.6.1 Metal,C,5,warm,500,2,177.127
+0.6.1 Metal,C,5,warm,500,3,177.217
+0.6.1 Metal,C,5,warm,500,4,177.198
+0.6.1 Metal,C,5,warm,500,5,177.025
+0.6.0 CPU,C,6,open model,,1,8818.912
+0.6.0 CPU,C,6,first,500,1,5831.981
+0.6.0 CPU,C,6,warm,500,2,5802.393
+0.6.0 CPU,C,6,warm,500,3,5803.924
+0.6.0 CPU,C,6,warm,500,4,5804.986
+0.6.0 CPU,C,6,warm,500,5,5800.708
+0.6.0 CPU,C,7,open model,,1,8836.172
+0.6.0 CPU,C,7,first,1000,1,9303.125
+0.6.0 CPU,C,7,warm,1000,2,9276.257
+0.6.0 CPU,C,7,warm,1000,3,9282.542
+0.6.0 CPU,C,7,warm,1000,4,9296.16
+0.6.0 CPU,C,7,warm,1000,5,9303.118
+0.6.1 Metal,C,8,open model,,1,1393.104
+0.6.1 Metal,C,8,first,1000,1,301.38
+0.6.1 Metal,C,8,warm,1000,2,286.217
+0.6.1 Metal,C,8,warm,1000,3,287.795
+0.6.1 Metal,C,8,warm,1000,4,286.899
+0.6.1 Metal,C,8,warm,1000,5,287.159
+0.6.1 Metal,CLI,1,process start through exit,100,1,1548.128
+0.6.1 Metal,HTTP,1,start through ready,,1,1399.861
+0.6.1 Metal,HTTP,1,start through first response,100,1,1537.691
+0.6.1 Metal,HTTP,1,warm,100,1,120.305
+0.6.1 Metal,HTTP,1,warm,100,2,121.594
+0.6.1 Metal,HTTP,1,warm,100,3,121.56
+0.6.1 Metal,HTTP,1,warm,500,1,180.83
+0.6.1 Metal,HTTP,1,warm,500,2,180.222
+0.6.1 Metal,HTTP,1,warm,500,3,180.643
+0.6.1 Metal,HTTP,1,warm,1000,1,288.633
+0.6.1 Metal,HTTP,1,warm,1000,2,288.461
+0.6.1 Metal,HTTP,1,warm,1000,3,288.159
+0.6.0 CPU,CLI,2,process start through exit,100,1,12013.287
+0.6.0 CPU,HTTP,2,start through ready,,1,8921.121
+0.6.0 CPU,HTTP,2,start through first response,100,1,12033.073
+0.6.0 CPU,HTTP,2,warm,100,1,3108.764
+0.6.0 CPU,HTTP,2,warm,100,2,3111.339
+0.6.0 CPU,HTTP,2,warm,100,3,3116.777
+0.6.0 CPU,HTTP,2,warm,500,1,5843.76
+0.6.0 CPU,HTTP,2,warm,500,2,5839.992
+0.6.0 CPU,HTTP,2,warm,500,3,5825.957
+0.6.0 CPU,HTTP,2,warm,1000,1,9291.152
+0.6.0 CPU,HTTP,2,warm,1000,2,9284.223
+0.6.0 CPU,HTTP,2,warm,1000,3,9290.171
+0.6.0 CPU,CLI,3,process start through exit,100,1,12053.478
+0.6.0 CPU,HTTP,3,start through ready,,1,8935.775
+0.6.0 CPU,HTTP,3,start through first response,100,1,12053.008
+0.6.0 CPU,HTTP,3,warm,100,1,3111.886
+0.6.0 CPU,HTTP,3,warm,100,2,3107.218
+0.6.0 CPU,HTTP,3,warm,100,3,3113.446
+0.6.0 CPU,HTTP,3,warm,500,1,5836.456
+0.6.0 CPU,HTTP,3,warm,500,2,5848.657
+0.6.0 CPU,HTTP,3,warm,500,3,5853.865
+0.6.0 CPU,HTTP,3,warm,1000,1,9300.803
+0.6.0 CPU,HTTP,3,warm,1000,2,9305.326
+0.6.0 CPU,HTTP,3,warm,1000,3,9308.488
+0.6.1 Metal,CLI,4,process start through exit,100,1,1580.498
+0.6.1 Metal,HTTP,4,start through ready,,1,1404.792
+0.6.1 Metal,HTTP,4,start through first response,100,1,1544.611
+0.6.1 Metal,HTTP,4,warm,100,1,119.944
+0.6.1 Metal,HTTP,4,warm,100,2,122.601
+0.6.1 Metal,HTTP,4,warm,100,3,121.17
+0.6.1 Metal,HTTP,4,warm,500,1,181.141
+0.6.1 Metal,HTTP,4,warm,500,2,181.007
+0.6.1 Metal,HTTP,4,warm,500,3,180.9
+0.6.1 Metal,HTTP,4,warm,1000,1,288.846
+0.6.1 Metal,HTTP,4,warm,1000,2,288.267
+0.6.1 Metal,HTTP,4,warm,1000,3,289.202
+0.6.0 CPU via compatibility option,managed service,1,warm,100,1,3121.331
+0.6.0 CPU via compatibility option,managed service,1,warm,500,1,5876.858
+0.6.0 CPU via compatibility option,managed service,1,warm,1000,1,9348.953
+0.6.0 CPU via compatibility option,managed service,1,warm,500,2,5872.832
+0.6.0 CPU via compatibility option,managed service,1,warm,1000,2,9353.901
+0.6.0 CPU via compatibility option,managed service,1,warm,100,2,3133.97
+0.6.0 CPU via compatibility option,managed service,1,warm,1000,3,9358.76
+0.6.0 CPU via compatibility option,managed service,1,warm,100,3,3133.05
+0.6.0 CPU via compatibility option,managed service,1,warm,500,3,5865.994
+0.6.1 Metal,managed service,1,warm,100,1,122.216
+0.6.1 Metal,managed service,1,warm,500,1,226.234
+0.6.1 Metal,managed service,1,warm,1000,1,286.67
+0.6.1 Metal,managed service,1,warm,500,2,179.659
+0.6.1 Metal,managed service,1,warm,1000,2,286.774
+0.6.1 Metal,managed service,1,warm,100,2,121.257
+0.6.1 Metal,managed service,1,warm,1000,3,286.492
+0.6.1 Metal,managed service,1,warm,100,3,123.821
+0.6.1 Metal,managed service,1,warm,500,3,180.523

@@ -73,6 +73,10 @@ $env:NATIVELANG_CLASSIFY_MODEL = 'standard'
 
 Run your usual classification code. To switch back to the smaller model, change `standard` to `compact` and restart your app.
 
+### Standard on Apple silicon
+
+With 0.6.1, Standard selects Metal when available. A different processor implementation can change scores near the decision threshold. To use the 0.6.0 CPU implementation, run `export NATIVELANG_CLASSIFY_ACCELERATION=cpu` before starting your app. Run `unset NATIVELANG_CLASSIFY_ACCELERATION` to return to automatic selection. Use the same acceleration setting when checking or stopping a Standard service. [Measured latency and decision changes](releases/0.6.1.md)
+
 ## Check or stop the service
 
 Run these commands with the same model setting as your app. Compact and Standard have separate services and can run at the same time. After your first call, use `status` to see whether the model is ready and how many requests it has handled. Use `logs` if startup fails, `stop` to free memory now, or `start` to load the model before running your app.

@@ -2,6 +2,8 @@
 
 Choose your language. Keep your downloaded models and your existing settings. To pin the same model across SDK updates, select its exact ID. [Model selection](service.md#model-ids-and-aliases)
 
+On Apple silicon, upgrading to 0.6.1 downloads a new 2.46 GB bundle the next time you select Standard. Set `NATIVELANG_CLASSIFY_ACCELERATION=cpu` to reuse the previous CPU bundle and its classification behavior. [Standard on Apple silicon](releases/0.6.1.md)
+
 <details name="upgrade" open>
 <summary>Python</summary>
 
