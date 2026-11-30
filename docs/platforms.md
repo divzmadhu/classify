@@ -1,6 +1,6 @@
 # Supported platforms
 
-Use the same [language package](../README.md#examples) on any of these computers. Classify picks the download for your processor.
+Find your operating system below, then check the requirement for your language. The language package chooses the files for your processor.
 
 | Operating system | Supported processors |
 | --- | --- |
@@ -8,7 +8,7 @@ Use the same [language package](../README.md#examples) on any of these computers
 | Linux compatible with Debian 12 | 64-bit Intel or AMD (x64), and ARM64 |
 | Windows | 64-bit Intel or AMD (x64), and ARM64 |
 
-The default download includes the 1.5B Q8_0 model (Compact, about 1.6 GB). The 4B Q4_K_M model (Standard) is about 2.5 GB. Other projects under the same user account can reuse the downloaded model offline. [Choose which model to download](service.md).
+Allow about 1.6 GB for the default download, a small language model called Compact. Apps running under the same user account can share that download. [Try the larger model](service.md#try-the-larger-model).
 
 ## Language requirements
 

@@ -1,8 +1,6 @@
 # Upgrade Classify
 
-Choose your language. Keep your downloaded models and your existing settings. To pin the same model across SDK updates, select its exact ID. [Model selection](service.md#model-ids-and-aliases)
-
-On Apple silicon, upgrading to 0.6.1 downloads a new 2.46 GB bundle the next time you select Standard. Set `NATIVELANG_CLASSIFY_ACCELERATION=cpu` to reuse the previous CPU bundle and its classification behavior. [Standard on Apple silicon](releases/0.6.1.md)
+Choose your language to update the package in your project. Classify can reuse models you already downloaded.
 
 <details name="upgrade" open>
 <summary>Python</summary>
@@ -108,6 +106,13 @@ Download the [SDK for your processor](../examples/c/BUILD.md), replace the SDK y
 <a id="upgrade-http"></a>
 
 Run the [server installer](../examples/api/) in an empty folder. Stop the old server with Ctrl+C, then start the new copy on the same port.
+
+</details>
+
+<details>
+<summary>If you need the same model after an upgrade</summary>
+
+[Pin the model by its exact ID](service.md#model-ids-and-aliases). On Apple silicon, Standard can also run on the GPU. When upgrading from 0.6.0, its first GPU call downloads a new 2.46 GB bundle. [Keep using the previous CPU bundle](releases/0.6.1.md#classification-differences) if you need to reproduce earlier decisions.
 
 </details>
 

@@ -1,4 +1,4 @@
-# Sentiment analysis in JavaScript or TypeScript
+# Classify a review in JavaScript or TypeScript
 
 ```sh
 npm install @nativelang/classify
@@ -34,6 +34,6 @@ console.log(await classify("This is a terrible movie", categories));
 
 </details>
 
-Use example reviews and get a score for every category in [JavaScript](https://github.com/nativelang/classify/blob/main/examples/node/sentiment.mjs) or [TypeScript](https://github.com/nativelang/classify/blob/main/examples/node/sentiment.mts).
+See how to guide Classify with example reviews and read each category’s score in [JavaScript](https://github.com/nativelang/classify/blob/main/examples/node/sentiment.mjs) or [TypeScript](https://github.com/nativelang/classify/blob/main/examples/node/sentiment.mts).
 
-[Try a larger language model or speed up startup between runs](../../docs/service.md).
+If your script runs often, [keep the model ready between runs](../../docs/service.md#keep-the-model-ready-between-runs).

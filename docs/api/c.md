@@ -1,6 +1,6 @@
 # C API
 
-Include `classify.h`. Pass the `profile.json` file from your downloaded language model to `classify_open(path_to_profile_json, &error)`. Reuse the returned handle across calls. [Download a model for C](../../examples/c/BUILD.md).
+First [get the C library and model for your computer](../../examples/c/BUILD.md). Include `classify.h` and call `classify_open(path_to_profile_json, &error)` with the downloaded model’s `profile.json`. Reuse that handle to classify more text.
 
 ## Get a label
 
@@ -10,7 +10,7 @@ Include `classify.h`. Pass the `profile.json` file from your downloaded language
 
 `classify_detailed(model, text, categories, count, min_score, &result, &error)` accepts an array of `classify_category` values. Each contains an ID, description, array of example strings and example count. To omit examples, pass `NULL` and zero. Pass a pointer to a minimum score between 0 and 1, or `NULL` for the model’s default.
 
-A return value of 1 means you can read the caller-owned `classify_result`, including when no category matched.
+When the function returns 1, read the result from the `classify_result` you supplied. It includes scores even if no category matched. [See the complete C example](../API.md#example-c).
 
 | Field | What you can read |
 | --- | --- |

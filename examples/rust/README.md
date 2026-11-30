@@ -1,4 +1,6 @@
-# Sentiment analysis in Rust
+# Classify a review in Rust
+
+Add Classify to your Cargo project.
 
 ```sh
 cargo add nativelang-classify
@@ -18,6 +20,6 @@ fn main() -> std::io::Result<()> {
 }
 ```
 
-To see how each category scored, run the full example. It gives each category a description and two sample reviews. [Full Rust example](https://github.com/nativelang/classify/blob/main/examples/rust/src/main.rs)
+[Give each category two example reviews and read its score in Rust](https://github.com/nativelang/classify/blob/main/examples/rust/src/main.rs)
 
-[Try a larger language model or speed up startup between runs](../../docs/service.md).
+If your script runs often, [keep the model ready between runs](../../docs/service.md#keep-the-model-ready-between-runs).

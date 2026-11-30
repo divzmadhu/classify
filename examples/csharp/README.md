@@ -1,4 +1,6 @@
-# Sentiment analysis in C#
+# Classify a review in C#
+
+Add Classify to your .NET project.
 
 ```sh
 dotnet add package NativeLang.Classify
@@ -15,6 +17,6 @@ string? category = model.Classify(
 Console.WriteLine(category);
 ```
 
-[Use example reviews and get a score for every category](Program.cs)
+[Give each category two example reviews and read its score](Program.cs)
 
-[Try a larger language model or speed up startup between runs](../../docs/service.md).
+If your script runs often, [keep the model ready between runs](../../docs/service.md#keep-the-model-ready-between-runs).

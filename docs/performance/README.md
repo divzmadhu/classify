@@ -1,10 +1,10 @@
 # Compare request latency
 
-For Standard on Apple silicon, the M2 Max comparison covers startup and warm requests at 100, 500 and 1,000 characters. [Compare 0.6.0 and 0.6.1](../releases/0.6.1.md#startup-and-request-times)
+To estimate how long your app will wait for an answer, choose your computer, language and model in the [timing tables](0.6.0/README.md). A **warm request** starts after the model is already in memory. A script that starts from scratch also has to load the model.
 
-Choose the row for the model, operating system, processor and language you deploy. The 100- and 500-character columns report the elapsed time for a warm classification request. The median describes a typical call in this sample. For rows with 20 observations, p95 is the 19th ordered value. Shorter batches report the measured range.
-
-[Read the 0.6.0 measurements and download the CSV](0.6.0/README.md) · [Twenty-sample Windows/Linux x64 comparison for Tiny and Compact](0.6.0/x64-20-samples/README.md)
+- For a typical call, read the **median** time for text close to your input length (100 or 500 characters). Times are in milliseconds. Where the study collected 20 samples, p95 is the 19th fastest call. Shorter batches report the observed range.
+- If you use Standard, the larger language model, on an Apple silicon Mac, [compare startup and warm calls on an M2 Max](../releases/0.6.1.md#startup-and-request-times).
+- To compare Windows and Linux on the same x64 processor, see the [20-sample comparison for Tiny and Compact](0.6.0/x64-20-samples/README.md).
 
 ## What the benchmark times
 

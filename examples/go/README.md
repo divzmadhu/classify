@@ -1,4 +1,6 @@
-# Sentiment analysis in Go
+# Classify a review in Go
+
+Add Classify to your Go module.
 
 ```sh
 go get github.com/nativelang/classify/bindings/go
@@ -27,6 +29,6 @@ func main() {
 }
 ```
 
-[Use example reviews and get a score for every category](main.go)
+[Give each category two example reviews and read its score](main.go)
 
-[Try a larger language model or speed up startup between runs](../../docs/service.md).
+If your script runs often, [keep the model ready between runs](../../docs/service.md#keep-the-model-ready-between-runs).

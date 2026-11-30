@@ -6,6 +6,8 @@ Pass the text and a slice of category names. Check the error first. If it is nil
 
 ## Category descriptions and scores
 
-`classify.ClassifyDetailed(text, categories, minScore)` accepts a `[]classify.Category` with `ID`, `Description` and `Examples`. Pass a pointer to a threshold, or `nil` for the default. On success the result has `Status`, `Category`, `Score`, `Probabilities[id]` and `UnknownProbability`. The category and score pointers are nil for no match. See [how the scores work](../API.md#get-a-score-for-every-category).
+`classify.ClassifyDetailed(text, categories, minScore)` accepts a `[]classify.Category` with `ID`, `Description` and `Examples`. Pass a pointer to a threshold, or `nil` for the default.
+
+Check the error first. On success, `Category` and `Score` are pointers, both nil when no category fits. Use `Category` for the decision and `Score` for the winning score. When `Status` is `unknown`, there is no winner. You can still read every category’s score from `Probabilities[id]` and the score for “none of these” from `UnknownProbability`. See the delivery example in [Go](../API.md#example-go).
 
 [Install and try the Go example](../../examples/go/) · [Upgrade the package](../upgrade.md#upgrade-go)

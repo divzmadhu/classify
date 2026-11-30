@@ -8,6 +8,8 @@ If classification fails, the promise rejects. For errors reported by Classify, `
 
 ## Category descriptions and scores
 
-`await classifyDetailed(text, categories, {minScore})` returns a `Classification`. The settings argument is optional. Read `category`, `score`, `status`, `probabilities[id]` and `unknownProbability`. See [how the scores work](../API.md#get-a-score-for-every-category).
+`await classifyDetailed(text, categories, {minScore})` returns a `Classification`. Omit the settings argument to use the default minimum score.
+
+Use `category` for the decision and `score` for the winning score. When `status` is `unknown`, there is no winner. You can still read every category’s score from `probabilities[id]` and the score for “none of these” from `unknownProbability`. See the delivery example in [JavaScript](../API.md#example-javascript) or [TypeScript](../API.md#example-typescript).
 
 [Install and try the Node.js example](../../examples/node/) · [Upgrade the package](../upgrade.md#upgrade-js)
