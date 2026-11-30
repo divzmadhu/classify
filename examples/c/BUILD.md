@@ -15,6 +15,8 @@ Save [the Compact model ZIP][compact] in the cloned folder. Compact is the small
 | Linux | [ARM64 SDK][linux-arm] | [x64 SDK][linux-x64] |
 | Windows | [ARM64 SDK][win-arm] | [x64 SDK][win-x64] |
 
+If the Compact download times out, save the [GitHub mirror][compact-mirror] as `nativelang-classify-1.5b-q8_0-r3.zip`.
+
 [Download checksums](../../RELEASES.md#find-the-c-library-for-your-computer)
 
 ## Build and run
@@ -87,3 +89,4 @@ To try Standard, a larger language model, substitute its ZIP in the extraction c
 [win-arm]: https://github.com/nativelang/classify-artifacts/releases/download/c-sdk-v0.2.2/classify-c-sdk-0.2.2-aarch64-pc-windows-msvc.zip
 [win-x64]: https://github.com/nativelang/classify-artifacts/releases/download/c-sdk-v0.2.2/classify-c-sdk-0.2.2-x86_64-pc-windows-msvc.zip
 [compact]: https://huggingface.co/nativelang/classify-models/resolve/38942482f0e769c471142c42702c23b14339bb73/models/nativelang-classify-1.5b-q8_0-r3.zip
+[compact-mirror]: https://github.com/nativelang/classify-artifacts/releases/download/v0.1.0-dm-classify-compact-r3-model/dm-classify-compact-r3.zip
