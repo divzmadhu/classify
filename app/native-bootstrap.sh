@@ -26,23 +26,28 @@ if [ "$availability" = preview ]; then
 fi
 platform="$(uname -s)/$(uname -m)"
 [ "$platform" != Linux/arm64 ] || platform=Linux/aarch64
+acceleration=
+if [ "$platform/$selection/${NATIVELANG_CLASSIFY_ACCELERATION:-}" = "Darwin/arm64/standard-r1/metal" ]; then
+    acceleration=metal
+fi
 found=
-while IFS=, read -r host target version model tag parts sha; do
-    if [ "$host" = "$platform" ] && [ "$model" = "$selection" ]; then found=1; break; fi
+while IFS=, read -r host target version model tag parts sha variant; do
+    if [ "$host" = "$platform" ] && [ "$model" = "$selection" ] && [ "$variant" = "$acceleration" ]; then found=1; break; fi
 done <<'CLASSIFY_RELEASES'
-platform,target,version,model,tag,parts,sha256
-Darwin/arm64,aarch64-apple-darwin,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,3661242fcc6346fcfef41112419d494f54a8f3196c773c633aa92db5eb616e24
-Darwin/x86_64,x86_64-apple-darwin,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,806cc4cecf95f347fb313df4f61ce0e386f613b8b050ef5c7af47115055c53e3
-Linux/aarch64,aarch64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,2daf0fde2c1a663c31e9913b0563070087d6bc8e3a02e2bb3cd0bf3295c9894a
-Linux/x86_64,x86_64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,f245e326547df8a090ea6a2d551c0658409346451f764528b6f837dd391d74c5
-Windows/ARM64,aarch64-pc-windows-msvc,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,3f3b25593f23a010aa7731abd87880e89a445076c8490171d6892b21dbac72c4
-Windows/AMD64,x86_64-pc-windows-msvc,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,930dac41bdca43ebb9e1cd70d8ea0c4f79da71ada2e9b1dc1a5c38cb8c53e566
-Darwin/arm64,aarch64-apple-darwin,0.1.1,standard-r1,v0.1.1-dm-classify-standard-r1,2,170756ee2d5ba4706e974db4c7d9c76958fcc754d5d10951a0da65d0a68241a4
-Darwin/x86_64,x86_64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,998aee9d4eb1d895222185243a0e0c6e9381c1b99f22dee74baf67dccc40d95c
-Linux/aarch64,aarch64-unknown-linux-gnu,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,81d64421a9cf61490944e73816a9511463492ab1214249dc0a87e3967bcf3ec2
-Linux/x86_64,x86_64-unknown-linux-gnu,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,bcfb9216007748678c417f517f19405c661c6e5d3fe48fc882690e5824c668fe
-Windows/ARM64,aarch64-pc-windows-msvc,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,7463ae150d1aa12fa2ce0f6b2c1a9c8723b56de862d1fe87180684648bd63030
-Windows/AMD64,x86_64-pc-windows-msvc,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,fa7fddf19ed3ee54294d9c791a0a9f8009954cdd7dee2b00532731d524bcea0b
+platform,target,version,model,tag,parts,sha256,acceleration
+Darwin/arm64,aarch64-apple-darwin,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,3661242fcc6346fcfef41112419d494f54a8f3196c773c633aa92db5eb616e24,
+Darwin/x86_64,x86_64-apple-darwin,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,806cc4cecf95f347fb313df4f61ce0e386f613b8b050ef5c7af47115055c53e3,
+Linux/aarch64,aarch64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,2daf0fde2c1a663c31e9913b0563070087d6bc8e3a02e2bb3cd0bf3295c9894a,
+Linux/x86_64,x86_64-unknown-linux-gnu,0.1.1,compact-r3,v0.1.1-dm-classify-compact-r3,1,f245e326547df8a090ea6a2d551c0658409346451f764528b6f837dd391d74c5,
+Windows/ARM64,aarch64-pc-windows-msvc,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,3f3b25593f23a010aa7731abd87880e89a445076c8490171d6892b21dbac72c4,
+Windows/AMD64,x86_64-pc-windows-msvc,0.1.2,compact-r3,v0.1.2-dm-classify-compact-r3,1,930dac41bdca43ebb9e1cd70d8ea0c4f79da71ada2e9b1dc1a5c38cb8c53e566,
+Darwin/arm64,aarch64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,3eedbb8f729369754ace0d6daa83aea26d322723d0d499956c011b320701ba88,
+Darwin/arm64,aarch64-apple-darwin,0.1.1,standard-r1,v0.1.1-dm-classify-standard-r1,2,170756ee2d5ba4706e974db4c7d9c76958fcc754d5d10951a0da65d0a68241a4,metal
+Darwin/x86_64,x86_64-apple-darwin,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,998aee9d4eb1d895222185243a0e0c6e9381c1b99f22dee74baf67dccc40d95c,
+Linux/aarch64,aarch64-unknown-linux-gnu,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,81d64421a9cf61490944e73816a9511463492ab1214249dc0a87e3967bcf3ec2,
+Linux/x86_64,x86_64-unknown-linux-gnu,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,bcfb9216007748678c417f517f19405c661c6e5d3fe48fc882690e5824c668fe,
+Windows/ARM64,aarch64-pc-windows-msvc,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,7463ae150d1aa12fa2ce0f6b2c1a9c8723b56de862d1fe87180684648bd63030,
+Windows/AMD64,x86_64-pc-windows-msvc,0.1.0,standard-r1,v0.1.0-dm-classify-standard-r1,2,fa7fddf19ed3ee54294d9c791a0a9f8009954cdd7dee2b00532731d524bcea0b,
 CLASSIFY_RELEASES
 [ "$found" = 1 ] || { echo "No Classify download for $platform." >&2; exit 1; }
 model="dm-classify-$model"

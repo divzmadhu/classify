@@ -25,6 +25,7 @@ class EmbeddedBootstrapTests(unittest.TestCase):
 
 class BootstrapTests(unittest.TestCase):
     force_intel = False
+    acceleration = ""
     selection = "compact"
 
     def setUp(self):
@@ -33,7 +34,7 @@ class BootstrapTests(unittest.TestCase):
         platform_key = "Darwin/x86_64" if intel else "/".join(host)
         with SCRIPT.with_name("releases.csv").open() as stream:
             row = next((r for r in csv.DictReader(stream) if r["platform"] == platform_key
-                        and r["model"].split("-")[0] == self.selection), None)
+                        and r["model"].split("-")[0] == self.selection and r["acceleration"] == self.acceleration), None)
         if os.name != "posix" or row is None:
             self.skipTest("requires a supported local app platform")
         target, tag, pin = row["target"], row["tag"], row["sha256"]
@@ -99,6 +100,7 @@ esac
                                     f"classify-server-{archive_id}-{target}.tar.gz")
         self.env.pop("NATIVELANG_CLASSIFY_SERVICE", None)
         self.env.pop("NATIVELANG_CLASSIFY_MODEL", None)
+        self.env["NATIVELANG_CLASSIFY_ACCELERATION"] = self.acceleration
         if self.selection != "compact":
             self.env["NATIVELANG_CLASSIFY_MODEL"] = self.selection
         self.cmd = ["/bin/sh", str(self.script)]
@@ -200,6 +202,10 @@ esac
 
 class StandardBootstrapTests(BootstrapTests):
     selection = "standard"
+
+
+class StandardMetalBootstrapTests(StandardBootstrapTests):
+    acceleration = "metal"
 
 
 class IntelMultipartTests(BootstrapTests):

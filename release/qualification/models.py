@@ -53,6 +53,9 @@ def platform_key():
 def stage(release, work, model):
     with (release / "app/releases.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["platform"] == platform_key()]
+    acceleration = os.environ.get("NATIVELANG_CLASSIFY_ACCELERATION")
+    selected = [r for r in rows if r.get("acceleration") == acceleration and r["model"].split("-")[0] == model]
+    rows = selected or [r for r in rows if not r.get("acceleration")]
     if not rows:
         raise ValueError(f"No model download for {platform_key()}")
     # Older package releases know only Compact and require the isolated cache override.

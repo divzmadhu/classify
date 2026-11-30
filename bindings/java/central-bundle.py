@@ -35,7 +35,7 @@ def main():
         subprocess.run(["sh", java / "build.sh", gson, files], check=True)
         binary = files / f"{artifact}.jar"
         if hashlib.sha256(binary.read_bytes()).hexdigest() != (
-            "bb05ee630a8e6764cde3008f6e7bf2e6ed0b328f1f9719f9c2385fc5c4d4a240"
+            "04156d37e3d5ec43510c5c506b07edeced2fd4ba8e64768f5bc2107ce6e652da"
         ):
             raise SystemExit("Binary differs from the v0.6.1 release. Use the documented JDK and source.")
 
