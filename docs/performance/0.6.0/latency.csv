@@ -1,49 +1,73 @@
-model,platform,language,chars,cpu,vcpus,vm_size,n,p50_ms,p95_ms,mean_ms,p50_over_c
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,c,100,Apple M2 Pro (Virtual),5,,20,280.67125,288.82075,281.00205415,1.0
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,c,500,Apple M2 Pro (Virtual),5,,20,443.9218335,473.098083,447.51156045,1.0
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,csharp,100,Apple M2 Pro (Virtual),5,,20,280.60843750000004,289.254291,280.2270645,0.9997762061486527
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,csharp,500,Apple M2 Pro (Virtual),5,,20,449.777396,485.966833,454.0646459,1.013190526029849
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,go,100,Apple M2 Pro (Virtual),5,,20,276.104187,288.828833,275.78114999999997,0.9837280697613312
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,go,500,Apple M2 Pro (Virtual),5,,20,445.8524165,469.298958,446.68691045,1.00434892554119
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,java,100,Apple M2 Pro (Virtual),5,,20,277.823958,293.997041,278.72225005,0.9898554198194508
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,java,500,Apple M2 Pro (Virtual),5,,20,441.83756200000005,459.676625,444.96248125,0.995304868238701
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,javascript,100,Apple M2 Pro (Virtual),5,,20,278.87720850000005,294.49375,279.3853479,0.9936080325291602
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,javascript,500,Apple M2 Pro (Virtual),5,,20,440.055771,453.64675,443.0064272,0.9912911188226113
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,python,100,Apple M2 Pro (Virtual),5,,20,279.464417,302.792291,281.54206665,0.9957001901691037
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,python,500,Apple M2 Pro (Virtual),5,,20,443.4373125,456.717375,444.3913771,0.9989085443349792
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,rust,100,Apple M2 Pro (Virtual),5,,20,280.673625,291.755875,280.35978545,1.000008461857066
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,rust,500,Apple M2 Pro (Virtual),5,,20,441.29425,460.315917,445.67832495,0.9940809770961625
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,typescript,100,Apple M2 Pro (Virtual),5,,20,281.39104199999997,304.771833,284.47332925,1.0025645376931196
-nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,typescript,500,Apple M2 Pro (Virtual),5,,20,446.05679150000003,468.586917,448.81795625,1.004809310646353
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,c,100,Apple M2 Pro (Virtual),5,,20,431.469021,462.57225,434.54490615,1.0
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,c,500,Apple M2 Pro (Virtual),5,,20,738.512146,777.77225,744.169525,1.0
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,csharp,100,Apple M2 Pro (Virtual),5,,20,429.8036245,448.753292,431.1602771,0.9961401713241425
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,csharp,500,Apple M2 Pro (Virtual),5,,20,732.078479,765.443333,737.37762295,0.9912883396233269
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,go,100,Apple M2 Pro (Virtual),5,,20,428.89875,464.333792,433.11752915,0.994042976726248
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,go,500,Apple M2 Pro (Virtual),5,,20,734.071646,767.954708,736.83536035,0.9939872349777169
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,java,100,Apple M2 Pro (Virtual),5,,20,430.836958,449.792291,431.7875834,0.9985350906571806
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,java,500,Apple M2 Pro (Virtual),5,,20,733.4715625,774.576875,739.0661271,0.9931746775902044
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,javascript,100,Apple M2 Pro (Virtual),5,,20,428.63708299999996,457.933125,433.47031665,0.9934365206720136
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,javascript,500,Apple M2 Pro (Virtual),5,,20,733.0790414999999,766.811666,736.62665415,0.9926431751604528
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,python,100,Apple M2 Pro (Virtual),5,,20,428.09299999999996,447.91275,432.07157085,0.9921755193636485
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,python,500,Apple M2 Pro (Virtual),5,,20,733.5986255,774.319833,737.99030835,0.9933467302784211
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,rust,100,Apple M2 Pro (Virtual),5,,20,429.19612500000005,463.914125,434.45237925,0.9947321919086285
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,rust,500,Apple M2 Pro (Virtual),5,,20,736.253375,770.816042,738.4722104,0.9969414572092901
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,typescript,100,Apple M2 Pro (Virtual),5,,20,429.1677915,451.504583,431.5874207,0.99466652438994
-nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,typescript,500,Apple M2 Pro (Virtual),5,,20,736.351521,777.652417,744.55856045,0.9970743541433914
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,c,100,Apple M2 Pro (Virtual),5,,20,3226.574854,3446.971334,3256.6946937,1.0
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,c,500,Apple M2 Pro (Virtual),5,,20,6555.9805415,7054.608875,6616.48857925,1.0
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,csharp,100,Apple M2 Pro (Virtual),5,,20,3196.074646,3356.325666,3214.70717505,0.9905471872248094
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,csharp,500,Apple M2 Pro (Virtual),5,,20,6487.1953545,6686.060375,6530.3185605,0.989508024533541
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,go,100,Apple M2 Pro (Virtual),5,,20,3251.3784585000003,3530.343416,3271.44115,1.0076872862469783
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,go,500,Apple M2 Pro (Virtual),5,,20,6560.1725415,7369.61525,6726.1052041,1.0006394161748138
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,java,100,Apple M2 Pro (Virtual),5,,20,3231.7398335,3507.652375,3266.2514792,1.0016007623358238
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,java,500,Apple M2 Pro (Virtual),5,,20,6578.2882705,6823.459291,6620.21468115,1.0034026533268043
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,javascript,100,Apple M2 Pro (Virtual),5,,20,3279.1451035,3468.2325,3293.1976228,1.016292896299873
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,javascript,500,Apple M2 Pro (Virtual),5,,20,6671.3997295,7490.827042,6804.7128896,1.0176051754988267
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,python,100,Apple M2 Pro (Virtual),5,,20,3356.6884795,3620.226375,3348.27266465,1.040325618151613
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,python,500,Apple M2 Pro (Virtual),5,,20,6665.864833,7313.678708,6809.5583375,1.0167609239845088
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,rust,100,Apple M2 Pro (Virtual),5,,20,3212.547563,3318.797292,3216.2330459,0.9956525753671543
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,rust,500,Apple M2 Pro (Virtual),5,,20,6506.523062,6697.184833,6528.1995709,0.9924561277772365
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,typescript,100,Apple M2 Pro (Virtual),5,,20,3193.070854,3350.24925,3218.4672416,0.9896162334624083
-nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,typescript,500,Apple M2 Pro (Virtual),5,,20,6522.374333,6776.398708,6551.9978271,0.9948739615245547
+model,platform,language,chars,cpu,vcpus,vm_size,n,p50_ms,p95_ms,mean_ms,min_ms,max_ms,p50_over_c
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,c,100,Apple M2 Pro (Virtual),5,,20,280.67125,288.82075,281.00205415,268.811083,291.412125,1.0
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,c,500,Apple M2 Pro (Virtual),5,,20,443.9218335,473.098083,447.51156045,435.934791,474.656625,1.0
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,csharp,100,Apple M2 Pro (Virtual),5,,20,280.60843750000004,289.254291,280.2270645,268.429375,304.437667,0.9997762061486527
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,csharp,500,Apple M2 Pro (Virtual),5,,20,449.777396,485.966833,454.0646459,434.922375,497.677417,1.013190526029849
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,go,100,Apple M2 Pro (Virtual),5,,20,276.104187,288.828833,275.78114999999997,261.874583,293.657625,0.9837280697613312
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,go,500,Apple M2 Pro (Virtual),5,,20,445.8524165,469.298958,446.68691045,433.159083,472.422292,1.00434892554119
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,java,100,Apple M2 Pro (Virtual),5,,20,277.823958,293.997041,278.72225005,265.161417,294.148959,0.9898554198194508
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,java,500,Apple M2 Pro (Virtual),5,,20,441.83756200000005,459.676625,444.96248125,433.83025,460.738,0.995304868238701
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,javascript,100,Apple M2 Pro (Virtual),5,,20,278.87720850000005,294.49375,279.3853479,263.206292,302.044708,0.9936080325291602
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,javascript,500,Apple M2 Pro (Virtual),5,,20,440.055771,453.64675,443.0064272,434.030875,473.991834,0.9912911188226113
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,python,100,Apple M2 Pro (Virtual),5,,20,279.464417,302.792291,281.54206665,262.362292,340.970041,0.9957001901691037
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,python,500,Apple M2 Pro (Virtual),5,,20,443.4373125,456.717375,444.3913771,434.727792,462.35125,0.9989085443349792
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,rust,100,Apple M2 Pro (Virtual),5,,20,280.673625,291.755875,280.35978545,266.455,294.928958,1.000008461857066
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,rust,500,Apple M2 Pro (Virtual),5,,20,441.29425,460.315917,445.67832495,433.503334,483.375125,0.9940809770961625
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,typescript,100,Apple M2 Pro (Virtual),5,,20,281.39104199999997,304.771833,284.47332925,269.43125,314.593667,1.0025645376931196
+nativelang-classify-0.6b-q8_0-r1,Darwin/arm64,typescript,500,Apple M2 Pro (Virtual),5,,20,446.05679150000003,468.586917,448.81795625,435.580583,484.013875,1.004809310646353
+nativelang-classify-0.6b-q8_0-r1,Windows/AMD64,c,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,1520.4525,,1502.7603000000001,1466.9927,1520.8357,1.0
+nativelang-classify-0.6b-q8_0-r1,Windows/AMD64,csharp,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,1323.1804,,1334.3524666666667,1304.1662,1375.7108,0.8702543486231894
+nativelang-classify-0.6b-q8_0-r1,Windows/AMD64,go,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,1303.5193,,1317.0966,1293.3912,1354.3793,0.8573232639625373
+nativelang-classify-0.6b-q8_0-r1,Windows/AMD64,java,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,1338.147,,1344.1199666666666,1324.3866,1369.8263,0.8800978656025097
+nativelang-classify-0.6b-q8_0-r1,Windows/AMD64,javascript,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,1317.9099,,1318.4420666666667,1293.2121,1344.2042,0.8667879463514974
+nativelang-classify-0.6b-q8_0-r1,Windows/AMD64,python,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,1346.7652,,1389.8701666666666,1309.4631,1513.3822,0.8857660466209895
+nativelang-classify-0.6b-q8_0-r1,Windows/AMD64,rust,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,1297.0384,,1310.2874,1295.935,1337.8888,0.853060782891935
+nativelang-classify-0.6b-q8_0-r1,Windows/AMD64,typescript,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,1316.2044,,1415.3102666666666,1289.1884,1640.538,0.8656662408066019
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,c,100,Apple M2 Pro (Virtual),5,,20,431.469021,462.57225,434.54490615,412.453666,484.009625,1.0
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,c,500,Apple M2 Pro (Virtual),5,,20,738.512146,777.77225,744.169525,717.659417,779.783708,1.0
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,csharp,100,Apple M2 Pro (Virtual),5,,20,429.8036245,448.753292,431.1602771,412.857417,463.792583,0.9961401713241425
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,csharp,500,Apple M2 Pro (Virtual),5,,20,732.078479,765.443333,737.37762295,719.054459,767.108125,0.9912883396233269
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,go,100,Apple M2 Pro (Virtual),5,,20,428.89875,464.333792,433.11752915,412.149042,469.338583,0.994042976726248
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,go,500,Apple M2 Pro (Virtual),5,,20,734.071646,767.954708,736.83536035,719.0895,769.061791,0.9939872349777169
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,java,100,Apple M2 Pro (Virtual),5,,20,430.836958,449.792291,431.7875834,413.458709,456.35625,0.9985350906571806
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,java,500,Apple M2 Pro (Virtual),5,,20,733.4715625,774.576875,739.0661271,715.686541,781.627708,0.9931746775902044
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,javascript,100,Apple M2 Pro (Virtual),5,,20,428.63708299999996,457.933125,433.47031665,416.787792,467.224125,0.9934365206720136
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,javascript,500,Apple M2 Pro (Virtual),5,,20,733.0790414999999,766.811666,736.62665415,717.971667,777.328083,0.9926431751604528
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,python,100,Apple M2 Pro (Virtual),5,,20,428.09299999999996,447.91275,432.07157085,413.185834,472.196625,0.9921755193636485
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,python,500,Apple M2 Pro (Virtual),5,,20,733.5986255,774.319833,737.99030835,717.961833,776.835125,0.9933467302784211
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,rust,100,Apple M2 Pro (Virtual),5,,20,429.19612500000005,463.914125,434.45237925,413.74075,478.745333,0.9947321919086285
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,rust,500,Apple M2 Pro (Virtual),5,,20,736.253375,770.816042,738.4722104,717.322791,775.454708,0.9969414572092901
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,typescript,100,Apple M2 Pro (Virtual),5,,20,429.1677915,451.504583,431.5874207,414.894667,467.591416,0.99466652438994
+nativelang-classify-1.5b-q8_0-r3,Darwin/arm64,typescript,500,Apple M2 Pro (Virtual),5,,20,736.351521,777.652417,744.55856045,720.306875,815.230459,0.9970743541433914
+nativelang-classify-1.5b-q8_0-r3,Windows/AMD64,c,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,3835.1729,,3851.3273,3728.2753,3990.5337,1.0
+nativelang-classify-1.5b-q8_0-r3,Windows/AMD64,csharp,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,3854.417,,3806.527866666667,3702.631,3862.5356,1.0050177920270555
+nativelang-classify-1.5b-q8_0-r3,Windows/AMD64,go,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,3876.2244,,3823.4810333333335,3715.5071,3878.7116,1.0107039502704038
+nativelang-classify-1.5b-q8_0-r3,Windows/AMD64,java,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,3718.006,,3753.029633333333,3700.3114,3840.7715,0.969449382581943
+nativelang-classify-1.5b-q8_0-r3,Windows/AMD64,javascript,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,3844.9892,,3858.4665,3709.6479,4020.7624,1.0025595456204857
+nativelang-classify-1.5b-q8_0-r3,Windows/AMD64,python,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,3824.7607,,3845.9771,3816.2435,3896.9271,0.9972850767692898
+nativelang-classify-1.5b-q8_0-r3,Windows/AMD64,rust,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,3841.3784,,3954.5658333333336,3762.3095,4260.0096,1.0016180496060556
+nativelang-classify-1.5b-q8_0-r3,Windows/AMD64,typescript,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,3707.6982,,3740.1837666666665,3696.1852,3816.6679,0.9667616810704935
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,c,100,Apple M2 Pro (Virtual),5,,20,3226.574854,3446.971334,3256.6946937,3074.55775,3526.12875,1.0
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,c,500,Apple M2 Pro (Virtual),5,,20,6555.9805415,7054.608875,6616.48857925,6390.747417,7130.473584,1.0
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,csharp,100,Apple M2 Pro (Virtual),5,,20,3196.074646,3356.325666,3214.70717505,3076.985542,3370.686666,0.9905471872248094
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,csharp,500,Apple M2 Pro (Virtual),5,,20,6487.1953545,6686.060375,6530.3185605,6405.82875,6726.794541,0.989508024533541
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,go,100,Apple M2 Pro (Virtual),5,,20,3251.3784585000003,3530.343416,3271.44115,3061.945833,3625.330625,1.0076872862469783
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,go,500,Apple M2 Pro (Virtual),5,,20,6560.1725415,7369.61525,6726.1052041,6415.674292,7591.983333,1.0006394161748138
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,java,100,Apple M2 Pro (Virtual),5,,20,3231.7398335,3507.652375,3266.2514792,3061.39275,3770.961208,1.0016007623358238
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,java,500,Apple M2 Pro (Virtual),5,,20,6578.2882705,6823.459291,6620.21468115,6415.492166,7324.043708,1.0034026533268043
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,javascript,100,Apple M2 Pro (Virtual),5,,20,3279.1451035,3468.2325,3293.1976228,3058.083917,3754.46625,1.016292896299873
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,javascript,500,Apple M2 Pro (Virtual),5,,20,6671.3997295,7490.827042,6804.7128896,6422.468541,7575.702833,1.0176051754988267
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,python,100,Apple M2 Pro (Virtual),5,,20,3356.6884795,3620.226375,3348.27266465,3073.2395,3666.671667,1.040325618151613
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,python,500,Apple M2 Pro (Virtual),5,,20,6665.864833,7313.678708,6809.5583375,6418.539625,7373.761084,1.0167609239845088
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,rust,100,Apple M2 Pro (Virtual),5,,20,3212.547563,3318.797292,3216.2330459,3059.590667,3391.105708,0.9956525753671543
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,rust,500,Apple M2 Pro (Virtual),5,,20,6506.523062,6697.184833,6528.1995709,6395.5625,6761.775959,0.9924561277772365
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,typescript,100,Apple M2 Pro (Virtual),5,,20,3193.070854,3350.24925,3218.4672416,3083.462917,3391.664792,0.9896162334624083
+nativelang-classify-4b-q4_k_m-r1,Darwin/arm64,typescript,500,Apple M2 Pro (Virtual),5,,20,6522.374333,6776.398708,6551.9978271,6419.104458,6863.296334,0.9948739615245547
+nativelang-classify-4b-q4_k_m-r1,Windows/AMD64,c,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,124138.2018,,125273.5133,123550.1468,128132.1913,1.0
+nativelang-classify-4b-q4_k_m-r1,Windows/AMD64,csharp,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,124227.0243,,125620.44276666667,124028.2809,128606.0231,1.0007155130226804
+nativelang-classify-4b-q4_k_m-r1,Windows/AMD64,go,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,124474.4758,,125382.34536666666,123886.8079,127785.7524,1.0027088679803964
+nativelang-classify-4b-q4_k_m-r1,Windows/AMD64,java,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,125280.2463,,126655.03973333334,124787.3581,129897.5148,1.009199782850407
+nativelang-classify-4b-q4_k_m-r1,Windows/AMD64,javascript,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,124104.9755,,125421.6937,124001.4178,128158.6878,0.9997323442782462
+nativelang-classify-4b-q4_k_m-r1,Windows/AMD64,python,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,124936.2246,,125834.40166666667,124140.6795,128426.3009,1.0064285029783637
+nativelang-classify-4b-q4_k_m-r1,Windows/AMD64,rust,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,124187.0616,,125363.99086666666,123826.514,128078.397,1.0003935919748437
+nativelang-classify-4b-q4_k_m-r1,Windows/AMD64,typescript,100,AMD EPYC 9V74,2,Standard_D2ads_v6,3,124188.1497,,125372.24936666667,123875.7387,128052.8597,1.0004023572057252
