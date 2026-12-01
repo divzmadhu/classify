@@ -19,17 +19,15 @@ pip install nativelang-classify
 ```python
 from nativelang_classify import classify
 
-message = "I was charged twice for my order."
+message = "This is a terrible movie"
+sentiment = ["positive", "negative", "neutral"]
+print(classify(message, sentiment))
+# prints "negative"
 
-# Which team should read this?
-teams = ["billing", "delivery", "technical support"]
-print(classify(message, teams))
-# prints "billing"
-
-# What kind of message is it?
-kinds = ["complaint", "compliment", "question"]
-print(classify(message, kinds))
-# prints "complaint"
+message = "The conductor checked my ticket in the sleeper car."
+travel = ["train", "bicycle", "airplane"]
+print(classify(message, travel))
+# prints "train"
 ```
 
 A travel diary says, “The conductor checked my ticket in the sleeper car.” To ask how the writer traveled, pass `train`, `bicycle`, and `airplane` as the choices. Classify returns `train`.
