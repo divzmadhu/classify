@@ -19,18 +19,28 @@ pip install nativelang-classify
 ```python
 from nativelang_classify import classify
 
-message = "This is a terrible movie"
-sentiment = ["positive", "negative", "neutral"]
-print(classify(message, sentiment))
-# prints "negative"
+message = "I was charged twice for my order."
 
-message = "The conductor checked my ticket in the sleeper car."
-travel = ["train", "bicycle", "airplane"]
-print(classify(message, travel))
-# prints "train"
+# Which team should handle it?
+teams = ["billing", "shipping", "technical support"]
+print(classify(message, teams))
+# prints "billing"
+
+# What kind of message is it?
+message_types = ["complaint", "compliment", "question"]
+print(classify(message, message_types))
+# prints "complaint"
+
+message = "The app crashes whenever I open it."
+topics = ["app problem", "billing", "shipping"]
+print(classify(message, topics))
+# prints "app problem"
+
+message = "Could we move our meeting to Friday?"
+responses = ["accept the meeting time", "decline the meeting", "change the meeting time"]
+print(classify(message, responses))
+# prints "change the meeting time"
 ```
-
-A travel diary says, “The conductor checked my ticket in the sleeper car.” To ask how the writer traveled, pass `train`, `bicycle`, and `airplane` as the choices. Classify returns `train`.
 
 [Python](https://nativelang.ai/docs/?lang=py) · [JavaScript](https://nativelang.ai/docs/?lang=js) · [TypeScript](https://nativelang.ai/docs/?lang=ts) · [Java](https://nativelang.ai/docs/?lang=java) · [C#](https://nativelang.ai/docs/?lang=cs) · [Go](https://nativelang.ai/docs/?lang=go) · [Rust](https://nativelang.ai/docs/?lang=rs) · [C](https://nativelang.ai/docs/?lang=c)
 
