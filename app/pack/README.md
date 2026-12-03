@@ -15,7 +15,7 @@ python3 app/pack/build.py dist --write-pins
 python3 app/sync_releases.py
 ```
 
-Commit the changes for review. The [release workflow](../../.agents/skills/nativelang-release/SKILL.md) builds and publishes the archives from the reviewed source.
+Commit the changes for review. The [release workflow](../../.github/workflows/publish-packages.yml) builds and publishes the archives from the reviewed source.
 
 ## Register a model in the SDK
 
